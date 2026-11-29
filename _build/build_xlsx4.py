@@ -31,7 +31,7 @@ HOWTO = ('select', 'rec', 'pick', 'selser', 'del')
 # ---------------------------------------------------------------- the source: content_l4.py
 def load_content():
     """Run content_l4.py with stand-ins for the deck helpers, and keep what EX and THEORY were called with."""
-    tree = ast.parse('\n'.join(open(os.path.join(H, f), encoding='utf-8').read() for f in ('content_x4.py', 'content_l4.py', 'content_l5.py', 'content_l5h.py')))
+    tree = ast.parse('\n'.join(open(os.path.join(H, f), encoding='utf-8').read() for f in ('content_x4.py', 'content_l4.py', 'content_l5.py', 'content_s5.py', 'content_l5h.py')))
     tree.body = [n for n in tree.body if not (isinstance(n, ast.FunctionDef) and n.name in ('QC', 'EX', 'THEORY', 'ANIM', 'MINI'))]
     exs, ths = {}, {}
 
@@ -131,6 +131,8 @@ CLASS5 = [
          pre=('סעיף א', 'שתי הקריאות המנוגדות בקטע. מי בקטע מגדר, ומי ספקולנט?'),
          ops=[D('d6a', [2, 3, 4, 5, 6, 7]), dict(op='BAND', text='סעיף א'), WA('שתי הקריאות המנוגדות בקטע, ומי מגדר ומי ספקולנט', _A6),
               SEC('d6a'), KV('d6a', col('B', 10, 14), extra=[0]), SEC('d6b'), T('d6b', 'ABCD', 9, 10, 16, chart=['B', 'C', 'D'], title=T_THREE), KV('d6b', ['E2', 'E3', 'E4', 'E5'], head='D1'), TH('t6')]),
+    dict(name='שאלה 7', title='שאלה 7: קניית אוכף (Long Straddle)', exs=['d7a', 'd7b'], theory='t7',
+         ops=[D('d7a', [2, 3, 4, 5, 6]), SEC('d7a'), W('d7a', 0, 0), T('d7a', 'ABCD', 8, 9, 17), SEC('d7b'), KV('d7b', side('d7b', 'E'), chart=('d7a', ['D'], T_TOTAL)), TH('t7')]),
 ]
 SELF = [
     dict(name='נסו לבד 1', exs=['x1'], ops=one_option('x1', 14)),
@@ -147,7 +149,8 @@ SELF5 = [
     dict(name='נסו לבד 1', exs=['x4'], ops=[D('x4', [2, 3, 4, 5, 6]), T('x4', 'ABCD', 8, 9, 15, chart=['D'], title=T_TOTAL), KV('x4', side('x4', 'E'), head='D1')]),
     dict(name='נסו לבד 2', exs=['x4b'], ops=[D('x4b', [2, 3, 4, 5]), T('x4b', 'ABCD', 7, 8, 14, chart=['D'], title=T_TOTAL), KV('x4b', side('x4b', 'E'), head='D1')]),
     dict(name='נסו לבד 3', exs=['x5'], ops=[D('x5', [2, 3, 4, 5, 6]), KV('x5', side('x5', 'E'), head='D1'), T('x5', 'ABCD', 8, 9, 11), W('x5', 3)]),
-    dict(name='תרגול 1', exs=['hp5'], ops=[D('hp5', [2, 3, 4]), T('hp5', 'ABCD', 6, 7, 15, chart=['D'], title=T_TOTAL), KV('hp5', side('hp5', 'E'), head='D1')]),
+    dict(name='נסו לבד 4', exs=['x7'], ops=[D('x7', [2, 3, 4, 5, 6, 7]), KV('x7', col('B', 10, 17), head='A9')]),
+    dict(name='תרגול 1', exs=['hp5'], ops=[D('hp5', [2, 3, 4]), T('hp5', 'ABCD', 6, 7, 15, chart=['D'], title=T_TOTAL), KV('hp5', side('hp5', 'E'), head='D1'), W('hp5', 3)]),
     dict(name='תרגול 2', exs=['hp9'], ops=[D('hp9', [2, 3, 4, 5, 6]), T('hp9', 'ABCD', 8, 9, 15, chart=['D'], title=T_TOTAL), KV('hp9', side('hp9', 'E'), head='D1')]),
     dict(name='תרגול 3', exs=['hp10'], ops=[D('hp10', [2, 3, 4, 5, 6, 7]), KV('hp10', col('B', 10, 18), head='A9')]),
     dict(name='תרגול 4', exs=['hp6'], ops=[D('hp6', [2, 3, 4, 5, 6, 7, 8]), KV('hp6', ['E2', 'E3', 'E4', 'E5', 'E6'], head='D1'), T('hp6', 'ABCDE', 10, 11, 13), W('hp6', 4)]),
@@ -180,6 +183,9 @@ KEY = {
     ('שאלה 6', 'd6a', 'B10'): 2000, ('שאלה 6', 'd6a', 'B11'): 10000, ('שאלה 6', 'd6a', 'B12'): 95, ('שאלה 6', 'd6a', 'B13'): 190000, ('שאלה 6', 'd6a', 'B14'): 0.05,
     ('שאלה 6', 'd6b', 'B10'): -30, ('שאלה 6', 'd6b', 'C10'): -5, ('שאלה 6', 'd6b', 'D10'): -12, ('שאלה 6', 'd6b', 'D13'): -2, ('שאלה 6', 'd6b', 'C16'): 25, ('שאלה 6', 'd6b', 'D16'): 28,
     ('שאלה 6', 'd6b', 'E2'): -5, ('שאלה 6', 'd6b', 'E3'): -12, ('שאלה 6', 'd6b', 'E4'): -5, ('שאלה 6', 'd6b', 'E5'): -2,
+    ('שאלה 7', 'd7a', 'B9'): -5, ('שאלה 7', 'd7a', 'C9'): 16, ('שאלה 7', 'd7a', 'D9'): 11, ('שאלה 7', 'd7a', 'D11'): 1, ('שאלה 7', 'd7a', 'D13'): -9, ('שאלה 7', 'd7a', 'D17'): 11, ('שאלה 7', 'd7a', 'B17'): 15,
+    ('שאלה 7', 'd7b', 'E2'): 9, ('שאלה 7', 'd7b', 'E3'): -9, ('שאלה 7', 'd7b', 'E4'): 71, ('שאלה 7', 'd7b', 'E5'): 89, ('שאלה 7', 'd7b', 'E6'): 0.1125,
+    ('נסו לבד 4', 'x7', 'B10'): 85, ('נסו לבד 4', 'x7', 'B11'): 12750, ('נסו לבד 4', 'x7', 'B12'): 2515, ('נסו לבד 4', 'x7', 'B13'): 2685, ('נסו לבד 4', 'x7', 'B14'): 85 / 2600, ('נסו לבד 4', 'x7', 'B16'): 115, ('נסו לבד 4', 'x7', 'B17'): 17250,
     ('נסו לבד 1', 'x1', 'C6'): 9, ('נסו לבד 1', 'x1', 'C7'): -6, ('נסו לבד 1', 'x1', 'B10'): 131, ('נסו לבד 1', 'x1', 'B11'): -6,
     ('נסו לבד 2', 'x2', 'B8'): 3.65, ('נסו לבד 2', 'x2', 'B10'): 5600, ('נסו לבד 2', 'x2', 'B12'): 0.25, ('נסו לבד 2', 'x2', 'B13'): 3.90, ('נסו לבד 2', 'x2', 'B14'): -4000,
     ('נסו לבד 3', 'x3', 'C6'): -7, ('נסו לבד 3', 'x3', 'C7'): 3, ('נסו לבד 3', 'x3', 'B10'): 53, ('נסו לבד 3', 'x3', 'B11'): 3,

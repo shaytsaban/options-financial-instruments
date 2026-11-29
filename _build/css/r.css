@@ -1,6 +1,6 @@
 /* lesson 5 (content_l5.py, content_v5.py, content_l5h.py): the slides added on 2026-11-24. Every rule is scoped to one slide id. */
 /* s-route: five parts */
-#s-route .route.r5{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}#s-route .route.r5 .rcard{min-height:300px;padding:16px 16px}#s-route .route.r5 .rcard b{font-size:25px}#s-route .route.r5 .rcard span{font-size:20px;line-height:1.45}#s-route .band{margin-top:18px;font-size:20px}
+#s-route .route.r5{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}#s-route .route.r5 .rcard{min-height:372px;padding:16px 16px}#s-route .route.r5 .rcard b{font-size:25px}#s-route .route.r5 .rcard span{font-size:20px;line-height:1.45}#s-route .band{margin-top:18px;font-size:20px}
 /* s-sum0: the principle, a worked number on the right, the lines on the left */
 #s-sum0 .p5r{gap:18px;align-items:stretch}
 #s-sum0 .p5r>.col:first-child{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:8px}
@@ -36,3 +36,40 @@
 /* a-who: six rows */
 #a-who .stbl td{padding:6px 10px;font-size:19px}
 #s-sum0 .p5-svg{direction:ltr}
+/* part 4, strategies: s-naked */
+#s-naked .p5n{gap:14px;align-items:stretch}
+#s-naked .p5n>.def{flex:1 1 0;min-width:0;margin:0;padding:18px 20px}
+#s-naked .p5n .def .dn{font-size:25px}#s-naked .p5n .def p{font-size:22.5px;line-height:1.5}#s-naked .p5n .def .demo{font-size:20.5px;line-height:1.55;padding:10px 14px}
+#s-naked .s5w{gap:14px;margin-top:14px;align-items:stretch}
+#s-naked .s5w>.card{flex:1 1 0;min-width:0;padding:12px 18px}
+#s-naked .s5w ul{margin:6px 0 0;padding-inline-start:22px;font-size:21.5px;line-height:1.6}
+#s-naked .s5w p{font-size:21.5px;line-height:1.55;margin:6px 0 0}#s-naked .s5w .s5m{color:var(--mut);font-size:20px}
+/* s-funnel: the stages narrow, the example beside each */
+#s-funnel .fn{display:grid;gap:10px}
+#s-funnel .fn-h{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;font-size:17px;font-weight:700;color:var(--mut);padding:0 4px}
+#s-funnel .fn-r{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;align-items:center}
+#s-funnel .fn-s{width:var(--w);justify-self:center;display:flex;align-items:center;gap:12px;background:linear-gradient(90deg,#1b2d55,#2a4380);color:#fff;border-radius:10px;padding:13px 18px;clip-path:polygon(0 0,100% 0,97% 100%,3% 100%)}
+#s-funnel .fn-s b{flex:none;width:32px;height:32px;border-radius:50%;background:#ff6a4d;display:grid;place-items:center;font-size:18px}
+#s-funnel .fn-s strong{font-size:24px;white-space:nowrap}#s-funnel .fn-s span{font-size:19px;color:#dfe7fb;line-height:1.35}
+#s-funnel .fn-x{background:#fff;border:1px solid #e4dccd;border-inline-start:5px solid #0f9d90;border-radius:9px;padding:12px 16px;font-size:21px;line-height:1.4}
+#s-funnel .band{margin-top:12px;font-size:20px}
+/* s-map: seven strategies */
+#s-map .s5-map td,#s-map .s5-map th{font-size:20px;padding:7px 12px;line-height:1.35}
+#s-map .s5-map td:nth-child(2){white-space:nowrap}
+#s-map .s5t{display:inline-block;background:#eef3fd;color:#1b2d55;border-radius:7px;padding:2px 8px;font-size:18px;font-weight:700;white-space:nowrap}
+#s-map .band{font-size:20px;margin-top:12px}
+/* a-name */
+#a-name .stbl td{padding:16px 12px;font-size:22px}#a-name .tasktxt{font-size:21px}
+/* s-next: one card per strategy */
+#s-next .scg{display:grid;grid-template-columns:1.5fr repeat(3,1fr);grid-template-rows:auto auto;gap:12px}
+#s-next .sc{position:relative;min-height:200px;background:#fff;border:1px solid #e4dccd;border-radius:12px;padding:14px 16px 38px;box-shadow:0 2px 0 var(--line)}
+#s-next .sc.on{grid-row:span 2;border:2px solid #0f9d90;background:#f4fbf9}
+#s-next .sc-h b{display:block;font-size:24px;color:#16213a}#s-next .sc-h em{font-style:normal;font-size:18px;color:var(--mut)}
+#s-next .sc-v{margin-top:8px;font-size:20px;color:#2a3858}
+#s-next .sc-e{margin-top:10px;font-size:16px;color:#8a93aa;border:1.5px dashed #c8cfdd;border-radius:8px;padding:6px 8px;text-align:center}
+#s-next .sc dl{margin:14px 0 0;display:grid;grid-template-columns:auto 1fr;gap:10px 12px;font-size:21px}
+#s-next .sc dt{font-weight:800;color:#0b7a70}#s-next .sc dd{margin:0}
+#s-next .sc-t{position:absolute;bottom:8px;inset-inline-start:12px;font-size:15.5px;font-weight:800;color:#fff;background:#1b2d55;border-radius:6px;padding:1px 9px}
+#s-next .sc.on .sc-t{background:#0f9d90}
+#s-next .band{margin-top:12px;font-size:19.5px}
+#s-rec5 .rv-q{font-size:27px}#s-rec5 .rv ul{font-size:21px;line-height:1.6}#s-rec5 .rv-l{font-size:20px}#s-rec5 .rv{padding-top:18px;padding-bottom:18px}#s-rec5 .band{font-size:21px}

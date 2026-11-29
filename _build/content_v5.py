@@ -1,4 +1,4 @@
-# Lesson 5, part 4 (at the end of the meeting, as time allows): where options and futures trade.
+# PARKED for meeting 12 (2026-11-29): where options and futures trade. Not loaded by any lesson; set the opener's part number when it is used.
 # Taken from the parked content_c2.py (lesson 3, old part 2). The swap slides stay parked there for the swaps lesson.
 opener(4, 'זירות המסחר: בורסה ושוק מעבר לדלפק', 'שאלת החלק: מה ההבדל בין עסקה בבורסה לעסקה ישירה מול בנק?',
        ['הבורסות: השמות המלאים, ומה כל אחת עושה', 'מסלקה (Clearing house) וסיכון צד נגדי (Counterparty risk)', 'שוק מעבר לדלפק (Over The Counter)', 'פעילות: באיזו זירה תבצעו את העסקה?'], 15,

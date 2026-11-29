@@ -2,7 +2,7 @@
 import os, re
 H = os.path.dirname(os.path.abspath(__file__))
 n = lambda s: f'<span class="n">{s}</span>'
-UP = [(6, 'חוזה עתידי בפועל, השחקנים ומקרה בוחן'), (7, 'אסטרטגיות באופציות'), (8, 'עקרונות בתמחור'), (9, 'אופציות אירופאיות ואמריקאיות: מימוש מוקדם וחסמים'), (10, 'גידור סיכוני ריבית ומטבע: עסקאות החלפה (Swap) לעומק'), (11, 'מכשירים מורכבים וניהול סיכונים ארגוני'), (12, 'כשלים מפורסמים, השוק הישראלי וקריירה'), (13, 'סיכום לקראת המבחן')]
+UP = [(6, 'אסטרטגיות: מרווחים והגנה על מניה'), (7, 'אסטרטגיות לשוק תנודתי, ובחירה בין חלופות'), (8, 'עקרונות בתמחור'), (9, 'אופציות אירופאיות ואמריקאיות: מימוש מוקדם וחסמים'), (10, 'גידור סיכוני ריבית ומטבע: עסקאות החלפה (Swap) לעומק'), (11, 'מכשירים מורכבים, ניהול סיכונים וכשלים מפורסמים'), (12, 'זירות המסחר, חוזה עתידי בפועל והשוק הישראלי'), (13, 'סיכום לקראת המבחן')]
 ups = ''.join(f'<li><span class="un">{n(i)}</span><span>{t}</span><em>בקרוב</em></li>' for i, t in UP)
 src = open(os.path.join(H, '..', '..', 'finance-for-managers', 'index.html'), encoding='utf8').read()
 css = re.search(r'<style>(.*?)</style>', src, re.S).group(1)
@@ -179,7 +179,7 @@ page = f'''<!doctype html>
 <tr><td>סימולטור המסחר</td><td>התנסות</td><td>שמונה משימות שנבדקות אוטומטית</td></tr>
 <tr><td>קובץ התרגול: שישה גיליונות</td><td>1 עד 3</td><td>כל נושאי השיעור, עם קובץ פתרונות נפרד</td></tr>
 </table>
-<p class="hw-how">מה שלא הספקנו במפגש 3 (זירות המסחר, עסקת החלפה, חוזה עתידי בפועל, השחקנים ומקרה הבוחן) עבר למפגשים 5 ו-6, אחרי מפגש התרגול.</p>
+<p class="hw-how">מה שלא הספקנו במפגש 3 עבר להמשך הקורס: עסקת ההחלפה למפגש 10, וזירות המסחר, חוזה עתידי בפועל והשחקנים למפגש 12.</p>
 </div>
 </article>
 <article class="lec" id="lesson-4">
@@ -215,7 +215,7 @@ page = f'''<!doctype html>
 </div>
 </article>
 <article class="lec" id="lesson-5">
-<div class="lec-head"><div class="lec-n">5</div><div><h3>המשך החזרה ברמת בחינה: כמה אופציות, נתונים חיים ושאלה מלאה <span class="draft">טיוטה משוערת</span></h3><div class="sub">{n('30.11.2026')} · שני הסגנונות שנשארו ממפגש {n(4)} · המערך עשוי להתעדכן עד המפגש</div></div></div>
+<div class="lec-head"><div class="lec-n">5</div><div><h3>כמה אופציות, נתונים חיים ומבוא לאסטרטגיות <span class="draft">טיוטה משוערת</span></h3><div class="sub">{n('30.11.2026')} · שני הסגנונות שנשארו ממפגש {n(4)} · המערך עשוי להתעדכן עד המפגש</div></div></div>
 <div class="lec-body">
 <div><h4>מה עושים בשיעור</h4><ul class="learn">
 <li>תזכורת קצרה: שלושת הסגנונות של מפגש 4</li>
@@ -223,14 +223,15 @@ page = f'''<!doctype html>
 <li>נתונים חיים: קטע עיתונות, פעילות ״מגדר או ספקולנט?״, Call מול חוזה אקדמה (Forward), ואותו Put בידי מגדרת ובידי ספקולנט</li>
 <li>שאלה 5 מלאה, בתנאי בחינה: מהקטע, דרך טבלה ותרשים של שלוש חלופות, ועד ההמלצה</li>
 <li>״לפני שמגישים״: שש בדיקות</li>
-<li>בסוף המפגש, לפי הזמן: זירות המסחר (בורסה, מסלקה ושוק מעבר לדלפק)</li>
+<li>נושא חדש, מבוא לאסטרטגיות מוכרות: אסטרטגיה עירומה ומשולבת, המשפך מתפיסת שוק ועד שיקול דעת, מפת האסטרטגיות של הקורס, ומה כבר בניתם בלי לדעת איך קוראים לזה</li>
+<li>האסטרטגיה הראשונה עד הסוף: קניית אוכף (Long Straddle), בטבלה, בתרשים ובשיקול דעת. במפגשים 6 ו-7 נרחיב</li>
 </ul></div>
 <div><h4>חומרי השיעור</h4><div class="links">
-<a class="lk p" href="lectures/lecture-5/presentation.html"><span class="e">🖥️</span><span><b>מצגת השיעור (טיוטה משוערת)</b><span class="d">{n(48)} שקפים, {n(18)} גיליונות Excel חיים עם פתרון שנבנה קליק אחר קליק</span></span></a>
+<a class="lk p" href="lectures/lecture-5/presentation.html"><span class="e">🖥️</span><span><b>מצגת השיעור (טיוטה משוערת)</b><span class="d">{n(54)} שקפים, {n(21)} גיליונות Excel חיים עם פתרון שנבנה קליק אחר קליק</span></span></a>
 <a class="lk s" href="lectures/lecture-5/summary.pdf"><span class="e">📄</span><span><b>סיכום השיעור (PDF, טיוטה משוערת)</b><span class="d">העיקרים, השאלות עם דרך הפתרון, והמענה לסעיף התיאורטי</span></span></a>
-<a class="lk x" href="materials/exam-review-5.xlsx" download><span class="e">📊</span><span><b>שאלות המפגש, במבנה הבחינה (Excel)</b><span class="d">שש השאלות של המפגש: השאלה בראש הגיליון, והפתרון מתחתיה</span></span></a>
+<a class="lk x" href="materials/exam-review-5.xlsx" download><span class="e">📊</span><span><b>שאלות המפגש, במבנה הבחינה (Excel)</b><span class="d">שבע השאלות של המפגש: השאלה בראש הגיליון, והפתרון מתחתיה</span></span></a>
 <a class="lk r" href="materials/exam-review-5-solutions.xlsx" download><span class="e">✅</span><span><b>פתרונות לשאלות המפגש (Excel)</b><span class="d">נוסחאות חיות, תרשימים, והמענה לסעיפים התיאורטיים</span></span></a>
-<a class="lk x" href="materials/self-practice-5.xlsx" download><span class="e">🎯</span><span><b>קובץ תרגול עצמי (Excel)</b><span class="d">{n(8)} שאלות בסגנון הבחינה: שלוש ״נסו לבד״ מהמפגש, וחמש לתרגול עצמי</span></span></a>
+<a class="lk x" href="materials/self-practice-5.xlsx" download><span class="e">🎯</span><span><b>קובץ תרגול עצמי (Excel)</b><span class="d">{n(9)} שאלות: ארבע ״נסו לבד״ מהמפגש, וחמש לתרגול עצמי</span></span></a>
 <a class="lk r" href="materials/self-practice-5-solutions.xlsx" download><span class="e">✅</span><span><b>פתרונות לתרגול העצמי (Excel)</b><span class="d">פותחים רק אחרי שפותרים את כל השאלה</span></span></a>
 </div></div>
 </div>
