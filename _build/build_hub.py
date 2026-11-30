@@ -233,7 +233,7 @@ page = f'''<!doctype html>
 <a class="lk r" href="materials/exam-review-5-solutions.xlsx" download><span class="e">✅</span><span><b>פתרונות לשאלות המפגש (Excel)</b><span class="d">נוסחאות חיות, תרשימים, והמענה לסעיפים התיאורטיים</span></span></a>
 <a class="lk x" href="materials/self-practice-5.xlsx" download><span class="e">🎯</span><span><b>קובץ תרגול עצמי (Excel)</b><span class="d">{n(9)} שאלות: ארבע ״נסו לבד״ מהמפגש, וחמש לתרגול עצמי</span></span></a>
 <a class="lk r" href="materials/self-practice-5-solutions.xlsx" download><span class="e">✅</span><span><b>פתרונות לתרגול העצמי (Excel)</b><span class="d">פותחים רק אחרי שפותרים את כל השאלה</span></span></a>
-</div></div>
+</div><div class="rec" id="recording-5"><h4>🎥 הקלטת השיעור · {n('30.11.2026')}</h4><div class="recbox"><iframe src="https://www.youtube.com/embed/fNSUAZZwXf4" title="הקלטת שיעור 5" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><a class="yt" href="https://youtu.be/fNSUAZZwXf4" target="_blank" rel="noopener">לצפייה ב-YouTube</a></div></div>
 </div>
 </article>
 <h2 class="sec" style="margin-top:36px">השיעורים הבאים</h2>
