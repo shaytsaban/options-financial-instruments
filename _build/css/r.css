@@ -61,7 +61,7 @@
 /* a-name */
 #a-name .stbl td{padding:16px 12px;font-size:22px}#a-name .tasktxt{font-size:21px}
 /* s-next: one card per strategy */
-#s-next .scg{display:grid;grid-template-columns:1.5fr repeat(3,1fr);grid-template-rows:auto auto;gap:12px}
+#s-next .scg{display:grid;grid-template-columns:1.4fr repeat(4,1fr);grid-template-rows:auto auto;gap:12px}
 #s-next .sc{position:relative;min-height:200px;background:#fff;border:1px solid #e4dccd;border-radius:12px;padding:14px 16px 38px;box-shadow:0 2px 0 var(--line)}
 #s-next .sc.on{grid-row:span 2;border:2px solid #0f9d90;background:#f4fbf9}
 #s-next .sc-h b{display:block;font-size:24px;color:#16213a}#s-next .sc-h em{font-style:normal;font-size:18px;color:var(--mut)}
@@ -71,6 +71,7 @@
 #s-next .sc dt{font-weight:800;color:#0b7a70}#s-next .sc dd{margin:0}
 #s-next .sc-t{position:absolute;bottom:8px;inset-inline-start:12px;font-size:15.5px;font-weight:800;color:#fff;background:#1b2d55;border-radius:6px;padding:1px 9px}
 #s-next .sc.on .sc-t{background:#0f9d90}
+#s-next .sc.nx{border:2.5px solid #ff6a4d;background:#fff6f3}#s-next .sc.nx .sc-t{background:#ff6a4d}#s-next .sc.nx .sc-e{border-color:#ffb5a5;color:#c4452c}
 #s-next .band{margin-top:12px;font-size:19.5px}
 #s-rec5 .rv-q{font-size:27px}#s-rec5 .rv ul{font-size:21px;line-height:1.6}#s-rec5 .rv-l{font-size:20px}#s-rec5 .rv{padding-top:18px;padding-bottom:18px}#s-rec5 .band{font-size:21px}
 /* x4: the approach shown in class, solved from an empty sheet with slopes (xs.js) */
@@ -207,7 +208,7 @@
 .t6 .t6g .def p{font-size:21px}.t6 .t6g .def .demo{font-size:19px;line-height:1.5}.t6 .t6g .def .dn{font-size:24px}.t6 .t6g .def{padding:16px 18px}.t6 .band{font-size:20.5px;margin-top:16px}
 .zo-t td.hd0{background:#fff}
 .zo-i{display:flex;flex-direction:column;gap:8px;min-width:340px;font-size:18px}.zo-i b{font-size:20px;color:#1b2d55}.zo-i div{background:#fff7d6;border:1px solid #ecd58a;border-radius:8px;padding:6px 12px}.zo-i div.pop{animation:xsin .5s ease-out both}.zo-i em{font-style:normal;color:#8a93aa;font-size:15px;margin-top:6px}
-#s-route .r6route{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+#s-route .r6route{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 #s-route .r6card{background:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 2px 0 var(--line),0 10px 24px rgba(22,33,58,.08);display:flex;flex-direction:column;gap:8px;border-top:6px solid #ff6a4d;transition:transform .2s}
 #s-route .r6card:hover{transform:translateY(-3px)}
 #s-route .r6i{height:92px;display:flex;align-items:center;justify-content:center;background:#f6f3ec;border-radius:12px}#s-route .r6i svg{height:76px;width:auto}
@@ -309,3 +310,25 @@
 .gA .gtab td.gs{font-weight:800;font-size:19px;background:#f6f3ec}.gA .gtab td.gt2{background:#eef3fd}.gA .gtab td.gt2 b{color:#0b3fa8}
 .gA .gnote{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
 .game .gmini{display:inline-table;margin-inline-start:12px;vertical-align:middle;font-size:15px}.game .gmini td,.game .gmini th{padding:2px 8px;text-align:center}
+/* lesson 6, part 2: the short straddle (7.12.2026) */
+.f8s .f8{gap:22px;align-items:stretch}
+.f8s .gside{flex:1 1 0;min-width:0;gap:12px;background:#f7f4ec;border-radius:14px;padding:16px 18px}
+.f8s .gt{font-size:24px;color:#1b2d55}
+.f8s .gl{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid #e4dccd;border-radius:10px;padding:12px 16px;font-size:21px;line-height:1.5}
+.f8s .gl b{flex:none;width:30px;height:30px;border-radius:50%;background:#1b2d55;color:#fff;display:grid;place-items:center;font-size:16px}
+.f8s .f8x{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#eef7ff;border:1.5px dashed #1f5fd6;border-radius:10px;padding:10px 14px;font-size:20px}
+.f8s .f8x em{font-style:normal;color:#5d6a86}
+.f8s .band{margin-top:16px;font-size:20px}
+.n8s .gst{padding:12px 18px;font-size:22px;margin-bottom:14px;background:#fff7e0;border:1.5px solid #f0b429;border-radius:12px}
+.n8s .n8{gap:16px;align-items:stretch}.n8s .n8c{flex:1 1 0;min-width:0;display:flex}.n8s .n8c>.numq{flex:1}
+.n8s .numq .q{font-size:21px}
+.n8s .band{margin-top:16px;font-size:20px}
+.sum6s .sum6 td,.sum6s .sum6 th{font-size:21px;padding:12px 14px;vertical-align:middle}
+.sum6s .band{margin-top:14px;font-size:20px}
+.mir8{width:100%}.mir8 td,.mir8 th{font-size:21px;padding:9px 12px;text-align:center}.mir8 .mb b{color:#d9472b}.mir8 .mw b{color:#16213a}
+.biz7 .b8{gap:14px;margin-top:14px}.biz7 .b8c{flex:1 1 0;display:flex;flex-direction:column;gap:4px;border-radius:12px;padding:12px 16px;font-size:20px;background:#fff;border:1.5px solid #c6dfcf}
+.biz7 .b8c b{font-size:21px;color:#16213a}.biz7 .b8c.up{border-color:#25a65f;background:#eef9f2}.biz7 .b8c.dn{border-color:#e0454f;background:#fdf0f1}
+.n8s .n8g{gap:16px;align-items:stretch}.n8s .n8q{flex:1 1 0;min-width:0;gap:10px}.n8s .n8ch{flex:0 0 520px;padding:10px}.n8s .n8ch .gt{font-size:19px;color:#1b2d55}
+.sum6s .shp6{width:90px;height:50px;display:block;margin:auto}
+.n8s .numq{padding:10px 16px}.n8s .numq .fbbar{padding:7px 12px;font-size:17.5px;margin-top:6px}.n8s .numq .numrow{margin-top:6px}
+.mir8 td{padding:15px 12px;font-size:23px}

@@ -2,7 +2,7 @@
 import os, re
 H = os.path.dirname(os.path.abspath(__file__))
 n = lambda s: f'<span class="n">{s}</span>'
-UP = [(7, 'אסטרטגיות: מרווחים והגנה על מניה'), (8, 'אסטרטגיות לשוק תנודתי, ובחירה בין חלופות'), (9, 'עקרונות בתמחור'), (10, 'אופציות אירופאיות ואמריקאיות: מימוש מוקדם וחסמים'), (11, 'גידור סיכוני ריבית ומטבע: עסקאות החלפה (Swap) לעומק'), (12, 'זירות המסחר, מכשירים מורכבים וכשלים מפורסמים'), (13, 'סיכום לקראת המבחן')]
+UP = [(7, 'אסטרטגיות: מרווחים והגנה על מניה, עם תרגול רב'), (8, 'אסטרטגיות: שוקת, פרפר ובחירה בין חלופות'), (9, 'עקרונות בתמחור'), (10, 'אופציות אירופאיות ואמריקאיות: מימוש מוקדם וחסמים'), (11, 'גידור סיכוני ריבית ומטבע: עסקאות החלפה (Swap) לעומק'), (12, 'מנתונים כלכליים לאסטרטגיה, זירות המסחר וכשלים מפורסמים'), (13, 'סיכום לקראת המבחן')]
 ups = ''.join(f'<li><span class="un">{n(i)}</span><span>{t}</span><em>בקרוב</em></li>' for i, t in UP)
 src = open(os.path.join(H, '..', '..', 'finance-for-managers', 'index.html'), encoding='utf8').read()
 css = re.search(r'<style>(.*?)</style>', src, re.S).group(1)
@@ -17,6 +17,11 @@ css += '''
 .lec-body .rec a.yt{display:inline-block;margin-top:8px;font-weight:700;font-size:15px;color:var(--navy2);text-decoration:underline}
 .contact{margin-top:14px;background:#fff7e0;border:2px solid #f0b429;border-radius:18px;padding:16px 24px;display:flex;gap:16px;align-items:center}
 .contact .ic{font-size:34px;flex:none}
+.ann{margin-top:14px;background:#eef9f2;border:2px solid #25a65f;border-radius:18px;padding:16px 24px;display:flex;gap:16px;align-items:flex-start}
+.ann .ic{font-size:34px;flex:none}.ann .tag{display:inline-block;background:#25a65f;color:#fff;font-weight:800;font-size:14.5px;border-radius:999px;padding:2px 12px}
+.ann h2{font-size:21px;font-weight:800;color:var(--navy2);margin:6px 0 4px}.ann p,.ann li{font-size:16.5px;line-height:1.5;color:#24324d}.ann ul{margin:6px 0 8px;padding-right:20px}
+.ann .go2{display:inline-block;margin-top:2px;background:#1b2d55;color:#fff;font-weight:800;border-radius:10px;padding:7px 16px;text-decoration:none}
+@media (max-width:760px){.ann{padding:14px 16px}.ann .ic{display:none}}
 .contact h2{font-size:20px;font-weight:800;line-height:1.3;color:var(--navy2)}
 .contact h2 a{direction:ltr;unicode-bidi:isolate;display:inline-block;text-decoration:underline;overflow-wrap:anywhere}
 .contact p{font-size:16.5px;line-height:1.45;margin-top:3px;color:#4a4130}
@@ -85,6 +90,15 @@ page = f'''<!doctype html>
 <div class="ic">✉️</div>
 <div><h2>פניות לד״ר שי צבאן רק במייל: <a href="mailto:shay.tsaban@gmail.com">shay.tsaban@gmail.com</a></h2>
 <p>תכתובות בכל ערוץ אחר לא ייענו. <b>חובה לרשום בכל תכתובת את שם המוסד ואת שם הקורס.</b></p></div>
+</section>
+<section class="ann" id="update">
+<div class="ic">📣</div>
+<div><span class="tag">עדכון · {n('7.12.2026')}</span><h2>מה מומלץ לתרגל השבוע</h2>
+<p>במפגש 6 הגענו עד שקף {n(26)}, ומשם המשכנו בכיתה לכתיבת אוכף. המצגת של מפגש 6 עודכנה בהתאם: <b>שקפים {n(1)} עד {n(26)}</b>, ואחריהם <b>חלק 2, כתיבת אוכף</b>, על פי הגיליון מהכיתה (הילה וקקמייקה).</p>
+<ul><li><b>לתרגול:</b> קניית אוכף וכתיבת אוכף בלבד. שאלות המפגש (שתי שאלות), וקובץ התרגילים לבית ({n(5)} שאלות), כל אחד עם קובץ פתרונות.</li>
+<li><b>לא לתרגול כרגע:</b> קטעי עיתונות ונתונים כלכליים. הם הוסרו מהמפגש ויילמדו רק בהמשך הקורס, אחרי שנלמד ונתרגל את כל האסטרטגיות.</li>
+<li><b>במפגשים הבאים:</b> אסטרטגיה אחר אסטרטגיה, עם תרגול רב: מרווחים, הגנה על מניה, הכנסה ממניה, שוקת ופרפר.</li></ul>
+<a class="go2" href="#lesson-6">לחומרי מפגש 6</a></div>
 </section>
 <div class="solutions">
 <div class="ic">📋</div>
@@ -236,7 +250,7 @@ page = f'''<!doctype html>
 </div>
 </article>
 <article class="lec" id="lesson-6">
-<div class="lec-head"><div class="lec-n">6</div><div><h3>אסטרטגיות מובנות, ונתונים חיים</h3><div class="sub">{n('7.12.2026')} · סיכום מפגש 5, החזרה שנשארה, ונושא חדש</div></div></div>
+<div class="lec-head"><div class="lec-n">6</div><div><h3>אסטרטגיות מובנות: קניית אוכף וכתיבת אוכף</h3><div class="sub">{n('7.12.2026')} · סיכום מפגש 5, מבוא לאסטרטגיות מובנות, והאוכף משני הצדדים</div></div></div>
 <div class="lec-body">
 <div><h4>מה עושים בשיעור</h4><ul class="learn">
 <li>סיכום מפגש 5: השילובים שבנינו בעצמנו, כל שורה עם הנוסחה שלה באקסל</li>
@@ -244,14 +258,15 @@ page = f'''<!doctype html>
 <li>רצפה, תקרה, עלות הגידור והשתתפות עצמית, כל מושג עם דוגמה</li>
 <li>שלוש משפחות: מרווחים, מניה ואופציה, ותנודתיות. לכל משפחה תרשים, נוסחה לכל טור, ומסך שבונה את הגיליון מאפס</li>
 <li>קניית אוכף עד הסוף, בטבלה, בתרשים ובשיקול דעת</li>
-<li>בסוף: נתונים חיים מקטע עיתונות, ושאלה מלאה מהקטע ועד ההמלצה</li>
+<li>כתיבת אוכף, האסטרטגיה ההפוכה: הילה וקקמייקה, טבלה מ-{n(0)} עד {n(200)}, נקודות איזון {n(85)} ו-{n(115)}, ושינוי מרבי של {n('15%')}</li>
+<li>הקונה מול הכותב: אותה עסקה משני הצדדים, ותרגול: מי קונה אוכף ומי כותב</li>
 </ul></div>
 <div><h4>חומרי השיעור</h4><div class="links">
-<a class="lk p" href="lectures/lecture-6/presentation.html"><span class="e">🖥️</span><span><b>מצגת השיעור</b><span class="d">{n(51)} שקפים, {n(12)} גיליונות Excel חיים. בכל גיליון: ״רוצים להתחיל מאקסל ריק?״</span></span></a>
-<a class="lk s" href="lectures/lecture-6/summary.pdf"><span class="e">📄</span><span><b>סיכום השיעור (PDF)</b><span class="d">המשפך, המשפחות עם נוסחה לכל טור, קניית אוכף, ונתונים חיים</span></span></a>
-<a class="lk x" href="materials/exam-review-6.xlsx" download><span class="e">📊</span><span><b>שאלות המפגש (Excel)</b><span class="d">ארבע השאלות של המפגש: השאלה בראש הגיליון, והפתרון מתחתיה</span></span></a>
+<a class="lk p" href="lectures/lecture-6/presentation.html"><span class="e">🖥️</span><span><b>מצגת השיעור</b><span class="d">{n(49)} שקפים, {n(9)} גיליונות Excel חיים. בכל גיליון: ״רוצים להתחיל מאקסל ריק?״</span></span></a>
+<a class="lk s" href="lectures/lecture-6/summary.pdf"><span class="e">📄</span><span><b>סיכום השיעור (PDF)</b><span class="d">המשפך, המשפחות עם נוסחה לכל טור, קניית אוכף וכתיבת אוכף</span></span></a>
+<a class="lk x" href="materials/exam-review-6.xlsx" download><span class="e">📊</span><span><b>שאלות המפגש (Excel)</b><span class="d">שתי השאלות של המפגש, קניית אוכף וכתיבת אוכף: השאלה בראש הגיליון, והפתרון מתחתיה</span></span></a>
 <a class="lk r" href="materials/exam-review-6-solutions.xlsx" download><span class="e">✅</span><span><b>פתרונות לשאלות המפגש (Excel)</b><span class="d">נוסחאות חיות, תרשימים, והמענה לסעיפים התיאורטיים</span></span></a>
-<a class="lk x" href="materials/self-practice-6.xlsx" download><span class="e">🎯</span><span><b>תרגילים לבית (Excel)</b><span class="d">{n(5)} שאלות: שתי ״נסו לבד״ מהמפגש, ושלוש לתרגול עצמי</span></span></a>
+<a class="lk x" href="materials/self-practice-6.xlsx" download><span class="e">🎯</span><span><b>תרגילים לבית (Excel)</b><span class="d">{n(5)} שאלות, על שני סוגי האוכף בלבד: שתי ״נסו לבד״ מהמפגש, ושלוש לתרגול עצמי</span></span></a>
 <a class="lk r" href="materials/self-practice-6-solutions.xlsx" download><span class="e">✅</span><span><b>פתרונות לתרגילים לבית (Excel)</b><span class="d">פותחים רק אחרי שפותרים את כל השאלה</span></span></a>
 </div></div>
 </div>
