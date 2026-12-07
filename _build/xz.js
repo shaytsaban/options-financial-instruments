@@ -57,7 +57,8 @@ function open(el){const sp=JSON.parse(el.dataset.spec),slide=el.closest('.slide'
  ov.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('[data-a]');if(!b)return;if(b.dataset.a==='x')close();else if(b.dataset.a==='n')show(k+1);else if(b.dataset.a==='p')show(k-1);});
  D.addEventListener('click',e=>{const q=[...D.children].indexOf(e.target);if(q>=0)show(q);});
  show(0);ov.__z={show,close,n:ST.length};window.__zCur=ov;return ov;}
-function mount(){document.querySelectorAll('.zc[data-spec]').forEach(el=>{if(el.dataset.done)return;el.dataset.done=1;const sp=JSON.parse(el.dataset.spec);
+function mount(){document.addEventListener('click',e=>{const t=e.target.closest('.ztip');document.querySelectorAll('.ztip.open').forEach(x=>{if(x!==t)x.classList.remove('open');});if(t){e.stopPropagation();t.classList.toggle('open');}},true);
+ document.querySelectorAll('.zc[data-spec]').forEach(el=>{if(el.dataset.done)return;el.dataset.done=1;if(el.dataset.static){el.insertAdjacentHTML('beforeend','<span class="zc-go">🔍 בונים באקסל</span>');el.addEventListener('click',e=>{e.stopPropagation();open(el);});return;}const sp=JSON.parse(el.dataset.spec);
   const w=el.closest('.zrow.n3')?340:470;const lg='<div class="zlg2">'+sp.comps.map((c,i)=>`<span><i style="border-color:${COL[i]}"></i><bdi>${c.lab}</bdi></span>`).join('')+'<span><i class="t"></i>Total</span></div>';el.innerHTML=svg(sp,{w,h:w===340?165:200})+lg+'<span class="zc-go">🔍 בונים באקסל</span>';
   el.addEventListener('click',e=>{e.stopPropagation();open(el);});});}
 window.__zOpen=open;

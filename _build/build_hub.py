@@ -241,13 +241,13 @@ page = f'''<!doctype html>
 <div><h4>מה עושים בשיעור</h4><ul class="learn">
 <li>סיכום מפגש 5: השילובים שבנינו בעצמנו, כל שורה עם הנוסחה שלה באקסל</li>
 <li>מהשילובים אל אסטרטגיות מובנות, שלכל אחת תפקיד מוגדר: המשפך ומפת האסטרטגיות</li>
-<li>רצפה, תקרה, ויתור והשתתפות עצמית, כל מושג עם דוגמה</li>
+<li>רצפה, תקרה, עלות הגידור והשתתפות עצמית, כל מושג עם דוגמה</li>
 <li>שלוש משפחות: מרווחים, מניה ואופציה, ותנודתיות. לכל משפחה תרשים, נוסחה לכל טור, ומסך שבונה את הגיליון מאפס</li>
 <li>קניית אוכף עד הסוף, בטבלה, בתרשים ובשיקול דעת</li>
 <li>בסוף: נתונים חיים מקטע עיתונות, ושאלה מלאה מהקטע ועד ההמלצה</li>
 </ul></div>
 <div><h4>חומרי השיעור</h4><div class="links">
-<a class="lk p" href="lectures/lecture-6/presentation.html"><span class="e">🖥️</span><span><b>מצגת השיעור</b><span class="d">{n(43)} שקפים, {n(12)} גיליונות Excel חיים, ושלוש משפחות אסטרטגיה שנבנות באקסל</span></span></a>
+<a class="lk p" href="lectures/lecture-6/presentation.html"><span class="e">🖥️</span><span><b>מצגת השיעור</b><span class="d">{n(46)} שקפים, {n(12)} גיליונות Excel חיים. בכל גיליון: ״רוצים להתחיל מאקסל ריק?״</span></span></a>
 <a class="lk s" href="lectures/lecture-6/summary.pdf"><span class="e">📄</span><span><b>סיכום השיעור (PDF)</b><span class="d">המשפך, המשפחות עם נוסחה לכל טור, קניית אוכף, ונתונים חיים</span></span></a>
 <a class="lk x" href="materials/exam-review-6.xlsx" download><span class="e">📊</span><span><b>שאלות המפגש (Excel)</b><span class="d">ארבע השאלות של המפגש: השאלה בראש הגיליון, והפתרון מתחתיה</span></span></a>
 <a class="lk r" href="materials/exam-review-6-solutions.xlsx" download><span class="e">✅</span><span><b>פתרונות לשאלות המפגש (Excel)</b><span class="d">נוסחאות חיות, תרשימים, והמענה לסעיפים התיאורטיים</span></span></a>
