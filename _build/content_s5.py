@@ -136,14 +136,15 @@ def _zv(c, S): return c['q'] * (S - c['k']) if c['t'] == 'S' else c['q'] * ((max
 def _zsvg(sp, W, H, steps):
     """Static payoff chart: axes first, then each component, then the total, then each mark, one deck click each."""
     tot = lambda S: sum(_zv(c, S) for c in sp['comps'])
+    x0, x1 = sp.get('xr', (70, 130)); _ZX = list(range(x0, x1 + 1, 5))
     vals = [tot(S) for S in _ZX] + [v for c in sp['comps'] for S in _ZX for v in [_zv(c, S)] if abs(v) <= 45]
     lo = (min(min(vals), 0) - 2) // 10 * 10; hi = -((-(max(max(vals), 0) + 2)) // 10) * 10
     ml, mr, mt, mb = 34, 10, 10, 24
-    X = lambda S: ml + (S - 70) / 60 * (W - ml - mr); Y = lambda v: mt + (hi - max(lo, min(hi, v))) / (hi - lo) * (H - mt - mb)
+    X = lambda S: ml + (S - x0) / (x1 - x0) * (W - ml - mr); Y = lambda v: mt + (hi - max(lo, min(hi, v))) / (hi - lo) * (H - mt - mb)
     g = []
     for v in range(int(lo), int(hi) + 1, 10):
         g.append(f'<line x1="{ml}" x2="{W - mr}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" class="{"z0" if v == 0 else "zg"}"/><text x="{ml - 5}" y="{Y(v) + 4:.1f}" text-anchor="end" class="zk">{str(v).replace("-", "−")}</text>')
-    for S in (70, 80, 90, 100, 110, 120, 130): g.append(f'<text x="{X(S):.1f}" y="{H - 7}" text-anchor="middle" class="zk">{S}</text>')
+    for S in range(x0, x1 + 1, 10): g.append(f'<text x="{X(S):.1f}" y="{H - 7}" text-anchor="middle" class="zk">{S}</text>')
     for i, c in enumerate(sp['comps']):
         pts = ' '.join(f'{X(S):.1f},{Y(_zv(c, S)):.1f}' for S in _ZX)
         g.append(f'<g class="st" data-n="{steps["c"][i] * 10}"><polyline class="zc-l zd" stroke="{_ZC[i]}" points="{pts}"/></g>')
@@ -186,43 +187,74 @@ for _sid, _t, _h, _lead, _specs in _FAMS:
       kick='חלק 1 · מבוא למשפחה', cls='s5 zfam')
 
 # ---------------------------------------------------------------- a first game: one shape per slide, built slowly, then name it and say what it means
+_SHP = {'bull': '6,20 18,20 30,6 42,6', 'bear': '6,6 18,6 30,20 42,20', 'strad': '6,4 24,22 42,4', 'strang': '6,4 16,20 32,20 42,4',
+        'pp': '6,20 20,20 42,2', 'cc': '6,24 26,6 42,6', 'collar': '6,20 18,20 30,6 42,6'}
+_OPT = {'bull': ('מרווח עולה', 'Call קנוי ו-Call כתוב. רצפה, עלייה, ותקרה'),
+        'bear': ('מרווח יורד', 'Put קנוי ו-Put כתוב. תקרה משמאל, ירידה, ורצפה'),
+        'strad': ('קניית אוכף', 'Call ו-Put קנויים באותו מחיר מימוש. צורת V'),
+        'strang': ('קניית שוקת', 'Call ו-Put קנויים, במחירי מימוש שונים. תחתית שטוחה, ושני צדדים עולים'),
+        'pp': ('Protective Put', 'מניה ו-Put קנוי. רצפה, ואז עלייה בלי תקרה'),
+        'cc': ('Covered Call', 'מניה ו-Call כתוב. עלייה, ואז תקרה')}
+def _o(k):
+    a, b = _OPT[k]
+    return (f'<span class="gop"><svg viewBox="0 0 48 26" class="gic"><line x1="2" y1="14" x2="46" y2="14" stroke="#c8cfdd" stroke-width="1.5"/>'
+            f'<polyline points="{_SHP[k]}" fill="none" stroke="#16213a" stroke-width="3" stroke-linejoin="round"/></svg><span><b>{a}</b><small>{b}</small></span></span>')
 _GAME = [
  ('g-1', _spec('g1', 'צורה 1', '', '', [dict(lab='Long Call 60', t='C', k=60, p=3.5, q=1), dict(lab='Short Call 70', t='C', k=70, p=1, q=-1)],
-              [dict(x=62.5, y=0, t='איזון: 62.5'), dict(x=67, y=7.5, t='תקרה: 7.5')], []),
+              [dict(x=62.5, y=0, t='איזון: 62.5'), dict(x=76, y=7.5, t='תקרה: 7.5')], []) | dict(xr=(45, 85)),
   ['קו אחד שטוח למטה: מתחת ל-60, הפסד קבוע של 2.5. זו הפרמיה נטו.', 'בין 60 ל-70 הקו עולה: שקל על כל שקל במחיר.', 'מעל 70 הקו שוב שטוח, על 7.5: ה-Call הכתוב עוצר את הרווח.'],
-  'רצפה למטה, עלייה באמצע, ותקרה למעלה. איזו אסטרטגיה זו?', ['מרווח עולה (Bull Spread)', 'קניית אוכף (Long Straddle)', 'מרווח יורד (Bear Spread)', 'Covered Call'],
+  'רצפה למטה, עלייה באמצע, ותקרה למעלה. איזו מהארבע מתאימה לצורה? ליד כל אחת: הצורה שלה, והמבנה.', [_o('bull'), _o('strad'), _o('bear'), _o('cc')],
   'Call קנוי ו-Call כתוב במחיר מימוש גבוה יותר: מרוויחים מעלייה, בעלות נמוכה, עד תקרה.',
   'המשמעות: המשקיע צופה עלייה מתונה. הוא מוכן לוותר על רווח מעל 70, כדי לשלם 2.5 במקום 3.5.'),
  ('g-2', _spec('g2', 'צורה 2', '', '', [dict(lab='מניה', t='S', k=100, p=0, q=1), dict(lab='Long Put 95', t='P', k=95, p=3, q=1)],
               [dict(x=103, y=0, t='איזון: 103'), dict(x=82, y=-8, t='רצפה: 8−')], []),
   ['הקו המקווקו הכחול הוא המניה: עולה שקל על כל שקל, ויורד בלי עצירה.', 'ה-Put מוסיף רווח רק מתחת ל-95.', 'הקו הכולל: שטוח מתחת ל-95, על הפסד של 8, ועולה מעליו.'],
-  'מניה, ועוד אופציה שעוצרת את הירידה. איזו אסטרטגיה זו?', ['Protective Put', 'Covered Call', 'קניית שוקת (Long Strangle)', 'מרווח עולה (Bull Spread)'],
+  'רצפה, ואז עלייה בלי תקרה. איזו מהארבע מתאימה לצורה? ליד כל אחת: הצורה שלה, והמבנה.', [_o('pp'), _o('cc'), _o('strang'), _o('bull')],
   'מחזיקים מניה, וקונים Put: הירידה נעצרת ברצפה, והעלייה נשארת.',
   'המשמעות: זה ביטוח על מניה שכבר בתיק. הפרמיה, 3, היא עלות הגידור.'),
  ('g-3', _spec('g3', 'צורה 3', '', '', [dict(lab='Long Call 110', t='C', k=110, p=3, q=1), dict(lab='Long Put 90', t='P', k=90, p=2, q=1)],
               [dict(x=85, y=0, t='איזון: 85'), dict(x=115, y=0, t='איזון: 115'), dict(x=100, y=-5, t='הפסד מרבי: 5')], []),
   ['שני קווים מקווקווים: Put שעובד מתחת ל-90, ו-Call שעובד מעל 110.', 'באמצע, בין 90 ל-110, אף אחד לא עובד: הפסד של שתי הפרמיות, 5.', 'הקו הכולל נראה כמו שוקת: שטוח באמצע, ועולה לשני הצדדים.'],
-  'הפסד באמצע, ורווח בשני הקצוות. איזו אסטרטגיה זו?', ['קניית שוקת (Long Strangle)', 'מרווח יורד (Bear Spread)', 'Protective Put', 'Collar'],
+  'תחתית שטוחה, ושני צדדים שעולים. איזו מהארבע מתאימה לצורה? ליד כל אחת: הצורה שלה, והמבנה.', [_o('strang'), _o('bear'), _o('pp'), _o('strad')],
   'Call קנוי גבוה ו-Put קנוי נמוך: מרוויחים רק מתנועה גדולה, לכל כיוון.',
   'המשמעות: המשקיע צופה תנועה חדה, ולא יודע לאיזה כיוון. הוא מוכן להפסיד 5 אם המחיר יישאר במקום.')]
 for _gi, (_sid, sp, _ess, _q, _opts, _why, _mean) in enumerate(_GAME):
     nc = len(sp['comps'])
     if MODE == 'pdf':
         S(_sid, f'שעשוע ראשוני {_gi + 1}', f'שעשוע ראשוני {_gi + 1} מתוך 3: מזהים אסטרטגיה לפי הצורה',
-          '<ul>' + ''.join(f'<li>{TX(x)}</li>' for x in _ess) + '</ul>' + mc(_sid + '-q', _q, _opts, 0, _why) + '<p>' + TX(_mean) + '</p>')
+          '<ul>' + ''.join(f'<li>{TX(x)}</li>' for x in _ess) + '</ul>' + mc(_sid + '-q', _q, [re.sub('<[^>]+>', ' ', o) for o in _opts], 0, _why) + '<p>' + TX(_mean) + '</p>')
         continue
     cst = list(range(1, nc + 1)); tst = nc + 1
     es = ''.join(ST(tst + 1 + i, f'<b>{i + 1}</b><span>{TX(x)}</span>', cls='gl') for i, x in enumerate(_ess))
     k = tst + len(_ess)
     lg = '<div class="zlg2">' + ''.join(f'<span><i style="border-color:{_ZC[i]}"></i><bdi>{c["lab"]}</bdi></span>' for i, c in enumerate(sp['comps'])) + '<span><i class="t"></i>Total</span></div>'
-    chart = _zsvg(sp, 480, 225, dict(c=cst, t=tst, m=[k] * len(sp['marks'])))
+    chart = _zsvg(sp, 520, 200, dict(c=cst, t=tst, m=[k] * len(sp['marks'])))
     S(_sid, f'שעשוע ראשוני {_gi + 1}', f'שעשוע ראשוני {_gi + 1} מתוך 3: קודם מבינים את הצורה, ורק אז נותנים שם',
       '<div class="gban">' + TX('🎲 <b>זה רק שעשוע ראשוני.</b> מזהים אסטרטגיה לפי הצורה שלה. לאורך הקורס נתרגל את זה הרבה, עד שזה יהיה טבעי.') + '</div>'
-      + '<div class="row ggrid"><div class="card gch">' + chart + lg + '</div><div class="col gside"><b class="gt">מה רואים בקו, צעד אחר צעד</b>' + es
-      + ST(k + 1, mc(_sid + '-q', _q, _opts, 0, _why), cls='gq') + ST(k + 2, TX('<b>' + _mean.split(':')[0] + ':</b>' + _mean.split(':', 1)[1]), cls='band dg') + '</div></div>',
+      + '<div class="row ggrid"><div class="card gch">' + chart + lg + '</div><div class="col gside"><b class="gt">מה רואים בקו, צעד אחר צעד</b>' + es + '</div></div>'
+      + ST(k + 1, mc(_sid + '-q', _q, _opts, 0, _why), cls='gq') + ST(k + 2, TX('<b>' + _mean.split(':')[0] + ':</b>' + _mean.split(':', 1)[1]), cls='band dg'),
       kick='חלק 1 · שעשוע ראשוני', cls='s5 game')
 
 # ---------------------------------------------------------------- the first strategy, through the funnel: long straddle
+if MODE == 'pdf':
+    S('s-t7', 'קניית אוכף', 'אסטרטגיה ראשונה: קניית אוכף (Long Straddle)', '<p>' + TX('הימור על גודל התנועה, לא על הכיוון שלה. בשקפים הבאים: למה צריך אותה, הרציונל העסקי, התצורה, המאפיינים, הבנייה באקסל ותרגול.') + '</p>')
+else:
+    S('s-t7', 'קניית אוכף', 'אסטרטגיה ראשונה: קניית אוכף',
+      '<div class="t7"><div class="t7-ic"><svg viewBox="0 0 220 130"><line x1="10" y1="80" x2="210" y2="80" stroke="#8a93aa" stroke-width="2"/><polyline points="20,20 110,115 200,20" fill="none" stroke="#ffd27a" stroke-width="7" stroke-linejoin="round"/></svg></div>'
+      '<div class="t7-tx"><b>קניית אוכף</b><em dir="ltr">Long Straddle</em><p>' + TX('הימור על <u>גודל</u> התנועה, לא על הכיוון שלה.') + '</p></div></div>'
+      '<div class="t7-steps">' + ''.join(ST(i + 1, f'<b>{i + 1}</b>{TX(x)}', cls='t7-s') for i, x in enumerate(['למה צריך אותה', 'הרציונל העסקי', 'התצורה, נבנית לאט', 'המאפיינים והנוסחאות', 'בונים באקסל', 'תרגול לבד'])) + '</div>',
+      kick='חלק 1 · אסטרטגיה ראשונה', cls='t7s')
+_BIZ = [('מי משתמש בה', 'סוחר לפני פרסום דוחות של חברה. קרן לפני החלטת ריבית. משקיע לפני הכרעה של רגולטור. בכל המקרים: ברור שתהיה תנועה, ולא ברור לאיזה צד.', 'לפני דוחות: המניה ב-80, ובעבר זזה ב-15% ביום הפרסום.'),
+        ('מה קונים בפועל', 'לא קונים כיוון. קונים חשיפה לתנודה: כל תנועה גדולה, לכל צד, מכניסה כסף.', 'ירידה ל-60 או עלייה ל-100: אותו רווח, 9 למניה, אחרי פרמיות של 11.'),
+        ('מתי זו עסקה טובה', 'כשהתנועה הצפויה גדולה מסך הפרמיות. אם כולם כבר מצפים לתנועה, הפרמיות יקרות, והעסקה פחות משתלמת.', 'פרמיות של 11 על מניה ב-100: צריך תנועה של יותר מ-11%.')]
+if MODE == 'pdf':
+    S('s-biz7', 'קניית אוכף: הרציונל העסקי', 'הרציונל העסקי: מי קונה אוכף, ומה הוא קונה בעצם', ''.join(DEF(a, b, c) for a, b, c in _BIZ))
+else:
+    S('s-biz7', 'קניית אוכף: הרציונל העסקי', 'הרציונל העסקי: מי קונה אוכף, ומה הוא קונה בעצם',
+      '<div class="row p5n">' + ''.join(DEF(a, b, c, i + 1) for i, (a, b, c) in enumerate(_BIZ)) + '</div>'
+      + ST(4, TX('<b>במשפט אחד:</b> קניית אוכף משלמת פרמיה היום, כדי להרוויח מחוסר ודאות מחר. מה שקובע הוא אם התנועה תהיה גדולה מהפרמיה.'), cls='band dg'),
+      kick='חלק 1 · הרציונל העסקי', cls='s5 biz7')
+
 _ST7 = _spec('st7', 'קניית אוכף', 'Long Straddle', '', [dict(lab='Long Call 100', t='C', k=100, p=6, q=1), dict(lab='Long Put 100', t='P', k=100, p=5, q=1)],
              [dict(x=89, y=0, t='איזון: 89'), dict(x=111, y=0, t='איזון: 111'), dict(x=100, y=-11, t='הפסד מרבי: 11')], [])
 _WHY7 = [('הבעיה', 'לפני אירוע גדול, כמו דוחות או הכרעה של רגולטור, ברור שהמחיר יזוז חזק. לא ברור לאיזה כיוון.'),
