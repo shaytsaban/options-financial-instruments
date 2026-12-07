@@ -303,3 +303,9 @@
 .zsvg .st .zd{stroke-dasharray:none;stroke-dashoffset:0}.zsvg .st .zc-l.zd{stroke-dasharray:6 4}
 .zsvg .st.show .zd{animation:zwipe 2.6s cubic-bezier(.4,0,.2,1) both}
 @keyframes zwipe{from{clip-path:inset(-20px 100% -20px -20px)}to{clip-path:inset(-20px -20px -20px -20px)}}
+.gA .gst,.game .gst{padding:7px 14px;font-size:17.5px;margin-bottom:8px}
+.gA .gtab{width:100%;margin-top:4px}.gA .gtab th{font-size:17px;padding:6px}.gA .gtab td{text-align:center;padding:4px 8px;vertical-align:middle}
+.gA .gtab td b{display:block;font-size:20px;color:#16213a}.gA .gtab td small{display:block;font-size:13px;color:#5d6a86;font-family:Consolas,'Courier New',monospace}
+.gA .gtab td.gs{font-weight:800;font-size:19px;background:#f6f3ec}.gA .gtab td.gt2{background:#eef3fd}.gA .gtab td.gt2 b{color:#0b3fa8}
+.gA .gnote{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.game .gmini{display:inline-table;margin-inline-start:12px;vertical-align:middle;font-size:15px}.game .gmini td,.game .gmini th{padding:2px 8px;text-align:center}

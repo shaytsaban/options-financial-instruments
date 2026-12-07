@@ -218,21 +218,46 @@ _GAME = [
   'תחתית שטוחה, ושני צדדים שעולים. איזו מהארבע מתאימה לצורה? ליד כל אחת: הצורה שלה, והמבנה.', [_o('strang'), _o('bear'), _o('pp'), _o('strad')],
   'Call קנוי גבוה ו-Put קנוי נמוך: מרוויחים רק מתנועה גדולה, לכל כיוון.',
   'המשמעות: המשקיע צופה תנועה חדה, ולא יודע לאיזה כיוון. הוא מוכן להפסיד 5 אם המחיר יישאר במקום.')]
+_SHAPE = {'g-1': 'רצפה של 2.5− מתחת ל-60, עלייה עד 70, ותקרה של 7.5 מעליו. בדיוק המספרים מהטבלה.', 'g-2': 'רצפה של 8− מתחת ל-95, ומעל 95 עלייה בלי תקרה. בדיוק המספרים מהטבלה.', 'g-3': 'תחתית שטוחה של 5− בין 90 ל-110, ועלייה לשני הצדדים. בדיוק המספרים מהטבלה.'}
+_GP = {'g-1': [50, 60, 65, 70, 80], 'g-2': [80, 90, 95, 100, 110, 120], 'g-3': [80, 90, 100, 110, 120]}
+_GS = {'g-1': 'משקיע קונה Call במחיר מימוש 60 בפרמיה 3.5, ובאותו יום כותב Call במחיר מימוש 70 בפרמיה 1.',
+       'g-2': 'משקיעה מחזיקה מניה שקנתה ב-100, וקונה Put במחיר מימוש 95 בפרמיה 3.',
+       'g-3': 'משקיע קונה Call במחיר מימוש 110 בפרמיה 3, וגם Put במחיר מימוש 90 בפרמיה 2.'}
+def _num(v): return (str(v).rstrip('0').rstrip('.') if isinstance(v, float) else str(v)).replace('-', '−')
+def _calc(c, S):
+    v = _zv(c, S)
+    if c['t'] == 'S': return f'{S} − {c["k"]} = {_num(v)}'
+    inner = f'max({S} − {c["k"]}, 0)' if c['t'] == 'C' else f'max({c["k"]} − {S}, 0)'
+    return (f'{inner} − {_num(c["p"])} = {_num(v)}' if c['q'] > 0 else f'−({inner} − {_num(c["p"])}) = {_num(v)}')
 for _gi, (_sid, sp, _ess, _q, _opts, _why, _mean) in enumerate(_GAME):
-    nc = len(sp['comps'])
+    P = _GP[_sid]; comps = sp['comps']; tot = lambda S: sum(_zv(c, S) for c in comps)
+    head = ['St'] + [c['lab'] for c in comps] + ['Total']
+    title = f'שעשוע ראשוני {_gi + 1} מתוך 3'
     if MODE == 'pdf':
-        S(_sid, f'שעשוע ראשוני {_gi + 1}', f'שעשוע ראשוני {_gi + 1} מתוך 3: מזהים אסטרטגיה לפי הצורה',
-          '<ul>' + ''.join(f'<li>{TX(x)}</li>' for x in _ess) + '</ul>' + mc(_sid + '-q', _q, [re.sub('<[^>]+>', ' ', o) for o in _opts], 0, _why) + '<p>' + TX(_mean) + '</p>')
+        rows = [[str(S)] + [_calc(c, S) for c in comps] + [_num(tot(S))] for S in P]
+        S(_sid + 'a', title + ': מחשבים', title + ': קודם מחשבים, ורק אז מזהים', '<p>' + TX(_GS[_sid]) + '</p>' + TABLE(head, rows) + '<ul>' + ''.join(f'<li>{TX(x)}</li>' for x in _ess) + '</ul>')
+        S(_sid, title + ': מזהים', title + ': מהמספרים לצורה, ומהצורה לשם', mc(_sid + '-q', _q, [re.sub('<[^>]+>', ' ', o) for o in _opts], 0, _why) + '<p>' + TX(_mean) + '</p>')
         continue
-    cst = list(range(1, nc + 1)); tst = nc + 1
-    es = ''.join(ST(tst + 1 + i, f'<b>{i + 1}</b><span>{TX(x)}</span>', cls='gl') for i, x in enumerate(_ess))
-    k = tst + len(_ess)
-    lg = '<div class="zlg2">' + ''.join(f'<span><i style="border-color:{_ZC[i]}"></i><bdi>{c["lab"]}</bdi></span>' for i, c in enumerate(sp['comps'])) + '<span><i class="t"></i>Total</span></div>'
-    chart = _zsvg(sp, 520, 200, dict(c=cst, t=tst, m=[k] * len(sp['marks'])))
-    S(_sid, f'שעשוע ראשוני {_gi + 1}', f'שעשוע ראשוני {_gi + 1} מתוך 3: קודם מבינים את הצורה, ורק אז נותנים שם',
-      '<div class="gban">' + TX('🎲 <b>זה רק שעשוע ראשוני.</b> מזהים אסטרטגיה לפי הצורה שלה. לאורך הקורס נתרגל את זה הרבה, עד שזה יהיה טבעי.') + '</div>'
-      + '<div class="row ggrid"><div class="card gch">' + chart + lg + '</div><div class="col gside"><b class="gt">מה רואים בקו, צעד אחר צעד</b>' + es + '</div></div>'
-      + ST(k + 1, mc(_sid + '-q', _q, _opts, 0, _why), cls='gq') + ST(k + 2, TX('<b>' + _mean.split(':')[0] + ':</b>' + _mean.split(':', 1)[1]), cls='band dg'),
+    # slide A: the numbers, one row per click, with the arithmetic in every cell
+    th = ''.join(f'<th><bdi>{h}</bdi></th>' for h in head)
+    tr = ''.join(ST(r + 1, f'<td class="gs">{S}</td>' + ''.join(f'<td><b dir="ltr">{_num(_zv(c, S))}</b><small dir="ltr">{_calc(c, S)}</small></td>' for c in comps) + f'<td class="gt2"><b dir="ltr">{_num(tot(S))}</b><small dir="ltr">{" + ".join(_num(_zv(c, S)) for c in comps)}</small></td>', 'tr') for r, S in enumerate(P))
+    nr = len(P)
+    S(_sid + 'a', title + ': מחשבים', title + ': קודם מחשבים, ורק אז מזהים',
+      '<div class="gban">' + TX('🎲 <b>שעשוע ראשוני.</b> לא מנחשים: מחשבים רווח בכמה מחירים, ורואים מה המספרים עושים.') + '</div>'
+      + '<div class="card gst">' + TX('<b>הסיפור:</b> ' + _GS[_sid] + ' מכפיל 1. נחשב את הרווח בכל מחיר, רכיב אחר רכיב.') + '</div>'
+      + f'<table class="tbl2 gtab"><tr>{th}</tr>{tr}</table>'
+      + '<div class="gnote">' + ''.join(ST(nr + 1 + i, f'<b>{i + 1}</b><span>{TX(x)}</span>', cls='gl') for i, x in enumerate(_ess)) + '</div>',
+      kick='חלק 1 · שעשוע ראשוני', cls='s5 game gA')
+    # slide B: the same numbers as points, the line through them, then the choice and the meaning
+    cst = list(range(1, len(comps) + 1)); tst = len(comps) + 1
+    lg = '<div class="zlg2">' + ''.join(f'<span><i style="border-color:{_ZC[i]}"></i><bdi>{c["lab"]}</bdi></span>' for i, c in enumerate(comps)) + '<span><i class="t"></i>Total</span></div>'
+    chart = _zsvg(sp, 520, 175, dict(c=cst, t=tst, m=[tst + 1] * len(sp['marks'])))
+    mini = '<table class="tbl2 gmini"><tr><th>St</th>' + ''.join(f'<td>{S}</td>' for S in P) + '</tr><tr><th>Total</th>' + ''.join(f'<td><b dir="ltr">{_num(tot(S))}</b></td>' for S in P) + '</tr></table>'
+    S(_sid, title + ': מזהים', title + ': מהמספרים לצורה, ומהצורה לשם',
+      '<div class="card gst">' + TX('<b>אותו סיפור:</b> ' + _GS[_sid]) + mini + '</div>'
+      + '<div class="row ggrid"><div class="card gch">' + chart + lg + '</div><div class="col gside"><b class="gt">' + TX('הנקודות מהטבלה, מחוברות בקו. מה רואים?') + '</b>'
+      + ST(tst + 1, '<b>✓</b><span>' + TX(_SHAPE[_sid]) + '</span>', cls='gl') + '</div></div>'
+      + ST(tst + 2, mc(_sid + '-q', _q, _opts, 0, _why), cls='gq') + ST(tst + 3, TX('<b>' + _mean.split(':')[0] + ':</b>' + _mean.split(':', 1)[1]), cls='band dg'),
       kick='חלק 1 · שעשוע ראשוני', cls='s5 game')
 
 # ---------------------------------------------------------------- the first strategy, through the funnel: long straddle

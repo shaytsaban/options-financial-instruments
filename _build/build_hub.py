@@ -247,7 +247,7 @@ page = f'''<!doctype html>
 <li>בסוף: נתונים חיים מקטע עיתונות, ושאלה מלאה מהקטע ועד ההמלצה</li>
 </ul></div>
 <div><h4>חומרי השיעור</h4><div class="links">
-<a class="lk p" href="lectures/lecture-6/presentation.html"><span class="e">🖥️</span><span><b>מצגת השיעור</b><span class="d">{n(48)} שקפים, {n(12)} גיליונות Excel חיים. בכל גיליון: ״רוצים להתחיל מאקסל ריק?״</span></span></a>
+<a class="lk p" href="lectures/lecture-6/presentation.html"><span class="e">🖥️</span><span><b>מצגת השיעור</b><span class="d">{n(51)} שקפים, {n(12)} גיליונות Excel חיים. בכל גיליון: ״רוצים להתחיל מאקסל ריק?״</span></span></a>
 <a class="lk s" href="lectures/lecture-6/summary.pdf"><span class="e">📄</span><span><b>סיכום השיעור (PDF)</b><span class="d">המשפך, המשפחות עם נוסחה לכל טור, קניית אוכף, ונתונים חיים</span></span></a>
 <a class="lk x" href="materials/exam-review-6.xlsx" download><span class="e">📊</span><span><b>שאלות המפגש (Excel)</b><span class="d">ארבע השאלות של המפגש: השאלה בראש הגיליון, והפתרון מתחתיה</span></span></a>
 <a class="lk r" href="materials/exam-review-6-solutions.xlsx" download><span class="e">✅</span><span><b>פתרונות לשאלות המפגש (Excel)</b><span class="d">נוסחאות חיות, תרשימים, והמענה לסעיפים התיאורטיים</span></span></a>
