@@ -28,8 +28,8 @@ LMETA = {
          sub='כמה אופציות יחד, כתרגיל חישובי: טור לכל רכיב, קונים וכותבים, וחילוץ על מדד. פותרים בתוך האקסל, קליק אחר קליק.', chip='המשפך: מתפיסת שוק לאסטרטגיה',
          cover='כמה אופציות יחד, כתרגיל חישובי: העיקרון, קונים בלבד, קונים וכותבים עם פרמיה נטו ותקרה, וחילוץ על מדד. בסוף: שאלות לתרגול עצמי עם פתרון מפורט.',
          next_h='נתונים חיים, שאלה מלאה ומבוא לאסטרטגיות', next_t='קטע עיתונות, מגדר וספקולנט, Call מול חוזה אקדמה, ושאלה מלאה. ואז נושא חדש: אסטרטגיות מוכרות, המשפך, שלוש משפחות, וקניית אוכף. אחרי השקף הזה: שתי שאלות לתרגול עצמי.'),
- 6: dict(date='7.12.2026', draft='טיוטה', h1=('נתונים חיים, שאלה מלאה', 'ומבוא לאסטרטגיות'), title='נתונים חיים, שאלה מלאה ומבוא לאסטרטגיות',
-         sub='סיכום מפגש 5, נתונים חיים ושאלה מלאה בפתרון בתוך האקסל. ואז נושא חדש: אסטרטגיות מוכרות, שלוש משפחות, וקניית אוכף.', chip='משפחות אסטרטגיה: בונים באקסל, טור אחר טור',
+ 6: dict(date='7.12.2026', h1=('אסטרטגיות מובנות,', 'ונתונים חיים'), title='אסטרטגיות מובנות, ונתונים חיים',
+         sub='מהשילובים של מפגש 5 אל אסטרטגיות מובנות עם תפקיד מוגדר: המשפך, שלוש משפחות וקניית אוכף. בסוף: נתונים חיים ושאלה מלאה.', chip='משפחות אסטרטגיה: בונים באקסל, טור אחר טור',
          cover='סיכום מפגש 5. נתונים חיים: קטע עיתונות, מגדר וספקולנט, Call מול חוזה אקדמה. שאלה מלאה, מהקטע ועד ההמלצה. מבוא לאסטרטגיות מוכרות: עירומה ומשולבת, המשפך, המפה, שלוש משפחות עם נוסחאות אקסל, וקניית אוכף עד הסוף. בסוף: שאלות לתרגול עצמי עם פתרון מפורט.',
          next_h='אסטרטגיות: מרווחים והגנה על מניה', next_t='מרווח עולה ומרווח יורד, Protective Put, Covered Call ו-Collar: כרטיס לכל אסטרטגיה, טכני, מטרה, יתרון וחיסרון, עם טבלה ותרשים. קריאה: Hull, פרק 12. אחרי השקף הזה: שאלות לתרגול עצמי.')}[LESSON]
 SL = []            # every slide, in order
@@ -349,5 +349,5 @@ def RL(items, start=1):
 
 
 exec(R('content_g.py'))
-for _f in {1: ['content_b1.py', 'content_b1b.py', 'content_e1.py', 'content_e2.py'], 2: ['content_l2.py', 'content_b2a.py', 'content_x.py', 'content_d2.py'], 3: ['content_h.py', 'content_l3.py', 'content_x.py', 'content_b2b.py', 'content_l3end.py'], 4: ['content_h.py', 'content_x4.py', 'content_l4.py'], 5: ['content_h.py', 'content_x4.py', 'content_l5.py', 'content_l5h.py'], 6: ['content_h.py', 'content_x4.py', 'content_l6.py', 'content_l6b.py', 'content_s5.py', 'content_l6h.py']}[LESSON]:
+for _f in {1: ['content_b1.py', 'content_b1b.py', 'content_e1.py', 'content_e2.py'], 2: ['content_l2.py', 'content_b2a.py', 'content_x.py', 'content_d2.py'], 3: ['content_h.py', 'content_l3.py', 'content_x.py', 'content_b2b.py', 'content_l3end.py'], 4: ['content_h.py', 'content_x4.py', 'content_l4.py'], 5: ['content_h.py', 'content_x4.py', 'content_l5.py', 'content_l5h.py'], 6: ['content_h.py', 'content_x4.py', 'content_l6.py', 'content_s5.py', 'content_l6b.py', 'content_l6h.py']}[LESSON]:
     exec(R(_f))

@@ -27,11 +27,12 @@ function open(el){const sp=JSON.parse(el.dataset.spec),slide=el.closest('.slide'
  const ov=document.createElement('div');ov.className='zov';
  ov.innerHTML=`<div class="zo-h"><b>🔍 ${sp.name} (<span dir="ltr">${sp.en}</span>): בונים באקסל, טור אחר טור</b><span class="zo-d"></span><button data-a="x">סגירה ✕</button></div>
  <div class="zo-b"><div class="zo-s"><div class="zo-bar"><span class="zo-nb">A1</span><i>fx</i><span class="zo-f" dir="ltr"></span></div><table class="zo-t"><tr><th></th>${cols.map(c=>`<th>${c}</th>`).join('')}</tr>
- <tr><th>1</th>${heads.map(h=>`<td class="hd"><span>${h}</span></td>`).join('')}</tr>${X.map((S,r)=>`<tr><th>${r+2}</th>${cols.map((c,j)=>`<td data-c="${j}" data-r="${r}"></td>`).join('')}</tr>`).join('')}</table></div><div class="zo-c"></div></div>
+ <tr><th>1</th>${heads.map((h,j)=>`<td class="hd0" data-h="${j}"></td>`).join('')}</tr>${X.map((S,r)=>`<tr><th>${r+2}</th>${cols.map((c,j)=>`<td data-c="${j}" data-r="${r}"></td>`).join('')}</tr>`).join('')}</table></div><div class="zo-c"></div></div>
  <div class="zo-x"><div class="zo-tx"></div><div class="zo-bt"><button data-a="p">▶ הקודם</button><button data-a="n" class="go">הבא ◀</button></div></div>`;
  slide.appendChild(ov);
  const T=ov.querySelector('.zo-tx'),C=ov.querySelector('.zo-c'),fb=ov.querySelector('.zo-f'),nb=ov.querySelector('.zo-nb'),D=ov.querySelector('.zo-d');
- const ST=[{t:`<b>תפיסת השוק: ${sp.view}.</b> פותחים גיליון ריק. שורת כותרות: המחיר בפקיעה, טור לכל רכיב, וטור מסכם.`}];
+ const data=sp.comps.map(c=>c.t==='S'?`מניה שנקנתה ב-${c.k}`:`${c.lab}: ${c.q<0?'כותבים':'קונים'}, מחיר מימוש ${c.k}, פרמיה ${c.p}`);
+ const ST=[{t:`<b>מתחילים מגיליון ריק לגמרי.</b> תפיסת השוק: ${sp.view}. לפני כל נוסחה, אוספים את הנתונים מהשאלה.`,info:0},{t:'<b>ריכוז המידע.</b> כותבים בצד את כל מה שנתון: אילו אופציות, קנויות או כתובות, מחירי מימוש ופרמיות.',info:1},{t:'<b>שורת כותרות:</b> המחיר בפקיעה, טור לכל רכיב, וטור מסכם. כותבים אותה לפני הנוסחאות.',info:1,hd:1}];
  ST.push({t:'<b>טור A, המחירים.</b> 70 בתא הראשון, ובתא הבא ‎=A2+5. גוררים עד 130.',col:0,f:'=A2+5'});
  sp.comps.forEach((c,i)=>ST.push({t:`<b>טור ${'BCDE'[i]}: ${c.lab}.</b> ${c.t==='S'?'רכיב המניה: המחיר בפקיעה פחות המחיר היום.':(c.q<0?'רכיב כתוב: הנוסחה של הקונה, עם מינוס לפני הסוגריים.':'רכיב קנוי: MAX של התזרים לבין 0, פחות הפרמיה.')} כותבים בתא הראשון, וגוררים.`,col:i+1,f:c.f}));
  ST.push({t:'<b>טור הסך הכול:</b> בכל שורה, סכום הרכיבים. זה כל מה שצריך כדי לחשב כל אסטרטגיה.',col:n+1,f:sp.tot});
@@ -43,9 +44,10 @@ function open(el){const sp=JSON.parse(el.dataset.spec),slide=el.closest('.slide'
  function fill(j,an,d0){X.forEach((S,r)=>{const td=ov.querySelector(`td[data-c="${j}"][data-r="${r}"]`);const v=j===0?S:(j<=n?val(sp.comps[j-1],S):tot(sp,S));const put=()=>{td.textContent=nf(v);td.className=(j===n+1?'tt ':'')+(an?'pop':'');};if(an)tm.push(setTimeout(put,(d0||0)+r*90));else put();});}
  function show(i){tm.forEach(clearTimeout);tm=[];k=Math.max(0,Math.min(ST.length-1,i));
   ov.querySelectorAll('td[data-c]').forEach(td=>{td.textContent='';td.className='';});ov.querySelectorAll('td.sel').forEach(x=>x.classList.remove('sel'));
-  let chv=0;for(let q=0;q<=k;q++){const s=ST[q];if(s.col!=null)fill(s.col,q===k,0);if(s.ch)chv=s.ch;}
+  let chv=0,hd=0,inf=0;for(let q=0;q<=k;q++){const s=ST[q];if(s.col!=null)fill(s.col,q===k,0);if(s.ch)chv=s.ch;if(s.hd)hd=1;if(s.info)inf=1;}
+  ov.querySelectorAll('td[data-h]').forEach((td,j)=>{td.className=hd?'hd'+(ST[k].hd?' pop':''):'hd0';td.textContent=hd?heads[j]:'';});
   const s=ST[k];if(s.col!=null){fb.textContent=s.f;nb.textContent=cols[s.col]+'2';ov.querySelectorAll('td[data-c="'+s.col+'"]').forEach((td,r)=>{if(r===0)td.classList.add('sel');});}else{fb.textContent='';nb.textContent='A1';}
-  C.innerHTML=chv?svg(sp,{w:520,h:380,big:1,show:chv,draw:ST[k].ch===2}):'<div class="zo-e">'+'התרשים ייבנה אחרי הטבלה'+'</div>';
+  C.innerHTML=chv?svg(sp,{w:520,h:380,big:1,show:chv,draw:ST[k].ch===2}):(inf?'<div class="zo-i"><b>ריכוז המידע</b>'+data.map((d,q)=>`<div class="${ST[k].info&&!ST[k].hd?'pop':''}" style="animation-delay:${q*0.35}s"><bdi>${d}</bdi></div>`).join('')+'<em>התרשים ייבנה אחרי הטבלה</em></div>':'<div class="zo-e">גיליון ריק</div>');
   if(chv>=3)C.insertAdjacentHTML('beforeend','<div class="zo-k">'+sp.keys.map(a=>`<div><b>${a[0]}</b><span dir="ltr">${a[1].replace(/\$/g,'')}</span></div>`).join('')+'</div>');
   T.innerHTML=s.t;D.querySelectorAll('i').forEach((d,q)=>d.className=q<k?'done':(q===k?'on':''));
   ov.querySelector('[data-a="p"]').disabled=k===0;ov.querySelector('[data-a="n"]').disabled=k===ST.length-1;}

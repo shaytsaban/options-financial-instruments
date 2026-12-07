@@ -205,3 +205,5 @@
 .zfam .zrow.n3 .zcard{padding:10px 12px;gap:6px}.zfam .zrow.n3 .zf{font-size:15.5px}.zfam .zrow.n3 .zf .fxc{font-size:14.5px}.zfam .zrow.n3 .zk{font-size:16px}
 .zfam .band{font-size:17.5px;margin-top:10px;padding:8px 14px}
 .t6 .t6g .def p{font-size:21px}.t6 .t6g .def .demo{font-size:19px;line-height:1.5}.t6 .t6g .def .dn{font-size:24px}.t6 .t6g .def{padding:16px 18px}.t6 .band{font-size:20.5px;margin-top:16px}
+.zo-t td.hd0{background:#fff}
+.zo-i{display:flex;flex-direction:column;gap:8px;min-width:340px;font-size:18px}.zo-i b{font-size:20px;color:#1b2d55}.zo-i div{background:#fff7d6;border:1px solid #ecd58a;border-radius:8px;padding:6px 12px}.zo-i div.pop{animation:xsin .5s ease-out both}.zo-i em{font-style:normal;color:#8a93aa;font-size:15px;margin-top:6px}
