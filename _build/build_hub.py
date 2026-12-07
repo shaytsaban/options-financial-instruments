@@ -2,7 +2,7 @@
 import os, re
 H = os.path.dirname(os.path.abspath(__file__))
 n = lambda s: f'<span class="n">{s}</span>'
-UP = [(6, 'אסטרטגיות: מרווחים והגנה על מניה'), (7, 'אסטרטגיות לשוק תנודתי, ובחירה בין חלופות'), (8, 'עקרונות בתמחור'), (9, 'אופציות אירופאיות ואמריקאיות: מימוש מוקדם וחסמים'), (10, 'גידור סיכוני ריבית ומטבע: עסקאות החלפה (Swap) לעומק'), (11, 'מכשירים מורכבים, ניהול סיכונים וכשלים מפורסמים'), (12, 'זירות המסחר, חוזה עתידי בפועל והשוק הישראלי'), (13, 'סיכום לקראת המבחן')]
+UP = [(7, 'אסטרטגיות: מרווחים והגנה על מניה'), (8, 'אסטרטגיות לשוק תנודתי, ובחירה בין חלופות'), (9, 'עקרונות בתמחור'), (10, 'אופציות אירופאיות ואמריקאיות: מימוש מוקדם וחסמים'), (11, 'גידור סיכוני ריבית ומטבע: עסקאות החלפה (Swap) לעומק'), (12, 'זירות המסחר, מכשירים מורכבים וכשלים מפורסמים'), (13, 'סיכום לקראת המבחן')]
 ups = ''.join(f'<li><span class="un">{n(i)}</span><span>{t}</span><em>בקרוב</em></li>' for i, t in UP)
 src = open(os.path.join(H, '..', '..', 'finance-for-managers', 'index.html'), encoding='utf8').read()
 css = re.search(r'<style>(.*?)</style>', src, re.S).group(1)
@@ -215,25 +215,40 @@ page = f'''<!doctype html>
 </div>
 </article>
 <article class="lec" id="lesson-5">
-<div class="lec-head"><div class="lec-n">5</div><div><h3>כמה אופציות, נתונים חיים ומבוא לאסטרטגיות <span class="draft">טיוטה משוערת</span></h3><div class="sub">{n('30.11.2026')} · שני הסגנונות שנשארו ממפגש {n(4)} · המערך עשוי להתעדכן עד המפגש</div></div></div>
+<div class="lec-head"><div class="lec-n">5</div><div><h3>כמה אופציות יחד: קונים, כותבים וחילוץ</h3><div class="sub">{n('30.11.2026')} · הגענו עד שקף 16, סוף חלק 1. השאר עבר למפגש 6</div></div></div>
 <div class="lec-body">
 <div><h4>מה עושים בשיעור</h4><ul class="learn">
 <li>תזכורת קצרה: שלושת הסגנונות של מפגש 4</li>
-<li>כמה אופציות יחד, כתרגיל חישובי: העיקרון (הקו הכולל הוא סכום של קווים), קונים בלבד, קונים וכותבים (פרמיה נטו ותקרה לרווח), וחילוץ על מדד</li>
-<li>נתונים חיים: קטע עיתונות, פעילות ״מגדר או ספקולנט?״, Call מול חוזה אקדמה (Forward), ואותו Put בידי מגדרת ובידי ספקולנט</li>
-<li>שאלה 5 מלאה, בתנאי בחינה: מהקטע, דרך טבלה ותרשים של שלוש חלופות, ועד ההמלצה</li>
-<li>״לפני שמגישים״: שש בדיקות</li>
-<li>נושא חדש, מבוא לאסטרטגיות מוכרות: אסטרטגיה עירומה ומשולבת, המשפך מתפיסת שוק ועד שיקול דעת, מפת האסטרטגיות של הקורס, ומה כבר בניתם בלי לדעת איך קוראים לזה</li>
-<li>האסטרטגיה הראשונה עד הסוף: קניית אוכף (Long Straddle), בטבלה, בתרשים ובשיקול דעת. במפגשים 6 ו-7 נרחיב</li>
+<li>העיקרון: בכל מחיר, הרווח הכולל הוא סכום הרכיבים</li>
+<li>קונים בלבד: טבלה, תרשים, שתי נקודות איזון והפסד מרבי</li>
+<li>קונים וכותבים: רכיב כתוב, פרמיה נטו ותקרה לרווח</li>
+<li>חילוץ על מדד: פוזיציה של שתי אופציות, בשקלים</li>
+<li>הגישה מהכיתה, בשקף 9: שיפועים באקסל ריק, בהנפשה צעד אחר צעד</li>
 </ul></div>
 <div><h4>חומרי השיעור</h4><div class="links">
-<a class="lk p" href="lectures/lecture-5/presentation.html"><span class="e">🖥️</span><span><b>מצגת השיעור (טיוטה משוערת)</b><span class="d">{n(54)} שקפים, {n(21)} גיליונות Excel חיים עם פתרון שנבנה קליק אחר קליק</span></span></a>
-<a class="lk s" href="lectures/lecture-5/summary.pdf"><span class="e">📄</span><span><b>סיכום השיעור (PDF, טיוטה משוערת)</b><span class="d">העיקרים, השאלות עם דרך הפתרון, והמענה לסעיף התיאורטי</span></span></a>
-<a class="lk x" href="materials/exam-review-5.xlsx" download><span class="e">📊</span><span><b>שאלות המפגש, במבנה הבחינה (Excel)</b><span class="d">שבע השאלות של המפגש: השאלה בראש הגיליון, והפתרון מתחתיה</span></span></a>
+<a class="lk p" href="lectures/lecture-5/presentation.html"><span class="e">🖥️</span><span><b>מצגת השיעור</b><span class="d">{n(21)} שקפים, {n(9)} גיליונות Excel חיים עם פתרון שנבנה קליק אחר קליק</span></span></a>
+<a class="lk s" href="lectures/lecture-5/summary.pdf"><span class="e">📄</span><span><b>סיכום השיעור (PDF)</b><span class="d">העיקרים, השאלות עם דרך הפתרון, והמענה לסעיף התיאורטי</span></span></a>
+<a class="lk x" href="materials/exam-review-5.xlsx" download><span class="e">📊</span><span><b>שאלות המפגש, במבנה הבחינה (Excel)</b><span class="d">שלוש השאלות של המפגש: השאלה בראש הגיליון, והפתרון מתחתיה</span></span></a>
 <a class="lk r" href="materials/exam-review-5-solutions.xlsx" download><span class="e">✅</span><span><b>פתרונות לשאלות המפגש (Excel)</b><span class="d">נוסחאות חיות, תרשימים, והמענה לסעיפים התיאורטיים</span></span></a>
-<a class="lk x" href="materials/self-practice-5.xlsx" download><span class="e">🎯</span><span><b>קובץ תרגול עצמי (Excel)</b><span class="d">{n(9)} שאלות: ארבע ״נסו לבד״ מהמפגש, וחמש לתרגול עצמי</span></span></a>
+<a class="lk x" href="materials/self-practice-5.xlsx" download><span class="e">🎯</span><span><b>קובץ תרגול עצמי (Excel)</b><span class="d">{n(4)} שאלות: שתי ״נסו לבד״ מהמפגש, ושתיים לתרגול עצמי</span></span></a>
 <a class="lk r" href="materials/self-practice-5-solutions.xlsx" download><span class="e">✅</span><span><b>פתרונות לתרגול העצמי (Excel)</b><span class="d">פותחים רק אחרי שפותרים את כל השאלה</span></span></a>
 </div><div class="rec" id="recording-5"><h4>🎥 הקלטת השיעור · {n('30.11.2026')}</h4><div class="recbox"><iframe src="https://www.youtube.com/embed/fNSUAZZwXf4" title="הקלטת שיעור 5" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><a class="yt" href="https://youtu.be/fNSUAZZwXf4" target="_blank" rel="noopener">לצפייה ב-YouTube</a></div></div>
+</div>
+</article>
+<article class="lec" id="lesson-6">
+<div class="lec-head"><div class="lec-n">6</div><div><h3>נתונים חיים, שאלה מלאה ומבוא לאסטרטגיות <span class="draft">טיוטה</span></h3><div class="sub">{n('7.12.2026')} · סיכום מפגש 5, החזרה שנשארה, ונושא חדש</div></div></div>
+<div class="lec-body">
+<div><h4>מה עושים בשיעור</h4><ul class="learn">
+<li>סיכום מפגש 5 בשש שורות, כל שורה עם הנוסחה שלה באקסל</li>
+<li>נתונים חיים: קטע עיתונות, מגדר וספקולנט, Call מול חוזה אקדמה, ואותו Put בידי מגדרת ובידי ספקולנט</li>
+<li>שאלה מלאה: מניות לפני מכרז, מהקטע ועד ההמלצה. לפניה: רצפה, תקרה, ויתור והשתתפות עצמית, עם דוגמה</li>
+<li>מבוא לאסטרטגיות: המשפך, מפת האסטרטגיות, ושלוש משפחות: מרווחים, מניה ואופציה, ותנודתיות</li>
+<li>כל משפחה: תרשים, נוסחה לכל טור, ומסך נפרד שבונה את הגיליון טור אחר טור</li>
+<li>קניית אוכף עד הסוף, בטבלה, בתרשים ובשיקול דעת</li>
+</ul></div>
+<div><h4>חומרי השיעור</h4><div class="links">
+<a class="lk p" href="lectures/lecture-6/presentation.html"><span class="e">🖥️</span><span><b>מצגת השיעור (טיוטה)</b><span class="d">{n(43)} שקפים, {n(12)} גיליונות Excel חיים, ושלוש משפחות אסטרטגיה שנבנות באקסל</span></span></a>
+</div></div>
 </div>
 </article>
 <h2 class="sec" style="margin-top:36px">השיעורים הבאים</h2>
