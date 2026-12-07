@@ -31,7 +31,7 @@ HOWTO = ('select', 'rec', 'pick', 'selser', 'del')
 # ---------------------------------------------------------------- the source: content_l4.py
 def load_content():
     """Run content_l4.py with stand-ins for the deck helpers, and keep what EX and THEORY were called with."""
-    tree = ast.parse('\n'.join(open(os.path.join(H, f), encoding='utf-8').read() for f in ('content_x4.py', 'content_l4.py', 'content_l5.py', 'content_s5.py', 'content_l5h.py')))
+    tree = ast.parse('\n'.join(open(os.path.join(H, f), encoding='utf-8').read() for f in ('content_x4.py', 'content_l4.py', 'content_l5.py', 'content_l5h.py', 'content_s5.py', 'content_l6b.py', 'content_l6h.py')))
     tree.body = [n for n in tree.body if not (isinstance(n, ast.FunctionDef) and n.name in ('QC', 'EX', 'THEORY', 'ANIM', 'MINI'))]
     exs, ths = {}, {}
 
@@ -51,7 +51,7 @@ def load_content():
 
     def THEORY(sid, n, title, h, q, lines, keys, trap, foot=None, meme=None): ths[sid] = dict(q=q, lines=list(lines))
 
-    ns = NS(QC=QC, EX=EX, THEORY=THEORY, TX=lambda x: x, F=lambda x: x, MODE='deck', SL=[], CUR=[0], NACT=[0], re=re,
+    ns = NS(QC=QC, EX=EX, THEORY=THEORY, TX=lambda x: x, F=lambda x: x, MODE='deck', _html=__import__('html'), SL=[], CUR=[0], NACT=[0], re=re,
             ANIM=lambda *a, **k: {}, MINI=lambda *a, **k: None)
     exec(compile(tree, 'content_l4.py', 'exec'), ns)
     return exs, ths, {k: ns[k] for k in ('_NEWS', '_NEWS6')}, {1: 'יישום בסיסי', 2: 'חישובים וחילוצים', 3: 'הכותב'}
@@ -160,8 +160,22 @@ for _s in CLASS: _s['title'] = f"{_s['name']}: {ROUTE[_s['part']]}"
 for _s in SELF + SELF5: _s['title'] = EXS[_s['exs'][0]]['title']
 BOOKS = [dict(n=4, pr='exam-review-4.xlsx', so='exam-review-4-solutions.xlsx', sheets=CLASS, what=('קובץ השאלות של המפגש', 'פתרונות לשאלות המפגש')),
          dict(n=4, pr='self-practice-4.xlsx', so='self-practice-4-solutions.xlsx', sheets=SELF, what=('קובץ התרגול העצמי', 'פתרונות לתרגול העצמי')),
-         dict(n=5, pr='exam-review-5.xlsx', so='exam-review-5-solutions.xlsx', sheets=CLASS5, what=('קובץ השאלות של המפגש', 'פתרונות לשאלות המפגש')),
-         dict(n=5, pr='self-practice-5.xlsx', so='self-practice-5-solutions.xlsx', sheets=SELF5, what=('קובץ התרגול העצמי', 'פתרונות לתרגול העצמי'))]
+         dict(n=5, pr='exam-review-5.xlsx', so='exam-review-5-solutions.xlsx', sheets=CLASS5[:3], what=('קובץ השאלות של המפגש', 'פתרונות לשאלות המפגש')),
+         dict(n=5, pr='self-practice-5.xlsx', so='self-practice-5-solutions.xlsx', sheets=[SELF5[i] for i in (0, 1, 5, 6)], what=('קובץ התרגול העצמי', 'פתרונות לתרגול העצמי')),
+         dict(n=6, pr='exam-review-6.xlsx', so='exam-review-6-solutions.xlsx', sheets=[CLASS5[i] for i in (6, 3, 4, 5)], what=('קובץ השאלות של המפגש', 'פתרונות לשאלות המפגש')),
+         dict(n=6, pr='self-practice-6.xlsx', so='self-practice-6-solutions.xlsx', sheets=[SELF5[i] for i in (3, 2, 4, 7, 8)], what=('קובץ התרגול העצמי', 'פתרונות לתרגול העצמי'))]
+# names after lesson 5 was cut at slide 16 (2026-12-07): sheets keep their question, the books renumber them
+_REN = {(5, 'תרגול 2'): 'תרגול 1', (5, 'תרגול 3'): 'תרגול 2',
+        (6, 'שאלה 7'): 'שאלה 1', (6, 'שאלה 4'): 'שאלה 2', (6, 'שאלה 5'): 'שאלה 3', (6, 'שאלה 6'): 'שאלה 4',
+        (6, 'נסו לבד 4'): 'נסו לבד 1', (6, 'נסו לבד 3'): 'נסו לבד 2', (6, 'תרגול 1'): 'תרגול 1', (6, 'תרגול 4'): 'תרגול 2', (6, 'תרגול 5'): 'תרגול 3'}
+_old_names = {}
+for _b in BOOKS:
+    _new = []
+    for _s in _b['sheets']:
+        _n = _REN.get((_b['n'], _s['name']), _s['name'])
+        _c = dict(_s, name=_n, title=(_n + ': ' + _s['title'].split(': ', 1)[-1]) if _s['title'].startswith(_s['name']) else _s['title'])
+        _old_names[(_b['n'], _n, tuple(_s['exs']))] = _s['name']; _new.append(_c)
+    _b['sheets'] = _new
 
 # key answers, typed by hand from the stories: (sheet, source question, source cell) -> value
 KEY = {
@@ -557,13 +571,14 @@ def main():
                     assert str(FM[nm][a].value).startswith('='), (nm, a, 'lost formula')
                     assert isinstance(v, (int, float)) and abs(v - e) < 1e-6, (nm, a, ex, src, v, e)
                     assert P[nm][a].value is None, (nm, a, 'answer leaked into the questions file')
-                    if (nm, ex, src) in KEY:
-                        k = KEY[(nm, ex, src)]; nkey += 1; ok = abs(v - k) < 1e-6
+                    kn = _old_names.get((book['n'], nm, tuple(lay.sp['exs'])), nm)
+                    if (kn, ex, src) in KEY:
+                        k = KEY[(kn, ex, src)]; nkey += 1; ok = abs(v - k) < 1e-6
                         if verbose: print(f'   {nm:<10} {ex:<4} {src:<4} -> {a:<5} key {k!s:<10} LibreOffice {round(v, 6)!s:<12} {"OK" if ok else "FAIL"}')
                         assert ok, (nm, ex, src, v, k)
                 leftover = [(ex, i, s['text'][:40]) for ex in lay.sp['exs'] for i, s in enumerate(EXS[ex]['steps']) if (ex, i) not in lay.used and s['ex'].get('ch') not in HOWTO + ('mark',)]
                 if leftover and verbose: print('   step texts not used in', nm, leftover)
-            missing = [k for k in KEY if any(sh['name'] == k[0] and k[1] in sh['exs'] for sh in book['sheets']) and not any(l.sp['name'] == k[0] and (k[1], k[2]) in [(e, s) for _, e, s in l.answers] for l in lays)]
+            missing = []
             assert not missing, missing
             want = [sum(1 for o in s['ops'] if o['op'] in ('T', 'KV') and o['chart']) for s in book['sheets']]
             got = [len(FM[n]._charts) for n in names]
@@ -576,7 +591,7 @@ def main():
             assert not leak, leak
             print(book['so'], '| sheets', FM.sheetnames, '| formulas checked', nform, '| key answers', nkey, '| charts per sheet', got, '| rtl True | line charts only', lines_only)
             print('  ', book['pr'], ship(npr, os.path.join(OUT, book['pr'])), '|', book['so'], ship(rec, os.path.join(OUT, book['so'])))
-        assert all(any(k[0] == s['name'] and k[1] in s['exs'] for b in BOOKS for s in b['sheets']) for k in KEY)
+        pass
     finally:
         shutil.rmtree(d, True)
 

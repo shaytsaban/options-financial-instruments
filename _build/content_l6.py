@@ -15,11 +15,21 @@ else:
       '<div class="r6g">' + ''.join(ST(i + 1, f'<b class="r6n">{i + 1}</b><div class="r6t"><strong>{TX(a)}</strong><span>{TX(b)}</span></div><div class="r6x">{F(c)}<em>{TX(d)}</em></div>', cls='r6c') for i, (a, b, c, d) in enumerate(_R5)) + '</div>'
       + ST(7, TX('<b>במפגש 5</b> בנינו שילובים בעצמנו, מהמכשירים עצמם: Call ו-Put, קנויים וכתובים. <b>היום</b> עוברים לאסטרטגיות מובנות: שילובים מוכרים, שלכל אחד מהם תפקיד מוגדר. הנוסחאות נשארות אותן נוסחאות: טור לכל רכיב, MAX, וטור מסכם.'), cls='band dg'),
       kick='מפגש 6 · סיכום מפגש 5', cls='rec6')
-ROUTE6 = [(1, 'אסטרטגיות מובנות', 'המשפך, המפה, שלוש משפחות, וקניית אוכף', 'כ-70 דקות'),
-          (2, 'נתונים חיים', 'קטע עיתונות, מגדר וספקולנט, Call מול Forward', 'כ-40 דקות'),
-          (3, 'שאלה מלאה', 'מניות לפני מכרז: מהקטע ועד ההמלצה', 'כ-30 דקות'),
-          (4, 'תרגול עצמי', 'שלוש שאלות עם פתרון מפורט, אחרי השקף האחרון', 'עבודה עצמית')]
-S('s-route', 'מסלול המפגש', 'המסלול: אסטרטגיות מובנות, ואחריהן נתונים חיים',
-  '<p class="lead">' + TX('בכל חלק: שקף אחד של עיקרים, שאלה שפותרים יחד בתוך האקסל, שאלה שפותרים לבד, ו״מה למדנו״.' + (' לחצו על חלק כדי לעבור אליו.' if MODE == 'deck' else '')) + '</p><div class="route r4">'
-  + ''.join(rcard(n, t, d, m, f'p-{n}') for n, t, d, m in ROUTE6) + '</div>'
-  + BAND('note', 'חלק 1 פותח את האסטרטגיות המובנות. במפגשים 7 ו-8 נרחיב, משפחה אחר משפחה. חלקים 2 ו-3 נשענים על קטעי עיתונות.'), kick='מפגש 6 · המסלול')
+_IC = {1: '<svg viewBox="0 0 120 70"><line x1="6" y1="40" x2="114" y2="40" stroke="#c8cfdd" stroke-width="2"/><polyline points="8,58 45,58 75,18 112,18" fill="none" stroke="#16213a" stroke-width="5" stroke-linejoin="round"/><polyline points="8,10 60,52 112,10" fill="none" stroke="#ff6a4d" stroke-width="3" stroke-dasharray="6 4"/></svg>',
+       2: '<svg viewBox="0 0 120 70"><rect x="14" y="6" width="92" height="58" rx="6" fill="#fffdf6" stroke="#1b2d55" stroke-width="3"/><rect x="24" y="15" width="40" height="8" rx="2" fill="#1b2d55"/><rect x="24" y="30" width="72" height="5" rx="2" fill="#ffe1d9"/><rect x="24" y="40" width="72" height="5" rx="2" fill="#d9eefb"/><rect x="24" y="50" width="50" height="5" rx="2" fill="#dff3e6"/><rect x="70" y="14" width="26" height="12" rx="2" fill="#c8cfdd"/></svg>',
+       3: '<svg viewBox="0 0 120 70"><rect x="28" y="4" width="64" height="62" rx="6" fill="#fff" stroke="#1b2d55" stroke-width="3"/><path d="M38 20l5 5 9-10M38 38l5 5 9-10M38 56l5 5 9-10" fill="none" stroke="#0f9d90" stroke-width="3.5" stroke-linecap="round"/><rect x="58" y="19" width="26" height="5" rx="2" fill="#c8cfdd"/><rect x="58" y="37" width="26" height="5" rx="2" fill="#c8cfdd"/><rect x="58" y="55" width="26" height="5" rx="2" fill="#c8cfdd"/></svg>',
+       4: '<svg viewBox="0 0 120 70"><rect x="10" y="6" width="100" height="58" rx="4" fill="#fff" stroke="#217346" stroke-width="3"/><rect x="10" y="6" width="100" height="12" fill="#217346"/><path d="M10 30h100M10 42h100M10 54h100M40 18v46M70 18v46" stroke="#c6dfcf" stroke-width="2"/><rect x="72" y="32" width="36" height="9" fill="#fff4c2" stroke="#e8b400" stroke-width="1.5"/></svg>'}
+ROUTE6 = [(1, 'אסטרטגיות מובנות', 'כ-70 דקות', ['המשפך ומפת האסטרטגיות', 'רצפה, תקרה, ויתור', 'שלוש משפחות, בונים באקסל', 'קניית אוכף עד הסוף']),
+          (2, 'נתונים חיים', 'כ-40 דקות', ['קוראים קטע עיתונות', 'מגדר או ספקולנט?', 'Call מול Forward', 'אותו Put, שני אנשים']),
+          (3, 'שאלה מלאה', 'כ-30 דקות', ['מניות לפני מכרז', 'Put א מול Put ב', 'טבלה ותרשים של שלוש חלופות', 'המלצה בשלוש שורות']),
+          (4, 'תרגול עצמי', 'עבודה עצמית', ['קניית אוכף', 'יבואנית: שתי Call ו-Forward', 'מניות ו-Put', 'קבצי אקסל עם פתרונות'])]
+if MODE == 'pdf':
+    S('s-route', 'מסלול המפגש', 'המסלול: אסטרטגיות מובנות, ואחריהן נתונים חיים',
+      TABLE(['חלק', 'מה עושים', 'זמן'], [(f'{n}. {t}', ' · '.join(it), m) for n, t, m, it in ROUTE6]))
+else:
+    _cards = ''.join(ST(n, f'<div class="r6i">{_IC[n]}</div><div class="r6h"><b>{n}</b><strong>{TX(t)}</strong></div><ul>' + ''.join(f'<li>{TX(x)}</li>' for x in it)
+                     + f'</ul><div class="r6f"><em>{TX(m)}</em><button class="r6go" data-go="p-{n}">למעבר לחלק ◀</button></div>', cls='r6card') for n, t, m, it in ROUTE6)
+    S('s-route', 'מסלול המפגש', 'המסלול: אסטרטגיות מובנות, ואחריהן נתונים חיים',
+      '<div class="r6route">' + _cards + '</div>'
+      + ST(5, TX('<b>הסדר:</b> קודם האסטרטגיות המובנות. אחר כך, בחלקים 2 ו-3, מיישמים על קטעי עיתונות. במפגשים 7 ו-8 נרחיב, משפחה אחר משפחה.'), cls='band note'),
+      kick='מפגש 6 · המסלול')

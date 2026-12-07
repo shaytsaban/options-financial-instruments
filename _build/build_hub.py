@@ -248,6 +248,11 @@ page = f'''<!doctype html>
 </ul></div>
 <div><h4>חומרי השיעור</h4><div class="links">
 <a class="lk p" href="lectures/lecture-6/presentation.html"><span class="e">🖥️</span><span><b>מצגת השיעור</b><span class="d">{n(43)} שקפים, {n(12)} גיליונות Excel חיים, ושלוש משפחות אסטרטגיה שנבנות באקסל</span></span></a>
+<a class="lk s" href="lectures/lecture-6/summary.pdf"><span class="e">📄</span><span><b>סיכום השיעור (PDF)</b><span class="d">המשפך, המשפחות עם נוסחה לכל טור, קניית אוכף, ונתונים חיים</span></span></a>
+<a class="lk x" href="materials/exam-review-6.xlsx" download><span class="e">📊</span><span><b>שאלות המפגש (Excel)</b><span class="d">ארבע השאלות של המפגש: השאלה בראש הגיליון, והפתרון מתחתיה</span></span></a>
+<a class="lk r" href="materials/exam-review-6-solutions.xlsx" download><span class="e">✅</span><span><b>פתרונות לשאלות המפגש (Excel)</b><span class="d">נוסחאות חיות, תרשימים, והמענה לסעיפים התיאורטיים</span></span></a>
+<a class="lk x" href="materials/self-practice-6.xlsx" download><span class="e">🎯</span><span><b>תרגילים לבית (Excel)</b><span class="d">{n(5)} שאלות: שתי ״נסו לבד״ מהמפגש, ושלוש לתרגול עצמי</span></span></a>
+<a class="lk r" href="materials/self-practice-6-solutions.xlsx" download><span class="e">✅</span><span><b>פתרונות לתרגילים לבית (Excel)</b><span class="d">פותחים רק אחרי שפותרים את כל השאלה</span></span></a>
 </div></div>
 </div>
 </article>
