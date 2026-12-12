@@ -14,7 +14,7 @@ def QC(tag, story, reqs, opts=None):
     return f'<b class="xq-tag">{TX(tag)}</b>{st}{tb}<b class="xq-n">נדרש:</b><ul class="xq-r">{rq}</ul>'
 
 
-def EX(sid, title, h, q, data, sol, widths, head, steps, rows=None, cols=None, demo=False, kick=None, hints=None, remind=None, partial=None, need=None, anim=None, chart_at=None, fmt=None, done=''):
+def EX(sid, title, h, q, data, sol, widths, head, steps, rows=None, cols=None, demo=False, kick=None, hints=None, remind=None, partial=None, need=None, anim=None, chart_at=None, fmt=None, done='', chart_opt=None):
     """An exam-style question: the card, and a sheet that takes most of the slide.
     steps: (cells, text, [(cell, meaning)], extra). extra: req (requirement to light), formula (text typed into cells), ch (a chart step).
     demo: the deck's clicks drive the steps, one click one step, with a floating bubble."""
@@ -68,6 +68,7 @@ def EX(sid, title, h, q, data, sol, widths, head, steps, rows=None, cols=None, d
     if need: cfgd['needChart'] = need
     if anim: cfgd['anim'] = anim
     if chart_at: cfgd['chartAt'] = chart_at
+    if chart_opt: cfgd['chartOpt'] = chart_opt   # lesson 7 on: a chart size of its own
     stubs = ''.join(f'<i class="st dstep" data-n="{(i + 1) * 10}"></i>' for i in range(len(steps))) if demo else ''
     start = '<div class="xe-go">▶ הפתרון נבנה קליק אחר קליק. לחצו ״הבא״.</div>' if demo else ''
     body = (f'<div class="act xlq xe{" dm" if demo else ""}" id="{sid}-x" data-cfg="{_cfg(cfgd)}"{" data-demo" if demo else ""}><div class="xe-q">{q}{start}</div>'

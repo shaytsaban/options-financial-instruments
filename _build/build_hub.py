@@ -2,7 +2,7 @@
 import os, re
 H = os.path.dirname(os.path.abspath(__file__))
 n = lambda s: f'<span class="n">{s}</span>'
-UP = [(7, 'אסטרטגיות: מרווחים והגנה על מניה, עם תרגול רב'), (8, 'אסטרטגיות: שוקת, פרפר ובחירה בין חלופות'), (9, 'עקרונות בתמחור'), (10, 'אופציות אירופאיות ואמריקאיות: מימוש מוקדם וחסמים'), (11, 'גידור סיכוני ריבית ומטבע: עסקאות החלפה (Swap) לעומק'), (12, 'מנתונים כלכליים לאסטרטגיה, זירות המסחר וכשלים מפורסמים'), (13, 'סיכום לקראת המבחן')]
+UP = [(8, 'אסטרטגיות: שוקת, פרפר ובחירה בין חלופות'), (9, 'עקרונות בתמחור'), (10, 'אופציות אירופאיות ואמריקאיות: מימוש מוקדם וחסמים'), (11, 'גידור סיכוני ריבית ומטבע: עסקאות החלפה (Swap) לעומק'), (12, 'מנתונים כלכליים לאסטרטגיה, זירות המסחר וכשלים מפורסמים'), (13, 'סיכום לקראת המבחן')]
 ups = ''.join(f'<li><span class="un">{n(i)}</span><span>{t}</span><em>בקרוב</em></li>' for i, t in UP)
 src = open(os.path.join(H, '..', '..', 'finance-for-managers', 'index.html'), encoding='utf8').read()
 css = re.search(r'<style>(.*?)</style>', src, re.S).group(1)
@@ -270,7 +270,28 @@ page = f'''<!doctype html>
 <a class="lk x" href="materials/self-practice-6.xlsx" download><span class="e">🎯</span><span><b>תרגילים לבית (Excel)</b><span class="d">{n(5)} שאלות, על שני סוגי האוכף בלבד: שתי ״נסו לבד״ מהמפגש, ושלוש לתרגול עצמי</span></span></a>
 <a class="lk r" href="materials/self-practice-6-solutions.xlsx" download><span class="e">✅</span><span><b>פתרונות לתרגילים לבית (Excel)</b><span class="d">פותחים רק אחרי שפותרים את כל השאלה</span></span></a>
 </div></div>
-<div class="rec" id="recording-6"><h4>🎥 הקלטת השיעור · {n('7.12.2026')}</h4><p class="recnote">ההקלטה עולה באיחור, ואני מתנצל על כך. ההקלטה מסתיימת בשקף {n(26)}, שם עצרנו בשיעור.</p><div class="recbox"><iframe src="https://www.youtube.com/embed/7dJ22xL_oqo" title="הקלטת שיעור 6" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><a class="yt" href="https://youtu.be/7dJ22xL_oqo" target="_blank" rel="noopener">לצפייה ב-YouTube</a></div></div>
+<div class="rec" id="recording-6"><h4>🎥 הקלטת השיעור · {n('7.12.2026')}</h4><p class="recnote">ההקלטה עולה באיחור, ואני מתנצל על כך. ההקלטה מגיעה עד שקף {n(26)}, ואחריו פתרנו יחד באקסל את כתיבת האוכף של הילה וקקמייקה (שאלה {n(2)} בקובץ שאלות המפגש). שם הסתיים השיעור.</p><div class="recbox"><iframe src="https://www.youtube.com/embed/7dJ22xL_oqo" title="הקלטת שיעור 6" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><a class="yt" href="https://youtu.be/7dJ22xL_oqo" target="_blank" rel="noopener">לצפייה ב-YouTube</a></div></div>
+</article>
+<article class="lec" id="lesson-7">
+<div class="lec-head"><div class="lec-n">7</div><div><h3>אסטרטגיות: מרווחים והגנה על מניה <span class="draft">טיוטה</span></h3><div class="sub">{n('14.12.2026')} · אסטרטגיה אחר אסטרטגיה, עם תרגול רב באקסל</div></div></div>
+<div class="lec-body">
+<div><h4>מה עושים בשיעור</h4><ul class="learn">
+<li>סיכום מפגש 6 בחמש שורות, וחימום: שלושה מספרים מקניית אוכף וכתיבת אוכף</li>
+<li>בתוך הכסף, בכסף ומחוץ לכסף: הגדרה, דוגמה, ותרגיל מיון</li>
+<li>מרווח עולה (Bull Spread): קונים Call נמוך וכותבים Call גבוה. רציונל עסקי, צורה, נוסחאות, טבלה ותרשים באקסל, ומה מרוויחים לעומת Call לבד</li>
+<li>מרווח יורד (Bear Spread): קונים Put גבוה וכותבים Put נמוך. ארבע נקודות בתרשים, ובחירה של שתי אופציות מתוך ארבע</li>
+<li>מניה ואופציה: Protective Put (רצפה), Covered Call (תקרה) ו-Collar (שתיהן), שלוש האסטרטגיות בגיליון אחד</li>
+<li>טבלת סיכום של חמש האסטרטגיות, וארבע שאלות לתרגול עצמי עם פתרון שלב אחר שלב</li>
+</ul></div>
+<div><h4>חומרי השיעור</h4><div class="links">
+<a class="lk p" href="lectures/lecture-7/presentation.html"><span class="e">🖥️</span><span><b>מצגת השיעור</b><span class="d">{n(52)} שקפים, {n(13)} גיליונות Excel חיים. בכל גיליון: ״רוצים להתחיל מאקסל ריק?״</span></span></a>
+<a class="lk s" href="lectures/lecture-7/summary.pdf"><span class="e">📄</span><span><b>סיכום השיעור (PDF)</b><span class="d">חמש האסטרטגיות: רציונל, צורה, נוסחאות, השאלות עם דרך הפתרון, והמענה לסעיפים התיאורטיים</span></span></a>
+<a class="lk x" href="materials/exam-review-7.xlsx" download><span class="e">📊</span><span><b>שאלות המפגש (Excel)</b><span class="d">שלוש השאלות של המפגש: מרווח עולה, מרווח יורד, ומניה עם אופציה</span></span></a>
+<a class="lk r" href="materials/exam-review-7-solutions.xlsx" download><span class="e">✅</span><span><b>פתרונות לשאלות המפגש (Excel)</b><span class="d">נוסחאות חיות, תרשימים, והמענה לסעיפים התיאורטיים</span></span></a>
+<a class="lk x" href="materials/self-practice-7.xlsx" download><span class="e">🎯</span><span><b>תרגילים לבית (Excel)</b><span class="d">{n(7)} שאלות: שלוש ״נסו לבד״ מהמפגש, וארבע לתרגול עצמי</span></span></a>
+<a class="lk r" href="materials/self-practice-7-solutions.xlsx" download><span class="e">✅</span><span><b>פתרונות לתרגילים לבית (Excel)</b><span class="d">פותחים רק אחרי שפותרים את כל השאלה</span></span></a>
+</div></div>
+</div>
 </article>
 <h2 class="sec" style="margin-top:36px">השיעורים הבאים</h2>
 <ul class="ups">{ups}</ul>

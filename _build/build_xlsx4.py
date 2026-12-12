@@ -31,7 +31,7 @@ HOWTO = ('select', 'rec', 'pick', 'selser', 'del')
 # ---------------------------------------------------------------- the source: content_l4.py
 def load_content():
     """Run content_l4.py with stand-ins for the deck helpers, and keep what EX and THEORY were called with."""
-    tree = ast.parse('\n'.join(open(os.path.join(H, f), encoding='utf-8').read() for f in ('content_x4.py', 'content_l4.py', 'content_l5.py', 'content_l5h.py', 'content_s5.py', 'content_l6w.py', 'content_l6b.py', 'content_l6h.py')))
+    tree = ast.parse('\n'.join(open(os.path.join(H, f), encoding='utf-8').read() for f in ('content_x4.py', 'content_l4.py', 'content_l5.py', 'content_l5h.py', 'content_s5.py', 'content_l6w.py', 'content_l6b.py', 'content_l6h.py', 'content_l7.py', 'content_l7a.py', 'content_l7b.py', 'content_l7c.py', 'content_l7h.py')))
     tree.body = [n for n in tree.body if not (isinstance(n, ast.FunctionDef) and n.name in ('QC', 'EX', 'THEORY', 'ANIM', 'MINI'))]
     exs, ths = {}, {}
 
@@ -161,6 +161,27 @@ SELF5 = [
     dict(name='תרגול 6', exs=['hp12'], ops=[D('hp12', [2, 3, 4]), T('hp12', 'ABCD', 6, 7, 15, chart=['D'], title=T_TOTAL), KV('hp12', side('hp12', 'E'), head='D1'), W('hp12', 4)]),
     dict(name='תרגול 7', exs=['hp13'], ops=[D('hp13', [2, 3, 4, 5]), W('hp13', 0, 0), T('hp13', 'ABCD', 7, 8, 14, chart=['B', 'C'], title=T_BOTH), KV('hp13', side('hp13', 'E'), head='D1'), W('hp13', 4)]),
 ]
+T_STK = 'שלוש האסטרטגיות: רווח או הפסד בפקיעה'
+B2_5 = ['B2', 'B3', 'B4', 'B5']
+CLASS7 = [
+    dict(name='שאלה 1', title='שאלה 1: מרווח עולה (Bull Spread)', exs=['d9a', 'd9b'], theory='t9',
+         ops=[D('d9a', [2, 3, 4, 5]), SEC('d9a'), W('d9a', 0, 0), T('d9a', 'ABCD', 7, 8, 19), SEC('d9b'), KV('d9b', side('d9b', 'E'), chart=('d9a', ['D'], T_TOTAL)), TH('t9')]),
+    dict(name='שאלה 2', title='שאלה 2: מרווח יורד (Bear Spread)', exs=['d10a', 'd10b'], theory='t10',
+         ops=[D('d10a', [2, 3, 4, 5]), SEC('d10a'), W('d10a', 0, 0), T('d10a', 'ABCD', 7, 8, 22), SEC('d10b'), KV('d10b', side('d10b', 'E'), chart=('d10a', ['D'], T_TOTAL)), TH('t10')]),
+    dict(name='שאלה 3', title='שאלה 3: מניה ואופציה, שלוש אסטרטגיות', exs=['d11a', 'd11b'], theory='t11',
+         ops=[D('d11a', [2, 3, 4, 5, 6]), SEC('d11a'), SUB('טור לכל רכיב'), T('d11a', 'ABCD', 10, 11, 23), SUB('טור לכל אסטרטגיה'), T('d11a', 'AEFG', 10, 11, 23),
+              SEC('d11b'), KV('d11b', side('d11b', 'D'), chart=('d11a', ['E', 'F', 'G'], T_STK)), TH('t11')]),
+]
+SELF7 = [
+    dict(name='נסו לבד 1', exs=['x9'], ops=[KV('x9', B2_5, head='A1'), T('x9', 'ABCD', 7, 8, 20, chart=['D'], title=T_TOTAL), KV('x9', side('x9', 'E'), head='D1')]),
+    dict(name='נסו לבד 2', exs=['x10'], ops=[KV('x10', B2_5, head='A1'), T('x10', 'ABCD', 7, 8, 18, chart=['D'], title=T_TOTAL), KV('x10', side('x10', 'E'), head='D1')]),
+    dict(name='נסו לבד 3', exs=['x11'], ops=[D('x11', [2, 3, 4, 5, 6, 7]), KV('x11', col('B', 10, 21), head='A9')]),
+    dict(name='תרגול 1', exs=['hp14'], ops=[KV('hp14', B2_5, head='A1'), T('hp14', 'ABCD', 7, 8, 21, chart=['D'], title=T_TOTAL), KV('hp14', side('hp14', 'E'), head='D1')]),
+    dict(name='תרגול 2', exs=['hp15'], ops=[KV('hp15', B2_5, head='A1'), T('hp15', 'ABCD', 7, 8, 18, chart=['D'], title=T_TOTAL), KV('hp15', side('hp15', 'E'), head='D1')]),
+    dict(name='תרגול 3', exs=['hp16'], ops=[D('hp16', [2, 3, 4, 5]), T('hp16', 'ABCDE', 7, 8, 17, chart=['D', 'E'], title='המרווח מול Call 90 לבד'), KV('hp16', ['E2', 'E3', 'E4', 'E5'], head='D1')]),
+    dict(name='תרגול 4', exs=['hp17'], ops=[D('hp17', [2, 3, 4, 5, 6, 7]), KV('hp17', col('B', 10, 19), head='A9')]),
+]
+for _s in SELF7: _s['title'] = EXS[_s['exs'][0]]['title']
 for _s in CLASS: _s['title'] = f"{_s['name']}: {ROUTE[_s['part']]}"
 for _s in SELF + SELF5: _s['title'] = EXS[_s['exs'][0]]['title']
 BOOKS = [dict(n=4, pr='exam-review-4.xlsx', so='exam-review-4-solutions.xlsx', sheets=CLASS, what=('קובץ השאלות של המפגש', 'פתרונות לשאלות המפגש')),
@@ -168,7 +189,9 @@ BOOKS = [dict(n=4, pr='exam-review-4.xlsx', so='exam-review-4-solutions.xlsx', s
          dict(n=5, pr='exam-review-5.xlsx', so='exam-review-5-solutions.xlsx', sheets=CLASS5[:3], what=('קובץ השאלות של המפגש', 'פתרונות לשאלות המפגש')),
          dict(n=5, pr='self-practice-5.xlsx', so='self-practice-5-solutions.xlsx', sheets=[SELF5[i] for i in (0, 1, 5, 6)], what=('קובץ התרגול העצמי', 'פתרונות לתרגול העצמי')),
          dict(n=6, pr='exam-review-6.xlsx', so='exam-review-6-solutions.xlsx', sheets=[CLASS5[i] for i in (6, 7)], what=('קובץ השאלות של המפגש', 'פתרונות לשאלות המפגש')),
-         dict(n=6, pr='self-practice-6.xlsx', so='self-practice-6-solutions.xlsx', sheets=[SELF5[i] for i in (3, 9, 4, 10, 11)], what=('קובץ התרגול העצמי', 'פתרונות לתרגול העצמי'))]
+         dict(n=6, pr='self-practice-6.xlsx', so='self-practice-6-solutions.xlsx', sheets=[SELF5[i] for i in (3, 9, 4, 10, 11)], what=('קובץ התרגול העצמי', 'פתרונות לתרגול העצמי')),
+         dict(n=7, pr='exam-review-7.xlsx', so='exam-review-7-solutions.xlsx', sheets=CLASS7, what=('קובץ השאלות של המפגש', 'פתרונות לשאלות המפגש')),
+         dict(n=7, pr='self-practice-7.xlsx', so='self-practice-7-solutions.xlsx', sheets=SELF7, what=('קובץ התרגול העצמי', 'פתרונות לתרגול העצמי'))]
 # lesson 6 after 7.12.2026: the two straddles only. The press questions (CLASS5 3 to 5, SELF5 2, 7, 8) wait for meeting 12.
 # names after lesson 5 was cut at slide 16 (2026-12-07): sheets keep their question, the books renumber them
 _REN = {(5, 'תרגול 2'): 'תרגול 1', (5, 'תרגול 3'): 'תרגול 2',
@@ -233,6 +256,28 @@ KEY = {
     ('תרגול 4', 'hp6', 'D13'): 1628000, ('תרגול 4', 'hp6', 'E13'): 1652000, ('תרגול 4', 'hp6', 'C11'): 1608000, ('תרגול 4', 'hp6', 'B13'): 1680000,
     ('תרגול 5', 'hp11', 'E2'): 1250, ('תרגול 5', 'hp11', 'E3'): 500, ('תרגול 5', 'hp11', 'E4'): 47.5, ('תרגול 5', 'hp11', 'E5'): 44, ('תרגול 5', 'hp11', 'C10'): -2.5, ('תרגול 5', 'hp11', 'D10'): -6, ('תרגול 5', 'hp11', 'D13'): -1,
     ('תרגול 5', 'hp11', 'C16'): 12.5, ('תרגול 5', 'hp11', 'D16'): 14,
+    # lesson 7: spreads and the stock family, typed from the stories
+    ('שאלה 1', 'd9a', 'B8'): -30, ('שאלה 1', 'd9a', 'C8'): 10, ('שאלה 1', 'd9a', 'D8'): -20, ('שאלה 1', 'd9a', 'D19'): 10, ('שאלה 1', 'd9a', 'D13'): 0,
+    ('שאלה 1', 'd9b', 'E2'): 20, ('שאלה 1', 'd9b', 'E3'): -20, ('שאלה 1', 'd9b', 'E4'): 10, ('שאלה 1', 'd9b', 'E5'): 70,
+    ('שאלה 2', 'd10a', 'B8'): 30, ('שאלה 2', 'd10a', 'C8'): -15, ('שאלה 2', 'd10a', 'D8'): 15, ('שאלה 2', 'd10a', 'D22'): -35,
+    ('שאלה 2', 'd10b', 'E2'): 35, ('שאלה 2', 'd10b', 'E3'): -35, ('שאלה 2', 'd10b', 'E4'): 15, ('שאלה 2', 'd10b', 'E5'): 115,
+    ('שאלה 3', 'd11a', 'B11'): -30, ('שאלה 3', 'd11a', 'C11'): 22, ('שאלה 3', 'd11a', 'D11'): 3, ('שאלה 3', 'd11a', 'E11'): -8, ('שאלה 3', 'd11a', 'F11'): -27, ('שאלה 3', 'd11a', 'G11'): -5,
+    ('שאלה 3', 'd11a', 'B23'): 30, ('שאלה 3', 'd11a', 'C23'): -3, ('שאלה 3', 'd11a', 'D23'): -17, ('שאלה 3', 'd11a', 'E23'): 27, ('שאלה 3', 'd11a', 'F23'): 13, ('שאלה 3', 'd11a', 'G23'): 10,
+    ('שאלה 3', 'd11b', 'D2'): -8, ('שאלה 3', 'd11b', 'D3'): 103, ('שאלה 3', 'd11b', 'D4'): 13, ('שאלה 3', 'd11b', 'D5'): 97, ('שאלה 3', 'd11b', 'D6'): 0, ('שאלה 3', 'd11b', 'D7'): -5, ('שאלה 3', 'd11b', 'D8'): 10,
+    ('נסו לבד 1', 'x9', 'B2'): 70, ('נסו לבד 1', 'x9', 'B3'): 40, ('נסו לבד 1', 'x9', 'B4'): 120, ('נסו לבד 1', 'x9', 'B5'): 10, ('נסו לבד 1', 'x9', 'D8'): -30, ('נסו לבד 1', 'x9', 'D20'): 20,
+    ('נסו לבד 1', 'x9', 'E2'): 30, ('נסו לבד 1', 'x9', 'E3'): -30, ('נסו לבד 1', 'x9', 'E4'): 20, ('נסו לבד 1', 'x9', 'E5'): 100,
+    ('נסו לבד 2', 'x10', 'B2'): 130, ('נסו לבד 2', 'x10', 'B3'): 30, ('נסו לבד 2', 'x10', 'B4'): 85, ('נסו לבד 2', 'x10', 'B5'): 10, ('נסו לבד 2', 'x10', 'D8'): 25, ('נסו לבד 2', 'x10', 'D18'): -20,
+    ('נסו לבד 2', 'x10', 'E2'): 20, ('נסו לבד 2', 'x10', 'E3'): -20, ('נסו לבד 2', 'x10', 'E4'): 25, ('נסו לבד 2', 'x10', 'E5'): 110,
+    ('נסו לבד 3', 'x11', 'B10'): 0, ('נסו לבד 3', 'x11', 'B11'): -5, ('נסו לבד 3', 'x11', 'B12'): -5000, ('נסו לבד 3', 'x11', 'B13'): 8, ('נסו לבד 3', 'x11', 'B14'): 8000,
+    ('נסו לבד 3', 'x11', 'B16'): -5, ('נסו לבד 3', 'x11', 'B17'): -5000, ('נסו לבד 3', 'x11', 'B18'): -10000, ('נסו לבד 3', 'x11', 'B20'): 8, ('נסו לבד 3', 'x11', 'B21'): 8000,
+    ('תרגול 1', 'hp14', 'B2'): 70, ('תרגול 1', 'hp14', 'B4'): 120, ('תרגול 1', 'hp14', 'D8'): -15, ('תרגול 1', 'hp14', 'D21'): 35,
+    ('תרגול 1', 'hp14', 'E2'): 15, ('תרגול 1', 'hp14', 'E3'): -15, ('תרגול 1', 'hp14', 'E4'): 35, ('תרגול 1', 'hp14', 'E5'): 85,
+    ('תרגול 2', 'hp15', 'B2'): 50, ('תרגול 2', 'hp15', 'B4'): 30, ('תרגול 2', 'hp15', 'D8'): 5, ('תרגול 2', 'hp15', 'D18'): -15,
+    ('תרגול 2', 'hp15', 'E2'): 15, ('תרגול 2', 'hp15', 'E3'): -15, ('תרגול 2', 'hp15', 'E4'): 5, ('תרגול 2', 'hp15', 'E5'): 35,
+    ('תרגול 3', 'hp16', 'D8'): -20, ('תרגול 3', 'hp16', 'D17'): 10, ('תרגול 3', 'hp16', 'E17'): 35,
+    ('תרגול 3', 'hp16', 'E2'): 110, ('תרגול 3', 'hp16', 'E3'): 115, ('תרגול 3', 'hp16', 'E4'): 10, ('תרגול 3', 'hp16', 'E5'): 125,
+    ('תרגול 4', 'hp17', 'B10'): 800, ('תרגול 4', 'hp17', 'B11'): -14, ('תרגול 4', 'hp17', 'B12'): -2800, ('תרגול 4', 'hp17', 'B13'): 124, ('תרגול 4', 'hp17', 'B15'): -2800,
+    ('תרגול 4', 'hp17', 'B16'): -6000, ('תרגול 4', 'hp17', 'B17'): 20, ('תרגול 4', 'hp17', 'B18'): 4000, ('תרגול 4', 'hp17', 'B19'): 115,
 }
 
 
