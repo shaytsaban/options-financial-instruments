@@ -13,6 +13,7 @@ css += '''
 .lec-body .recbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .lec-body .recph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#c9d5f2;font-size:17px;line-height:1.5;padding:20px}
 .lec-body .recph b{display:block;color:#fff;font-size:24px;margin-bottom:6px}
+.lec-body .recnote{margin:0 0 10px;padding:8px 12px;background:#fff7e6;border-right:4px solid #e0a100;border-radius:8px;font-size:.95em}
 .lec-body .reclab{font-weight:700;color:var(--navy2);margin:12px 0 6px;font-size:.95em}.lec-body .recph b::before{content:'⏳ '}
 .lec-body .rec a.yt{display:inline-block;margin-top:8px;font-weight:700;font-size:15px;color:var(--navy2);text-decoration:underline}
 .contact{margin-top:14px;background:#fff7e0;border:2px solid #f0b429;border-radius:18px;padding:16px 24px;display:flex;gap:16px;align-items:center}
@@ -269,7 +270,7 @@ page = f'''<!doctype html>
 <a class="lk x" href="materials/self-practice-6.xlsx" download><span class="e">🎯</span><span><b>תרגילים לבית (Excel)</b><span class="d">{n(5)} שאלות, על שני סוגי האוכף בלבד: שתי ״נסו לבד״ מהמפגש, ושלוש לתרגול עצמי</span></span></a>
 <a class="lk r" href="materials/self-practice-6-solutions.xlsx" download><span class="e">✅</span><span><b>פתרונות לתרגילים לבית (Excel)</b><span class="d">פותחים רק אחרי שפותרים את כל השאלה</span></span></a>
 </div></div>
-</div>
+<div class="rec" id="recording-6"><h4>🎥 הקלטת השיעור · {n('7.12.2026')}</h4><p class="recnote">ההקלטה עולה באיחור, ואני מתנצל על כך. ההקלטה מסתיימת בשקף {n(26)}, שם עצרנו בשיעור.</p><div class="recbox"><iframe src="https://www.youtube.com/embed/7dJ22xL_oqo" title="הקלטת שיעור 6" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><a class="yt" href="https://youtu.be/7dJ22xL_oqo" target="_blank" rel="noopener">לצפייה ב-YouTube</a></div></div>
 </article>
 <h2 class="sec" style="margin-top:36px">השיעורים הבאים</h2>
 <ul class="ups">{ups}</ul>
