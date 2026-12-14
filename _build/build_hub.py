@@ -2,7 +2,7 @@
 import os, re
 H = os.path.dirname(os.path.abspath(__file__))
 n = lambda s: f'<span class="n">{s}</span>'
-UP = [(8, 'אסטרטגיות: שוקת, פרפר ובחירה בין חלופות'), (9, 'עקרונות בתמחור'), (10, 'אופציות אירופאיות ואמריקאיות: מימוש מוקדם וחסמים'), (11, 'גידור סיכוני ריבית ומטבע: עסקאות החלפה (Swap) לעומק'), (12, 'מנתונים כלכליים לאסטרטגיה, זירות המסחר וכשלים מפורסמים'), (13, 'סיכום לקראת המבחן')]
+UP = [(8, 'אסטרטגיות: פרפר ובחירה בין חלופות'), (9, 'עקרונות בתמחור'), (10, 'אופציות אירופאיות ואמריקאיות: מימוש מוקדם וחסמים'), (11, 'גידור סיכוני ריבית ומטבע: עסקאות החלפה (Swap) לעומק'), (12, 'מנתונים כלכליים לאסטרטגיה, זירות המסחר וכשלים מפורסמים'), (13, 'סיכום לקראת המבחן')]
 ups = ''.join(f'<li><span class="un">{n(i)}</span><span>{t}</span><em>בקרוב</em></li>' for i, t in UP)
 src = open(os.path.join(H, '..', '..', 'finance-for-managers', 'index.html'), encoding='utf8').read()
 css = re.search(r'<style>(.*?)</style>', src, re.S).group(1)
@@ -277,18 +277,19 @@ page = f'''<!doctype html>
 <div class="lec-body">
 <div><h4>מה עושים בשיעור</h4><ul class="learn">
 <li>סיכום מפגש 6 בחמש שורות, וחימום: שלושה מספרים מקניית אוכף וכתיבת אוכף</li>
+<li>קניית שוקת (Long Strangle), ההמשך של האוכף: Call ו-Put מחוץ לכסף, טבלה ותרשים באקסל, ושוקת מול אוכף</li>
 <li>בתוך הכסף, בכסף ומחוץ לכסף: הגדרה, דוגמה, ותרגיל מיון</li>
 <li>מרווח עולה (Bull Spread): קונים Call נמוך וכותבים Call גבוה. רציונל עסקי, צורה, נוסחאות, טבלה ותרשים באקסל, ומה מרוויחים לעומת Call לבד</li>
 <li>מרווח יורד (Bear Spread): קונים Put גבוה וכותבים Put נמוך. ארבע נקודות בתרשים, ובחירה של שתי אופציות מתוך ארבע</li>
-<li>מניה ואופציה: Protective Put (רצפה), Covered Call (תקרה) ו-Collar (שתיהן), שלוש האסטרטגיות בגיליון אחד</li>
-<li>טבלת סיכום של חמש האסטרטגיות, וארבע שאלות לתרגול עצמי עם פתרון שלב אחר שלב</li>
+<li>מניה ואופציה: Protective Put (רצפה), Covered Call (תקרה) ו-Collar (שתיהן), כל אחת בנפרד: תרשים, נוסחאות ותרגיל באקסל</li>
+<li>טבלת סיכום של שש האסטרטגיות, וארבע שאלות לתרגול עצמי עם פתרון שלב אחר שלב</li>
 </ul></div>
 <div><h4>חומרי השיעור</h4><div class="links">
-<a class="lk p" href="lectures/lecture-7/presentation.html"><span class="e">🖥️</span><span><b>מצגת השיעור</b><span class="d">{n(56)} שקפים, {n(14)} גיליונות Excel חיים. בכל גיליון: ״רוצים להתחיל מאקסל ריק?״</span></span></a>
-<a class="lk s" href="lectures/lecture-7/summary.pdf"><span class="e">📄</span><span><b>סיכום השיעור (PDF)</b><span class="d">חמש האסטרטגיות: רציונל, צורה, נוסחאות, השאלות עם דרך הפתרון, והמענה לסעיפים התיאורטיים</span></span></a>
-<a class="lk x" href="materials/exam-review-7.xlsx" download><span class="e">📊</span><span><b>שאלות המפגש (Excel)</b><span class="d">חמש השאלות של המפגש: מרווח עולה, מרווח יורד, Protective Put, Covered Call ו-Collar, כל אחת בגיליון משלה</span></span></a>
+<a class="lk p" href="lectures/lecture-7/presentation.html"><span class="e">🖥️</span><span><b>מצגת השיעור</b><span class="d">{n(67)} שקפים, {n(16)} גיליונות Excel חיים. בכל גיליון: ״רוצים להתחיל מאקסל ריק?״</span></span></a>
+<a class="lk s" href="lectures/lecture-7/summary.pdf"><span class="e">📄</span><span><b>סיכום השיעור (PDF)</b><span class="d">שש האסטרטגיות: רציונל, צורה, נוסחאות, השאלות עם דרך הפתרון, והמענה לסעיפים התיאורטיים</span></span></a>
+<a class="lk x" href="materials/exam-review-7.xlsx" download><span class="e">📊</span><span><b>שאלות המפגש (Excel)</b><span class="d">שש השאלות של המפגש: קניית שוקת, מרווח עולה, מרווח יורד, Protective Put, Covered Call ו-Collar, כל אחת בגיליון משלה</span></span></a>
 <a class="lk r" href="materials/exam-review-7-solutions.xlsx" download><span class="e">✅</span><span><b>פתרונות לשאלות המפגש (Excel)</b><span class="d">נוסחאות חיות, תרשימים, והמענה לסעיפים התיאורטיים</span></span></a>
-<a class="lk x" href="materials/self-practice-7.xlsx" download><span class="e">🎯</span><span><b>תרגילים לבית (Excel)</b><span class="d">{n(7)} שאלות: שלוש ״נסו לבד״ מהמפגש, וארבע לתרגול עצמי</span></span></a>
+<a class="lk x" href="materials/self-practice-7.xlsx" download><span class="e">🎯</span><span><b>תרגילים לבית (Excel)</b><span class="d">{n(8)} שאלות: ארבע ״נסו לבד״ מהמפגש, וארבע לתרגול עצמי</span></span></a>
 <a class="lk r" href="materials/self-practice-7-solutions.xlsx" download><span class="e">✅</span><span><b>פתרונות לתרגילים לבית (Excel)</b><span class="d">פותחים רק אחרי שפותרים את כל השאלה</span></span></a>
 </div></div>
 </div>

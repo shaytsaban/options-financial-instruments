@@ -31,7 +31,7 @@ HOWTO = ('select', 'rec', 'pick', 'selser', 'del')
 # ---------------------------------------------------------------- the source: content_l4.py
 def load_content():
     """Run content_l4.py with stand-ins for the deck helpers, and keep what EX and THEORY were called with."""
-    tree = ast.parse('\n'.join(open(os.path.join(H, f), encoding='utf-8').read() for f in ('content_x4.py', 'content_l4.py', 'content_l5.py', 'content_l5h.py', 'content_s5.py', 'content_l6w.py', 'content_l6b.py', 'content_l6h.py', 'content_l7.py', 'content_l7a.py', 'content_l7b.py', 'content_l7c.py', 'content_l7h.py')))
+    tree = ast.parse('\n'.join(open(os.path.join(H, f), encoding='utf-8').read() for f in ('content_x4.py', 'content_l4.py', 'content_l5.py', 'content_l5h.py', 'content_s5.py', 'content_l6w.py', 'content_l6b.py', 'content_l6h.py', 'content_l7.py', 'content_l7s.py', 'content_l7a.py', 'content_l7b.py', 'content_l7c.py', 'content_l7h.py')))
     tree.body = [n for n in tree.body if not (isinstance(n, ast.FunctionDef) and n.name in ('QC', 'EX', 'THEORY', 'ANIM', 'MINI'))]
     exs, ths = {}, {}
 
@@ -164,6 +164,8 @@ SELF5 = [
 T_STK = 'שלוש האסטרטגיות: רווח או הפסד בפקיעה'
 B2_5 = ['B2', 'B3', 'B4', 'B5']
 CLASS7 = [
+    dict(name='שאלה 0', title='שאלה 0: קניית שוקת (Long Strangle)', exs=['dg'], theory='tg',
+         ops=[KV('dg', B2_5, head='A1'), T('dg', 'ABCD', 7, 8, 18, chart=['D'], title=T_TOTAL), KV('dg', side('dg', 'E'), head='D1'), TH('tg')]),
     dict(name='שאלה 1', title='שאלה 1: מרווח עולה (Bull Spread)', exs=['d9a', 'd9b'], theory='t9',
          ops=[D('d9a', [2, 3, 4, 5]), SEC('d9a'), W('d9a', 0, 0), T('d9a', 'ABCD', 7, 8, 19), SEC('d9b'), KV('d9b', side('d9b', 'E'), chart=('d9a', ['D'], T_TOTAL)), TH('t9')]),
     dict(name='שאלה 2', title='שאלה 2: מרווח יורד (Bear Spread)', exs=['d10a', 'd10b'], theory='t10',
@@ -176,6 +178,7 @@ CLASS7 = [
          ops=[D('d11l', [2, 3, 4, 5, 6]), T('d11l', 'ABCDE', 10, 11, 23, chart=['E'], title='Collar: רווח או הפסד בפקיעה'), KV('d11l', ['D2', 'D3', 'D4'], head='C1')]),
 ]
 SELF7 = [
+    dict(name='נסו לבד 0', exs=['xg'], ops=[KV('xg', B2_5, head='A1'), T('xg', 'ABCD', 7, 8, 18, chart=['D'], title=T_TOTAL), KV('xg', side('xg', 'E'), head='D1')]),
     dict(name='נסו לבד 1', exs=['x9'], ops=[KV('x9', B2_5, head='A1'), T('x9', 'ABCD', 7, 8, 20, chart=['D'], title=T_TOTAL), KV('x9', side('x9', 'E'), head='D1')]),
     dict(name='נסו לבד 2', exs=['x10'], ops=[KV('x10', B2_5, head='A1'), T('x10', 'ABCD', 7, 8, 18, chart=['D'], title=T_TOTAL), KV('x10', side('x10', 'E'), head='D1')]),
     dict(name='נסו לבד 3', exs=['x11'], ops=[D('x11', [2, 3, 4, 5, 6, 7]), KV('x11', col('B', 10, 21), head='A9')]),
@@ -199,7 +202,9 @@ BOOKS = [dict(n=4, pr='exam-review-4.xlsx', so='exam-review-4-solutions.xlsx', s
 # names after lesson 5 was cut at slide 16 (2026-12-07): sheets keep their question, the books renumber them
 _REN = {(5, 'תרגול 2'): 'תרגול 1', (5, 'תרגול 3'): 'תרגול 2',
         (6, 'שאלה 7'): 'שאלה 1', (6, 'שאלה 8'): 'שאלה 2',
-        (6, 'נסו לבד 4'): 'נסו לבד 1', (6, 'נסו לבד 5'): 'נסו לבד 2', (6, 'תרגול 1'): 'תרגול 1', (6, 'תרגול 6'): 'תרגול 2', (6, 'תרגול 7'): 'תרגול 3'}
+        (6, 'נסו לבד 4'): 'נסו לבד 1', (6, 'נסו לבד 5'): 'נסו לבד 2', (6, 'תרגול 1'): 'תרגול 1', (6, 'תרגול 6'): 'תרגול 2', (6, 'תרגול 7'): 'תרגול 3',
+        (7, 'שאלה 0'): 'שאלה 1', (7, 'שאלה 1'): 'שאלה 2', (7, 'שאלה 2'): 'שאלה 3', (7, 'שאלה 3'): 'שאלה 4', (7, 'שאלה 4'): 'שאלה 5', (7, 'שאלה 5'): 'שאלה 6',
+        (7, 'נסו לבד 0'): 'נסו לבד 1', (7, 'נסו לבד 1'): 'נסו לבד 2', (7, 'נסו לבד 2'): 'נסו לבד 3', (7, 'נסו לבד 3'): 'נסו לבד 4'}
 _old_names = {}
 for _b in BOOKS:
     _new = []
@@ -267,6 +272,10 @@ KEY = {
     ('שאלה 3', 'd11p', 'B8'): -30, ('שאלה 3', 'd11p', 'C8'): 22, ('שאלה 3', 'd11p', 'D8'): -8, ('שאלה 3', 'd11p', 'D20'): 27, ('שאלה 3', 'd11p', 'E2'): -8, ('שאלה 3', 'd11p', 'E3'): 103,
     ('שאלה 4', 'd11c', 'B8'): -30, ('שאלה 4', 'd11c', 'C8'): 3, ('שאלה 4', 'd11c', 'D8'): -27, ('שאלה 4', 'd11c', 'D20'): 13, ('שאלה 4', 'd11c', 'E2'): 13, ('שאלה 4', 'd11c', 'E3'): 97,
     ('שאלה 5', 'd11l', 'E11'): -5, ('שאלה 5', 'd11l', 'E23'): 10, ('שאלה 5', 'd11l', 'D23'): -17, ('שאלה 5', 'd11l', 'D2'): 0, ('שאלה 5', 'd11l', 'D3'): -5, ('שאלה 5', 'd11l', 'D4'): 10,
+    ('שאלה 0', 'dg', 'B2'): 60, ('שאלה 0', 'dg', 'B3'): 8, ('שאלה 0', 'dg', 'B4'): 40, ('שאלה 0', 'dg', 'B5'): 10, ('שאלה 0', 'dg', 'D8'): 22, ('שאלה 0', 'dg', 'D12'): -18, ('שאלה 0', 'dg', 'D18'): 22,
+    ('שאלה 0', 'dg', 'E2'): 18, ('שאלה 0', 'dg', 'E3'): -18, ('שאלה 0', 'dg', 'E4'): 22, ('שאלה 0', 'dg', 'E5'): 78,
+    ('נסו לבד 0', 'xg', 'B2'): 50, ('נסו לבד 0', 'xg', 'B3'): 15, ('נסו לבד 0', 'xg', 'B4'): 25, ('נסו לבד 0', 'xg', 'B5'): 5, ('נסו לבד 0', 'xg', 'D8'): 5, ('נסו לבד 0', 'xg', 'D18'): 30,
+    ('נסו לבד 0', 'xg', 'E2'): 20, ('נסו לבד 0', 'xg', 'E3'): -20, ('נסו לבד 0', 'xg', 'E4'): 5, ('נסו לבד 0', 'xg', 'E5'): 70,
     ('נסו לבד 1', 'x9', 'B2'): 70, ('נסו לבד 1', 'x9', 'B3'): 40, ('נסו לבד 1', 'x9', 'B4'): 120, ('נסו לבד 1', 'x9', 'B5'): 10, ('נסו לבד 1', 'x9', 'D8'): -30, ('נסו לבד 1', 'x9', 'D20'): 20,
     ('נסו לבד 1', 'x9', 'E2'): 30, ('נסו לבד 1', 'x9', 'E3'): -30, ('נסו לבד 1', 'x9', 'E4'): 20, ('נסו לבד 1', 'x9', 'E5'): 100,
     ('נסו לבד 2', 'x10', 'B2'): 130, ('נסו לבד 2', 'x10', 'B3'): 30, ('נסו לבד 2', 'x10', 'B4'): 85, ('נסו לבד 2', 'x10', 'B5'): 10, ('נסו לבד 2', 'x10', 'D8'): 25, ('נסו לבד 2', 'x10', 'D18'): -20,
