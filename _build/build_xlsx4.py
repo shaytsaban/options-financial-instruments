@@ -31,7 +31,7 @@ HOWTO = ('select', 'rec', 'pick', 'selser', 'del')
 # ---------------------------------------------------------------- the source: content_l4.py
 def load_content():
     """Run content_l4.py with stand-ins for the deck helpers, and keep what EX and THEORY were called with."""
-    tree = ast.parse('\n'.join(open(os.path.join(H, f), encoding='utf-8').read() for f in ('content_x4.py', 'content_l4.py', 'content_l5.py', 'content_l5h.py', 'content_s5.py', 'content_l6w.py', 'content_l6b.py', 'content_l6h.py', 'content_l7.py', 'content_l7s.py', 'content_l7a.py', 'content_l7b.py', 'content_l7c.py', 'content_l7h.py')))
+    tree = ast.parse('\n'.join(open(os.path.join(H, f), encoding='utf-8').read() for f in ('content_x4.py', 'content_l4.py', 'content_l5.py', 'content_l5h.py', 'content_s5.py', 'content_l6w.py', 'content_l6b.py', 'content_l6h.py', 'content_l7.py', 'content_l7a.py', 'content_l7b.py', 'content_l7s.py', 'content_l7c.py', 'content_l7h.py')))
     tree.body = [n for n in tree.body if not (isinstance(n, ast.FunctionDef) and n.name in ('QC', 'EX', 'THEORY', 'ANIM', 'MINI'))]
     exs, ths = {}, {}
 
@@ -164,12 +164,12 @@ SELF5 = [
 T_STK = 'שלוש האסטרטגיות: רווח או הפסד בפקיעה'
 B2_5 = ['B2', 'B3', 'B4', 'B5']
 CLASS7 = [
-    dict(name='שאלה 0', title='שאלה 0: קניית שוקת (Long Strangle)', exs=['dg'], theory='tg',
-         ops=[KV('dg', B2_5, head='A1'), T('dg', 'ABCD', 7, 8, 18, chart=['D'], title=T_TOTAL), KV('dg', side('dg', 'E'), head='D1'), TH('tg')]),
     dict(name='שאלה 1', title='שאלה 1: מרווח עולה (Bull Spread)', exs=['d9a', 'd9b'], theory='t9',
          ops=[D('d9a', [2, 3, 4, 5]), SEC('d9a'), W('d9a', 0, 0), T('d9a', 'ABCD', 7, 8, 19), SEC('d9b'), KV('d9b', side('d9b', 'E'), chart=('d9a', ['D'], T_TOTAL)), TH('t9')]),
     dict(name='שאלה 2', title='שאלה 2: מרווח יורד (Bear Spread)', exs=['d10a', 'd10b'], theory='t10',
          ops=[D('d10a', [2, 3, 4, 5]), SEC('d10a'), W('d10a', 0, 0), T('d10a', 'ABCD', 7, 8, 22), SEC('d10b'), KV('d10b', side('d10b', 'E'), chart=('d10a', ['D'], T_TOTAL)), TH('t10')]),
+    dict(name='שאלה 0', title='שאלה 0: קניית שוקת (Long Strangle)', exs=['dg'], theory='tg',
+         ops=[KV('dg', B2_5, head='A1'), T('dg', 'ABCD', 7, 8, 18, chart=['D'], title=T_TOTAL), KV('dg', side('dg', 'E'), head='D1'), TH('tg')]),
     dict(name='שאלה 3', title='שאלה 3: הגנה על מניה (Protective Put)', exs=['d11p'], theory='t11',
          ops=[D('d11p', [2, 3, 4]), T('d11p', 'ABCD', 7, 8, 20, chart=['D'], title='Protective Put: רווח או הפסד בפקיעה'), KV('d11p', side('d11p', 'E'), head='D1'), TH('t11')]),
     dict(name='שאלה 4', title='שאלה 4: הכנסה ממניה (Covered Call)', exs=['d11c'],
@@ -178,9 +178,9 @@ CLASS7 = [
          ops=[D('d11l', [2, 3, 4, 5, 6]), T('d11l', 'ABCDE', 10, 11, 23, chart=['E'], title='Collar: רווח או הפסד בפקיעה'), KV('d11l', ['D2', 'D3', 'D4'], head='C1')]),
 ]
 SELF7 = [
-    dict(name='נסו לבד 0', exs=['xg'], ops=[KV('xg', B2_5, head='A1'), T('xg', 'ABCD', 7, 8, 18, chart=['D'], title=T_TOTAL), KV('xg', side('xg', 'E'), head='D1')]),
     dict(name='נסו לבד 1', exs=['x9'], ops=[KV('x9', B2_5, head='A1'), T('x9', 'ABCD', 7, 8, 20, chart=['D'], title=T_TOTAL), KV('x9', side('x9', 'E'), head='D1')]),
     dict(name='נסו לבד 2', exs=['x10'], ops=[KV('x10', B2_5, head='A1'), T('x10', 'ABCD', 7, 8, 18, chart=['D'], title=T_TOTAL), KV('x10', side('x10', 'E'), head='D1')]),
+    dict(name='נסו לבד 0', exs=['xg'], ops=[KV('xg', B2_5, head='A1'), T('xg', 'ABCD', 7, 8, 18, chart=['D'], title=T_TOTAL), KV('xg', side('xg', 'E'), head='D1')]),
     dict(name='נסו לבד 3', exs=['x11'], ops=[D('x11', [2, 3, 4, 5, 6, 7]), KV('x11', col('B', 10, 21), head='A9')]),
     dict(name='תרגול 1', exs=['hp14'], ops=[KV('hp14', B2_5, head='A1'), T('hp14', 'ABCD', 7, 8, 21, chart=['D'], title=T_TOTAL), KV('hp14', side('hp14', 'E'), head='D1')]),
     dict(name='תרגול 2', exs=['hp15'], ops=[KV('hp15', B2_5, head='A1'), T('hp15', 'ABCD', 7, 8, 18, chart=['D'], title=T_TOTAL), KV('hp15', side('hp15', 'E'), head='D1')]),
@@ -203,8 +203,8 @@ BOOKS = [dict(n=4, pr='exam-review-4.xlsx', so='exam-review-4-solutions.xlsx', s
 _REN = {(5, 'תרגול 2'): 'תרגול 1', (5, 'תרגול 3'): 'תרגול 2',
         (6, 'שאלה 7'): 'שאלה 1', (6, 'שאלה 8'): 'שאלה 2',
         (6, 'נסו לבד 4'): 'נסו לבד 1', (6, 'נסו לבד 5'): 'נסו לבד 2', (6, 'תרגול 1'): 'תרגול 1', (6, 'תרגול 6'): 'תרגול 2', (6, 'תרגול 7'): 'תרגול 3',
-        (7, 'שאלה 0'): 'שאלה 1', (7, 'שאלה 1'): 'שאלה 2', (7, 'שאלה 2'): 'שאלה 3', (7, 'שאלה 3'): 'שאלה 4', (7, 'שאלה 4'): 'שאלה 5', (7, 'שאלה 5'): 'שאלה 6',
-        (7, 'נסו לבד 0'): 'נסו לבד 1', (7, 'נסו לבד 1'): 'נסו לבד 2', (7, 'נסו לבד 2'): 'נסו לבד 3', (7, 'נסו לבד 3'): 'נסו לבד 4'}
+        (7, 'שאלה 0'): 'שאלה 3', (7, 'שאלה 3'): 'שאלה 4', (7, 'שאלה 4'): 'שאלה 5', (7, 'שאלה 5'): 'שאלה 6',
+        (7, 'נסו לבד 0'): 'נסו לבד 3', (7, 'נסו לבד 3'): 'נסו לבד 4'}
 _old_names = {}
 for _b in BOOKS:
     _new = []
