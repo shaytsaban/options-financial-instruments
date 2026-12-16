@@ -31,7 +31,7 @@ HOWTO = ('select', 'rec', 'pick', 'selser', 'del')
 # ---------------------------------------------------------------- the source: content_l4.py
 def load_content():
     """Run content_l4.py with stand-ins for the deck helpers, and keep what EX and THEORY were called with."""
-    tree = ast.parse('\n'.join(open(os.path.join(H, f), encoding='utf-8').read() for f in ('content_x4.py', 'content_l4.py', 'content_l5.py', 'content_l5h.py', 'content_s5.py', 'content_l6w.py', 'content_l6b.py', 'content_l6h.py', 'content_l7.py', 'content_l7a.py', 'content_l7b.py', 'content_l7s.py', 'content_l7c.py', 'content_l7h.py')))
+    tree = ast.parse('\n'.join(open(os.path.join(H, f), encoding='utf-8').read() for f in ('content_x4.py', 'content_l4.py', 'content_l5.py', 'content_l5h.py', 'content_s5.py', 'content_l6w.py', 'content_l6b.py', 'content_l6h.py', 'content_l7k.py', 'content_l7.py', 'content_l7a.py', 'content_l7b.py', 'content_l7s.py', 'content_l7c.py', 'content_l7h.py', 'content_l8.py', 'content_l8h.py')))
     tree.body = [n for n in tree.body if not (isinstance(n, ast.FunctionDef) and n.name in ('QC', 'EX', 'THEORY', 'ANIM', 'MINI'))]
     exs, ths = {}, {}
 
@@ -196,15 +196,18 @@ BOOKS = [dict(n=4, pr='exam-review-4.xlsx', so='exam-review-4-solutions.xlsx', s
          dict(n=5, pr='self-practice-5.xlsx', so='self-practice-5-solutions.xlsx', sheets=[SELF5[i] for i in (0, 1, 5, 6)], what=('קובץ התרגול העצמי', 'פתרונות לתרגול העצמי')),
          dict(n=6, pr='exam-review-6.xlsx', so='exam-review-6-solutions.xlsx', sheets=[CLASS5[i] for i in (6, 7)], what=('קובץ השאלות של המפגש', 'פתרונות לשאלות המפגש')),
          dict(n=6, pr='self-practice-6.xlsx', so='self-practice-6-solutions.xlsx', sheets=[SELF5[i] for i in (3, 9, 4, 10, 11)], what=('קובץ התרגול העצמי', 'פתרונות לתרגול העצמי')),
-         dict(n=7, pr='exam-review-7.xlsx', so='exam-review-7-solutions.xlsx', sheets=CLASS7, what=('קובץ השאלות של המפגש', 'פתרונות לשאלות המפגש')),
-         dict(n=7, pr='self-practice-7.xlsx', so='self-practice-7-solutions.xlsx', sheets=SELF7, what=('קובץ התרגול העצמי', 'פתרונות לתרגול העצמי'))]
+         dict(n=7, pr='exam-review-7.xlsx', so='exam-review-7-solutions.xlsx', sheets=CLASS7[:2], what=('קובץ השאלות של המפגש', 'פתרונות לשאלות המפגש')),
+         dict(n=7, pr='self-practice-7.xlsx', so='self-practice-7-solutions.xlsx', sheets=[SELF7[i] for i in (0, 1, 4, 5, 6)], what=('קובץ התרגול העצמי', 'פתרונות לתרגול העצמי')),
+         dict(n=8, pr='exam-review-8.xlsx', so='exam-review-8-solutions.xlsx', sheets=CLASS7[2:], what=('קובץ השאלות של המפגש', 'פתרונות לשאלות המפגש')),
+         dict(n=8, pr='self-practice-8.xlsx', so='self-practice-8-solutions.xlsx', sheets=[SELF7[i] for i in (2, 3, 7)], what=('קובץ התרגול העצמי', 'פתרונות לתרגול העצמי'))]
+# lesson 7 was taught to slide 31 on 14.12.2026 (the two spreads); the strangle and the stock family moved to lesson 8 (21.12.2026)
 # lesson 6 after 7.12.2026: the two straddles only. The press questions (CLASS5 3 to 5, SELF5 2, 7, 8) wait for meeting 12.
 # names after lesson 5 was cut at slide 16 (2026-12-07): sheets keep their question, the books renumber them
 _REN = {(5, 'תרגול 2'): 'תרגול 1', (5, 'תרגול 3'): 'תרגול 2',
         (6, 'שאלה 7'): 'שאלה 1', (6, 'שאלה 8'): 'שאלה 2',
         (6, 'נסו לבד 4'): 'נסו לבד 1', (6, 'נסו לבד 5'): 'נסו לבד 2', (6, 'תרגול 1'): 'תרגול 1', (6, 'תרגול 6'): 'תרגול 2', (6, 'תרגול 7'): 'תרגול 3',
-        (7, 'שאלה 0'): 'שאלה 3', (7, 'שאלה 3'): 'שאלה 4', (7, 'שאלה 4'): 'שאלה 5', (7, 'שאלה 5'): 'שאלה 6',
-        (7, 'נסו לבד 0'): 'נסו לבד 3', (7, 'נסו לבד 3'): 'נסו לבד 4'}
+        (8, 'שאלה 0'): 'שאלה 1', (8, 'שאלה 3'): 'שאלה 2', (8, 'שאלה 4'): 'שאלה 3', (8, 'שאלה 5'): 'שאלה 4',
+        (8, 'נסו לבד 0'): 'נסו לבד 1', (8, 'נסו לבד 3'): 'נסו לבד 2', (8, 'תרגול 4'): 'תרגול 1'}
 _old_names = {}
 for _b in BOOKS:
     _new = []

@@ -5,7 +5,7 @@ import json, html as _html
 COURSE = 'אופציות ומכשירים פיננסיים'
 COURSE_FULL = 'אופציות ומכשירים פיננסיים מתוחכמים'
 LESSON = globals().get('LESSON', 1)
-TOTAL_PARTS = {1: 4, 2: 3, 3: 2, 4: 4, 5: 2, 6: 3, 7: 5}[LESSON]
+TOTAL_PARTS = {1: 4, 2: 3, 3: 2, 4: 4, 5: 2, 6: 3, 7: 3, 8: 3}[LESSON]
 # per lesson: deck title, subtitle, chips, cover line and the next meeting
 LMETA = {
  1: dict(date='2.11.2026', h1=('למה צריך', 'מכשירים מתוחכמים?'), title='למה צריך מכשירים מתוחכמים',
@@ -32,10 +32,14 @@ LMETA = {
          sub='מהשילובים של מפגש 5 אל אסטרטגיות מובנות עם תפקיד מוגדר: המשפך, שלוש משפחות, קניית אוכף, ואחריה האסטרטגיה ההפוכה: כתיבת אוכף.', chip='אוכף משני הצדדים: הקונה והכותב',
          cover='סיכום מפגש 5. מבוא לאסטרטגיות מובנות: עירומה ומשולבת, המשפך, המפה, שלוש משפחות עם נוסחאות אקסל. קניית אוכף עד הסוף. כתיבת אוכף: האסטרטגיה ההפוכה, טבלה מ-0 עד 200, תרשים, נקודות איזון, ומראה בין הקונה לכותב. בסוף: שאלות לתרגול עצמי עם פתרון מפורט.',
          next_h='אסטרטגיות: מרווחים והגנה על מניה', next_t='מרווח עולה ומרווח יורד, Protective Put, Covered Call ו-Collar: כרטיס לכל אסטרטגיה, טכני, מטרה, יתרון וחיסרון, עם טבלה ותרשים. קריאה: Hull, פרק 12. אחרי השקף הזה: שאלות לתרגול עצמי.'),
- 7: dict(date='14.12.2026', h1=('אסטרטגיות:', 'מרווחים, שוקת והגנה על מניה'), title='אסטרטגיות: מרווחים, שוקת והגנה על מניה', draft='טיוטה',
-         sub='אסטרטגיה אחר אסטרטגיה, עם תרגול רב: מרווח עולה, מרווח יורד, קניית שוקת, ומניה עם אופציה: Protective Put, Covered Call ו-Collar.', chip='שש אסטרטגיות, כל אחת באקסל',
-         cover='סיכום מפגש 6 וחימום. בתוך הכסף, בכסף ומחוץ לכסף. מרווח עולה ומרווח יורד: רציונל עסקי, צורה, נוסחאות, טבלה ותרשים באקסל, ותרגול. קניית שוקת: טבלה ותרשים באקסל, ומול אוכף. מניה ואופציה: Protective Put, Covered Call ו-Collar, כל אחת בנפרד. בסוף: שאלות לתרגול עצמי עם פתרון מפורט.',
-         next_h='אסטרטגיות: פרפר ובחירה בין חלופות', next_t='קניית פרפר (Long Butterfly), באותו מבנה: רציונל עסקי, צורה, נוסחאות, אקסל ותרגול. ואחר כך: איך בוחרים בין חלופות. אחרי השקף הזה: שאלות לתרגול עצמי.')}[LESSON]
+ 7: dict(date='14.12.2026', h1=('אסטרטגיות:', 'מרווח עולה ומרווח יורד'), title='אסטרטגיות: מרווח עולה ומרווח יורד',
+         sub='אסטרטגיה אחר אסטרטגיה, עם תרגול רב: בתוך הכסף ומחוץ לכסף, מרווח עולה ומרווח יורד.', chip='שני מרווחים, כל אחד באקסל',
+         cover='סיכום מפגש 6 וחימום. בתוך הכסף, בכסף ומחוץ לכסף. מרווח עולה ומרווח יורד: רציונל עסקי, צורה, נוסחאות, טבלה ותרשים באקסל, ותרגול. בסוף: שאלות לתרגול עצמי עם פתרון מפורט.',
+         next_h='אסטרטגיות: שוקת והגנה על מניה', next_t='קניית שוקת (Long Strangle), ואחר כך מניה עם אופציה: Protective Put, Covered Call ו-Collar, כל אחת עם תרשים, נוסחאות ותרגיל באקסל. אחרי השקף הזה: שאלות לתרגול עצמי.'),
+ 8: dict(date='21.12.2026', h1=('אסטרטגיות:', 'שוקת והגנה על מניה'), title='אסטרטגיות: שוקת והגנה על מניה', draft='טיוטה',
+         sub='אסטרטגיה אחר אסטרטגיה, עם תרגול רב באקסל: קניית שוקת, ואחר כך מניה עם אופציה: רצפה, תקרה, ושתיהן.', chip='ארבע אסטרטגיות, כל אחת באקסל',
+         cover='איפה עצרנו, סיכום מפגש 7 וחימום. קניית שוקת: טבלה ותרשים באקסל, ומול אוכף. מניה ואופציה: Protective Put, Covered Call ו-Collar, כל אחת בנפרד. טבלת סיכום של שש האסטרטגיות. בסוף: שאלה לתרגול עצמי עם פתרון מפורט.',
+         next_h='עקרונות בתמחור', next_t='ערך פנימי וערך זמן, ומה משפיע על מחיר האופציה. אחרי השקף הזה: שאלה לתרגול עצמי.')}[LESSON]
 SL = []            # every slide, in order
 CUR = [None]       # current part number
 NACT = [0]
@@ -353,5 +357,5 @@ def RL(items, start=1):
 
 
 exec(R('content_g.py'))
-for _f in {1: ['content_b1.py', 'content_b1b.py', 'content_e1.py', 'content_e2.py'], 2: ['content_l2.py', 'content_b2a.py', 'content_x.py', 'content_d2.py'], 3: ['content_h.py', 'content_l3.py', 'content_x.py', 'content_b2b.py', 'content_l3end.py'], 4: ['content_h.py', 'content_x4.py', 'content_l4.py'], 5: ['content_h.py', 'content_x4.py', 'content_l5.py', 'content_l5h.py'], 6: ['content_h.py', 'content_x4.py', 'content_l6.py', 'content_s5.py', 'content_l6w.py', 'content_l6h.py'], 7: ['content_h.py', 'content_x4.py', 'content_zc.py', 'content_l7.py', 'content_l7a.py', 'content_l7b.py', 'content_l7s.py', 'content_l7c.py', 'content_l7h.py']}[LESSON]:
+for _f in {1: ['content_b1.py', 'content_b1b.py', 'content_e1.py', 'content_e2.py'], 2: ['content_l2.py', 'content_b2a.py', 'content_x.py', 'content_d2.py'], 3: ['content_h.py', 'content_l3.py', 'content_x.py', 'content_b2b.py', 'content_l3end.py'], 4: ['content_h.py', 'content_x4.py', 'content_l4.py'], 5: ['content_h.py', 'content_x4.py', 'content_l5.py', 'content_l5h.py'], 6: ['content_h.py', 'content_x4.py', 'content_l6.py', 'content_s5.py', 'content_l6w.py', 'content_l6h.py'], 7: ['content_h.py', 'content_x4.py', 'content_zc.py', 'content_l7k.py', 'content_l7.py', 'content_l7a.py', 'content_l7b.py', 'content_l7h.py'], 8: ['content_h.py', 'content_x4.py', 'content_zc.py', 'content_l7k.py', 'content_l8.py', 'content_l7s.py', 'content_l7c.py', 'content_l8h.py']}[LESSON]:
     exec(R(_f))
