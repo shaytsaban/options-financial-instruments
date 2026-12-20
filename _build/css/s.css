@@ -31,3 +31,6 @@
 #dg .xq-t td,#dg .xq-t th{padding-top:1px;padding-bottom:1px;line-height:1.2}
 
 #s-title h1{font-size:74px}
+
+#s-route .r6route.r7route:has(.r6card:nth-child(4)){grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#s-numf .gst{padding:8px 16px;margin-bottom:8px}#s-numf .gst .rms7{margin:4px 0 0;padding:2px 10px}#s-numf .n8q{gap:6px}#s-numf .n8g{margin-top:2px}#s-numf .zsvg{max-height:250px}

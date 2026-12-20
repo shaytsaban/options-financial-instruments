@@ -31,7 +31,7 @@ HOWTO = ('select', 'rec', 'pick', 'selser', 'del')
 # ---------------------------------------------------------------- the source: content_l4.py
 def load_content():
     """Run content_l4.py with stand-ins for the deck helpers, and keep what EX and THEORY were called with."""
-    tree = ast.parse('\n'.join(open(os.path.join(H, f), encoding='utf-8').read() for f in ('content_x4.py', 'content_l4.py', 'content_l5.py', 'content_l5h.py', 'content_s5.py', 'content_l6w.py', 'content_l6b.py', 'content_l6h.py', 'content_l7k.py', 'content_l7.py', 'content_l7a.py', 'content_l7b.py', 'content_l7s.py', 'content_l7c.py', 'content_l7h.py', 'content_l8.py', 'content_l8h.py')))
+    tree = ast.parse('\n'.join(open(os.path.join(H, f), encoding='utf-8').read() for f in ('content_x4.py', 'content_l4.py', 'content_l5.py', 'content_l5h.py', 'content_s5.py', 'content_l6w.py', 'content_l6b.py', 'content_l6h.py', 'content_l7k.py', 'content_l7.py', 'content_l7a.py', 'content_l7b.py', 'content_l7s.py', 'content_l8f.py', 'content_l7c.py', 'content_l7h.py', 'content_l8.py', 'content_l8h.py')))
     tree.body = [n for n in tree.body if not (isinstance(n, ast.FunctionDef) and n.name in ('QC', 'EX', 'THEORY', 'ANIM', 'MINI'))]
     exs, ths = {}, {}
 
@@ -170,6 +170,8 @@ CLASS7 = [
          ops=[D('d10a', [2, 3, 4, 5]), SEC('d10a'), W('d10a', 0, 0), T('d10a', 'ABCD', 7, 8, 22), SEC('d10b'), KV('d10b', side('d10b', 'E'), chart=('d10a', ['D'], T_TOTAL)), TH('t10')]),
     dict(name='שאלה 0', title='שאלה 0: קניית שוקת (Long Strangle)', exs=['dg'], theory='tg',
          ops=[KV('dg', B2_5, head='A1'), T('dg', 'ABCD', 7, 8, 18, chart=['D'], title=T_TOTAL), KV('dg', side('dg', 'E'), head='D1'), TH('tg')]),
+    dict(name='שאלה 9', title='שאלה 9: קניית פרפר (Long Butterfly)', exs=['dfly'], theory='tf',
+         ops=[D('dfly', [2, 3, 4, 5, 6, 7]), T('dfly', 'ABCDE', 10, 11, 21, chart=['E'], title=T_TOTAL), KV('dfly', ['D2', 'D3', 'D4', 'D5', 'D6'], head='C1'), TH('tf')]),
     dict(name='שאלה 3', title='שאלה 3: הגנה על מניה (Protective Put)', exs=['d11p'], theory='t11',
          ops=[D('d11p', [2, 3, 4]), T('d11p', 'ABCD', 7, 8, 20, chart=['D'], title='Protective Put: רווח או הפסד בפקיעה'), KV('d11p', side('d11p', 'E'), head='D1'), TH('t11')]),
     dict(name='שאלה 4', title='שאלה 4: הכנסה ממניה (Covered Call)', exs=['d11c'],
@@ -186,6 +188,8 @@ SELF7 = [
     dict(name='תרגול 2', exs=['hp15'], ops=[KV('hp15', B2_5, head='A1'), T('hp15', 'ABCD', 7, 8, 18, chart=['D'], title=T_TOTAL), KV('hp15', side('hp15', 'E'), head='D1')]),
     dict(name='תרגול 3', exs=['hp16'], ops=[D('hp16', [2, 3, 4, 5]), T('hp16', 'ABCDE', 7, 8, 17, chart=['D', 'E'], title='המרווח מול Call 90 לבד'), KV('hp16', ['E2', 'E3', 'E4', 'E5'], head='D1')]),
     dict(name='תרגול 4', exs=['hp17'], ops=[D('hp17', [2, 3, 4, 5, 6, 7]), KV('hp17', col('B', 10, 19), head='A9')]),
+    dict(name='נסו לבד 8', exs=['xf'], ops=[KV('xf', ['B2', 'B3', 'B4', 'B5', 'B6', 'B7'], head='A1'), T('xf', 'ABCDE', 10, 11, 21, chart=['E'], title=T_TOTAL), KV('xf', ['D2', 'D3', 'D4', 'D5', 'D6'], head='C1')]),
+    dict(name='תרגול 8', exs=['hp18'], ops=[KV('hp18', ['B2', 'B3', 'B4', 'B5', 'B6', 'B7'], head='A1'), T('hp18', 'ABCDE', 10, 11, 20, chart=['E'], title=T_TOTAL), KV('hp18', ['D2', 'D3', 'D4', 'D5', 'D6'], head='C1')]),
 ]
 for _s in SELF7: _s['title'] = EXS[_s['exs'][0]]['title']
 for _s in CLASS: _s['title'] = f"{_s['name']}: {ROUTE[_s['part']]}"
@@ -199,15 +203,15 @@ BOOKS = [dict(n=4, pr='exam-review-4.xlsx', so='exam-review-4-solutions.xlsx', s
          dict(n=7, pr='exam-review-7.xlsx', so='exam-review-7-solutions.xlsx', sheets=CLASS7[:2], what=('קובץ השאלות של המפגש', 'פתרונות לשאלות המפגש')),
          dict(n=7, pr='self-practice-7.xlsx', so='self-practice-7-solutions.xlsx', sheets=[SELF7[i] for i in (0, 1, 4, 5, 6)], what=('קובץ התרגול העצמי', 'פתרונות לתרגול העצמי')),
          dict(n=8, pr='exam-review-8.xlsx', so='exam-review-8-solutions.xlsx', sheets=CLASS7[2:], what=('קובץ השאלות של המפגש', 'פתרונות לשאלות המפגש')),
-         dict(n=8, pr='self-practice-8.xlsx', so='self-practice-8-solutions.xlsx', sheets=[SELF7[i] for i in (2, 3, 7)], what=('קובץ התרגול העצמי', 'פתרונות לתרגול העצמי'))]
+         dict(n=8, pr='self-practice-8.xlsx', so='self-practice-8-solutions.xlsx', sheets=[SELF7[i] for i in (2, 8, 3, 9, 7)], what=('קובץ התרגול העצמי', 'פתרונות לתרגול העצמי'))]
 # lesson 7 was taught to slide 31 on 14.12.2026 (the two spreads); the strangle and the stock family moved to lesson 8 (21.12.2026)
 # lesson 6 after 7.12.2026: the two straddles only. The press questions (CLASS5 3 to 5, SELF5 2, 7, 8) wait for meeting 12.
 # names after lesson 5 was cut at slide 16 (2026-12-07): sheets keep their question, the books renumber them
 _REN = {(5, 'תרגול 2'): 'תרגול 1', (5, 'תרגול 3'): 'תרגול 2',
         (6, 'שאלה 7'): 'שאלה 1', (6, 'שאלה 8'): 'שאלה 2',
         (6, 'נסו לבד 4'): 'נסו לבד 1', (6, 'נסו לבד 5'): 'נסו לבד 2', (6, 'תרגול 1'): 'תרגול 1', (6, 'תרגול 6'): 'תרגול 2', (6, 'תרגול 7'): 'תרגול 3',
-        (8, 'שאלה 0'): 'שאלה 1', (8, 'שאלה 3'): 'שאלה 2', (8, 'שאלה 4'): 'שאלה 3', (8, 'שאלה 5'): 'שאלה 4',
-        (8, 'נסו לבד 0'): 'נסו לבד 1', (8, 'נסו לבד 3'): 'נסו לבד 2', (8, 'תרגול 4'): 'תרגול 1'}
+        (8, 'שאלה 0'): 'שאלה 1', (8, 'שאלה 9'): 'שאלה 2', (8, 'שאלה 3'): 'שאלה 3', (8, 'שאלה 4'): 'שאלה 4', (8, 'שאלה 5'): 'שאלה 5',
+        (8, 'נסו לבד 0'): 'נסו לבד 1', (8, 'נסו לבד 8'): 'נסו לבד 2', (8, 'נסו לבד 3'): 'נסו לבד 3', (8, 'תרגול 8'): 'תרגול 1', (8, 'תרגול 4'): 'תרגול 2'}
 _old_names = {}
 for _b in BOOKS:
     _new = []
@@ -219,6 +223,9 @@ for _b in BOOKS:
 
 # key answers, typed by hand from the stories: (sheet, source question, source cell) -> value
 KEY = {
+    ('שאלה 9', 'dfly', 'E11'): -4, ('שאלה 9', 'dfly', 'E15'): 6, ('שאלה 9', 'dfly', 'E21'): -4, ('שאלה 9', 'dfly', 'D2'): 4, ('שאלה 9', 'dfly', 'D3'): -4, ('שאלה 9', 'dfly', 'D4'): 6, ('שאלה 9', 'dfly', 'D5'): 34, ('שאלה 9', 'dfly', 'D6'): 46,
+    ('נסו לבד 8', 'xf', 'E11'): -3, ('נסו לבד 8', 'xf', 'E16'): 7, ('נסו לבד 8', 'xf', 'D2'): 3, ('נסו לבד 8', 'xf', 'D3'): -3, ('נסו לבד 8', 'xf', 'D4'): 7, ('נסו לבד 8', 'xf', 'D5'): 43, ('נסו לבד 8', 'xf', 'D6'): 57,
+    ('תרגול 8', 'hp18', 'E11'): -1, ('תרגול 8', 'hp18', 'E15'): 4, ('תרגול 8', 'hp18', 'D2'): 1, ('תרגול 8', 'hp18', 'D3'): -1, ('תרגול 8', 'hp18', 'D4'): 4, ('תרגול 8', 'hp18', 'D5'): 41, ('תרגול 8', 'hp18', 'D6'): 49,
     ('תרגול 5', 'hp7', 'C6'): -6.5, ('תרגול 5', 'hp7', 'C7'): 3.5, ('תרגול 5', 'hp7', 'B10'): 56.5, ('תרגול 5', 'hp7', 'B11'): 3.5, ('תרגול 5', 'hp7', 'B12'): -56.5, ('תרגול 5', 'hp7', 'F6'): -11.5,
     ('תרגול 6', 'hp8', 'B8'): 3.94, ('תרגול 6', 'hp8', 'B10'): 10800, ('תרגול 6', 'hp8', 'B12'): 0.25, ('תרגול 6', 'hp8', 'B13'): 3.69, ('תרגול 6', 'hp8', 'B14'): -7200,
     ('שאלה 1', 'd1a', 'D6'): 11, ('שאלה 1', 'd1a', 'D7'): -4, ('שאלה 1', 'd1c', 'B6'): 81, ('שאלה 1', 'd1c', 'B7'): -4, ('שאלה 1', 'd1c', 'B10'): 81, ('שאלה 1', 'd1b', 'B6'): 16, ('שאלה 1', 'd1b', 'B14'): -4,
