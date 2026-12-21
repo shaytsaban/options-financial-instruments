@@ -263,7 +263,7 @@ page = f'''<!doctype html>
 <li>הקונה מול הכותב: אותה עסקה משני הצדדים, ותרגול: מי קונה אוכף ומי כותב</li>
 </ul></div>
 <div><h4>חומרי השיעור</h4><div class="links">
-<a class="lk p" href="lectures/lecture-6/presentation.html"><span class="e">🖥️</span><span><b>מצגת השיעור</b><span class="d">{n(54)} שקפים, {n(9)} גיליונות Excel חיים. בכל גיליון: ״רוצים להתחיל מאקסל ריק?״</span></span></a>
+<a class="lk p" href="lectures/lecture-6/presentation.html"><span class="e">🖥️</span><span><b>מצגת השיעור</b><span class="d">{n(60)} שקפים, {n(9)} גיליונות Excel חיים. בכל גיליון: ״רוצים להתחיל מאקסל ריק?״</span></span></a>
 <a class="lk s" href="lectures/lecture-6/summary.pdf"><span class="e">📄</span><span><b>סיכום השיעור (PDF)</b><span class="d">המשפך, המשפחות עם נוסחה לכל טור, קניית אוכף וכתיבת אוכף</span></span></a>
 <a class="lk x" href="materials/exam-review-6.xlsx" download><span class="e">📊</span><span><b>שאלות המפגש (Excel)</b><span class="d">שתי השאלות של המפגש, קניית אוכף וכתיבת אוכף: השאלה בראש הגיליון, והפתרון מתחתיה</span></span></a>
 <a class="lk r" href="materials/exam-review-6-solutions.xlsx" download><span class="e">✅</span><span><b>פתרונות לשאלות המפגש (Excel)</b><span class="d">נוסחאות חיות, תרשימים, והמענה לסעיפים התיאורטיים</span></span></a>
@@ -303,7 +303,7 @@ page = f'''<!doctype html>
 <li>טבלת סיכום של שבע האסטרטגיות ממפגשים 7 ו-8, ושתי שאלות לתרגול עצמי עם פתרון שלב אחר שלב</li>
 </ul></div>
 <div><h4>חומרי השיעור</h4><div class="links">
-<a class="lk p" href="lectures/lecture-8/presentation.html"><span class="e">🖥️</span><span><b>מצגת השיעור</b><span class="d">{n(54)} שקפים, {n(10)} גיליונות Excel חיים. בכל גיליון: ״רוצים להתחיל מאקסל ריק?״</span></span></a>
+<a class="lk p" href="lectures/lecture-8/presentation.html"><span class="e">🖥️</span><span><b>מצגת השיעור</b><span class="d">{n(60)} שקפים, {n(10)} גיליונות Excel חיים. בכל גיליון: ״רוצים להתחיל מאקסל ריק?״</span></span></a>
 <a class="lk s" href="lectures/lecture-8/summary.pdf"><span class="e">📄</span><span><b>סיכום השיעור (PDF)</b><span class="d">חמש האסטרטגיות: רציונל, צורה, נוסחאות, השאלות עם דרך הפתרון, והמענה לסעיפים התיאורטיים</span></span></a>
 <a class="lk x" href="materials/exam-review-8.xlsx" download><span class="e">📊</span><span><b>שאלות המפגש (Excel)</b><span class="d">חמש השאלות של המפגש: קניית שוקת, קניית פרפר, Protective Put, Covered Call ו-Collar, כל אחת בגיליון משלה</span></span></a>
 <a class="lk r" href="materials/exam-review-8-solutions.xlsx" download><span class="e">✅</span><span><b>פתרונות לשאלות המפגש (Excel)</b><span class="d">נוסחאות חיות, תרשימים, והמענה לסעיפים התיאורטיים</span></span></a>
