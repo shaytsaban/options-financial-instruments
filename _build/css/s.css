@@ -40,3 +40,5 @@
 #a-sortall .stbl td{font-size:19px;padding:6px 8px}#a-sortall .so{font-size:16px;padding:6px 10px}
 .slide.pd .toon.meme{position:absolute;left:46px;bottom:34px;width:250px;transform:rotate(-2deg)}
 .stp-r .toon.meme{position:static;flex:0 0 230px;align-self:flex-end}
+#s-vsg .vsc{display:flex;gap:14px;margin-bottom:8px}#s-vsg .vsx{flex:1;padding:6px 12px}#s-vsg .vsx svg{max-height:128px}
+#s-vsg .vst td,#s-vsg .vst th{font-size:18.5px;padding:5px 12px}#s-vsg .vst td:first-child{width:23%}#s-vsg .band{margin-top:8px}
