@@ -68,3 +68,4 @@ svg.zsvg .tp{cursor:pointer}svg.zsvg .tp:hover polyline,svg.zsvg .tp:hover circl
 .hsl .hsc.show:has(~ .hsc.show) :is(.hparts,em,p,.hfin em,.hfin p){display:none}
 .hsl .hsc.show:has(~ .hsc.show){padding-top:6px;padding-bottom:6px}
 .hsl .gch{align-self:flex-start}.hsl .hsc:not(.show),.hsl .hb .st:not(.show){display:none}
+#s-vsf .gl{font-size:19px;padding:7px 12px}#s-vsf .gl strong{font-size:19px}
