@@ -1,7 +1,7 @@
 # Lesson 8 (21.12.2026): the rest of the strategies planned for lesson 7, which was taught to slide 31 (the bear spread against a Put alone).
 # Files: content_l7k.py (chart helpers), content_l8.py (opening), content_l7s.py (part 1, the strangle), content_l7c.py (part 2, stock and option),
 # content_l8h.py (part 3, self practice). Sources as in lesson 7: his coursebook "Coursebook - Options - 2025A.xlsx".
-SL.append(dict(id='s-title', title='פתיחה', kind='title', part=None, h='אסטרטגיות: שוקת והגנה על מניה', body='', cls='', kick=None))
+SL.append(dict(id='s-title', title='פתיחה', kind='title', part=None, h='אסטרטגיות: שוקת, פרפר והגנה על מניה', body='', cls='', kick=None))
 
 
 # ---------------------------------------------------------------- where lesson 7 stopped: the bear spread against a Put alone (Ronit, XPS)
@@ -9,7 +9,7 @@ _PA8 = lambda S: _P(S, 150) - 80
 _BS8 = lambda S: _P(S, 150) - 80 - (_P(S, 100) - 45)
 _STP8 = ['ירידה מתונה, ל-100: Put לבד מפסיד 30. המרווח מרוויח 15.',
          'נקודת איזון: Put לבד רק מתחת ל-70. המרווח כבר מתחת ל-115.',
-         'ירידה חדה, מתחת ל-55: Put לבד מרוויח יותר. אין לו תקרה.']
+         'ירידה חדה, מתחת ל-55: Put לבד מרוויח יותר, עד 70 אם המניה מגיעה ל-0. למרווח תקרה של 15.']
 _STD8 = TABLE(['רכיב', 'מחיר מימוש', 'פרמיה'], [('Put קנוי', '150', '80'), ('Put כתוב', '100', '45'), ('עלות נטו', '', '35')])
 if MODE == 'pdf':
     S('s-stop7', 'איפה עצרנו', 'איפה עצרנו: מרווח יורד, או Put לבד?',
@@ -72,5 +72,12 @@ else:
                      + f'</ul><div class="r6f"><em>{TX(m)}</em><button class="r6go" data-go="p-{n}">למעבר לחלק ◀</button></div>', cls='r6card') for n, t, m, it in ROUTE8)
     S('s-route', 'מסלול המפגש', 'המסלול: שוקת, פרפר, ואז הגנה על מניה',
       '<div class="r6route r7route">' + _cards + '</div>'
-      + ST(5, TX('<b>הכלל של המפגשים האלה:</b> אסטרטגיה אחר אסטרטגיה, ולכל אחת: שקף כותרת, רציונל עסקי, צורה, נוסחאות, בנייה באקסל ותרגול. קריאת נתונים כלכליים וקטעי עיתונות תגיע רק בהמשך הקורס.'), cls='band note'),
+      + ST(5, TX('<b>הכלל של המפגשים האלה:</b> אסטרטגיה אחר אסטרטגיה, ולכל אחת: שקף כותרת, רציונל עסקי, צורה, נוסחאות, בנייה באקסל ותרגול. קריאת נתונים כלכליים וקטעי עיתונות תגיע רק בהמשך הקורס. <b>ההנחות:</b> אופציות אירופיות, אותו מועד פקיעה, מכפיל 1, בלי עמלות ובלי דיבידנדים. הרווח מחושב בפקיעה.'), cls='band note'),
       kick='מפגש 8 · המסלול')
+
+
+# retrieval first: the warm-up comes before the recap (the recap then corrects what was recalled wrongly)
+_i = [x['id'] for x in SL]
+_a, _b = _i.index('s-rec8'), _i.index('s-warm8')
+if _a < _b:
+    SL[_a], SL[_b] = SL[_b], SL[_a]
