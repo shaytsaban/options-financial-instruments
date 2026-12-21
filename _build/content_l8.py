@@ -1,7 +1,7 @@
 # Lesson 8 (21.12.2026): the rest of the strategies planned for lesson 7, which was taught to slide 31 (the bear spread against a Put alone).
 # Files: content_l7k.py (chart helpers), content_l8.py (opening), content_l7s.py (part 1, the strangle), content_l7c.py (part 2, stock and option),
 # content_l8h.py (part 3, self practice). Sources as in lesson 7: his coursebook "Coursebook - Options - 2025A.xlsx".
-SL.append(dict(id='s-title', title='פתיחה', kind='title', part=None, h='אסטרטגיות: שוקת, פרפר והגנה על מניה', body='', cls='', kick=None))
+SL.append(dict(id='s-title', title='פתיחה', kind='title', part=None, h='אסטרטגיות: שוקת ופרפר', body='', cls='', kick=None))
 
 
 # ---------------------------------------------------------------- where lesson 7 stopped: the bear spread against a Put alone (Ronit, XPS)
@@ -73,15 +73,15 @@ _IC8 = {1: _shp('str'), 2: '<svg viewBox="0 0 90 50" class="shp6"><line x1="4" y
         4: '<svg viewBox="0 0 120 70"><rect x="10" y="6" width="100" height="58" rx="4" fill="#fff" stroke="#217346" stroke-width="3"/><rect x="10" y="6" width="100" height="12" fill="#217346"/><path d="M10 30h100M10 42h100M10 54h100M40 18v46M70 18v46" stroke="#c6dfcf" stroke-width="2"/><rect x="72" y="32" width="36" height="9" fill="#fff4c2" stroke="#e8b400" stroke-width="1.5"/></svg>'}
 ROUTE8 = [(1, 'קניית שוקת', 'כ-40 דקות', ['חוזרים לאוכף', 'Call ו-Put מחוץ לכסף', 'טבלה ותרשים באקסל', 'שוקת מול אוכף']),
           (2, 'קניית פרפר', 'כ-50 דקות', ['צפי ליציבות', 'קונים קצוות, כותבים מרכז', 'טבלה ותרשים באקסל', 'מול כתיבת אוכף']),
-          (3, 'הגנה על מניה', 'כ-75 דקות', ['מניה ו-Put: רצפה', 'מניה ו-Call כתוב: תקרה והכנסה', 'גידור זול: רצפה ותקרה', 'לכל אחת: נוסחאות ותרגיל באקסל']),
-          (4, 'תרגול עצמי', 'עבודה עצמית', ['שתי שאלות נוספות', 'בגיליון: רמז ושלב אחר שלב', 'אקסל ריק, לבנייה מאפס', 'קבצי אקסל עם פתרונות'])]
+          (3, 'תרגול עצמי', 'עבודה עצמית', ['נסו לבד: שוקת ופרפר', 'בגיליון: רמז ושלב אחר שלב', 'אקסל ריק, לבנייה מאפס', 'קבצי אקסל עם פתרונות'])]
+_IC8[3] = _IC8[4]
 if MODE == 'pdf':
-    S('s-route', 'מסלול המפגש', 'המסלול: שוקת, פרפר, ואז הגנה על מניה',
+    S('s-route', 'מסלול המפגש', 'המסלול: שוקת, ואז פרפר',
       TABLE(['חלק', 'מה עושים', 'זמן'], [(f'{n}. {t}', ' · '.join(it), m) for n, t, m, it in ROUTE8]))
 else:
     _cards = ''.join(ST(n, f'<div class="r6i">{_IC8[n]}</div><div class="r6h"><b>{n}</b><strong>{TX(t)}</strong></div><ul>' + ''.join(f'<li>{TX(x)}</li>' for x in it)
                      + f'</ul><div class="r6f"><em>{TX(m)}</em><button class="r6go" data-go="p-{n}">למעבר לחלק ◀</button></div>', cls='r6card') for n, t, m, it in ROUTE8)
-    S('s-route', 'מסלול המפגש', 'המסלול: שוקת, פרפר, ואז הגנה על מניה',
+    S('s-route', 'מסלול המפגש', 'המסלול: שוקת, ואז פרפר',
       '<div class="r6route r7route">' + _cards + '</div>'
       + ST(5, TX('<b>הכלל של המפגשים האלה:</b> אסטרטגיה אחר אסטרטגיה, ולכל אחת: שקף כותרת, רציונל עסקי, צורה, נוסחאות, בנייה באקסל ותרגול. קריאת נתונים כלכליים וקטעי עיתונות תגיע רק בהמשך הקורס. <b>ההנחות:</b> אופציות אירופיות, אותו מועד פקיעה, מכפיל 1, בלי עמלות ובלי דיבידנדים. הרווח מחושב בפקיעה.'), cls='band note'),
       kick='מפגש 8 · המסלול')
@@ -89,6 +89,6 @@ else:
 
 # retrieval first: the warm-up comes before the recap (the recap then corrects what was recalled wrongly)
 _i = [x['id'] for x in SL]
-_a, _b = _i.index('s-rec8'), _i.index('s-warm8')
-if _a < _b:
+if 's-rec8' in _i and 's-warm8' in _i and _i.index('s-rec8') < _i.index('s-warm8'):
+    _a, _b = _i.index('s-rec8'), _i.index('s-warm8')
     SL[_a], SL[_b] = SL[_b], SL[_a]

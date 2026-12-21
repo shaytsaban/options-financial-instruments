@@ -15,7 +15,7 @@ def _TIPD(t):
 
 def _lines(W, H, xr, yr, series, marks=(), zones=(), step=10, ytick=10):
     """A payoff chart drawn by hand: series = [(fn, colour, width, n)], one deck click each; marks = [(x, y, text, n)]; zones = [(x0, x1, colour, n)]."""
-    x0, x1 = xr; lo, hi = yr; AX = LESSON == 8; ml, mr, mt, mb = (54, 12, 12, 42) if AX else (38, 12, 12, 24)
+    x0, x1 = xr; lo, hi = yr; AX = LESSON >= 8; ml, mr, mt, mb = (54, 12, 12, 42) if AX else (38, 12, 12, 24)
     X = lambda S: ml + (S - x0) / (x1 - x0) * (W - ml - mr); Y = lambda v: mt + (hi - max(lo, min(hi, v))) / (hi - lo) * (H - mt - mb)
     g = []
     for a, b, col, n in zones:

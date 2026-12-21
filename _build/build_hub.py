@@ -2,7 +2,7 @@
 import os, re
 H = os.path.dirname(os.path.abspath(__file__))
 n = lambda s: f'<span class="n">{s}</span>'
-UP = [(9, 'עקרונות בתמחור'), (10, 'אופציות אירופאיות ואמריקאיות: מימוש מוקדם וחסמים'), (11, 'גידור סיכוני ריבית ומטבע: עסקאות החלפה (Swap) לעומק'), (12, 'מנתונים כלכליים לאסטרטגיה, זירות המסחר וכשלים מפורסמים'), (13, 'סיכום לקראת המבחן')]
+UP = [(10, 'עקרונות בתמחור, ואופציות אירופאיות ואמריקאיות'), (11, 'גידור סיכוני ריבית ומטבע: עסקאות החלפה (Swap) לעומק'), (12, 'מנתונים כלכליים לאסטרטגיה, זירות המסחר וכשלים מפורסמים'), (13, 'סיכום לקראת המבחן')]
 ups = ''.join(f'<li><span class="un">{n(i)}</span><span>{t}</span><em>בקרוב</em></li>' for i, t in UP)
 src = open(os.path.join(H, '..', '..', 'finance-for-managers', 'index.html'), encoding='utf8').read()
 css = re.search(r'<style>(.*?)</style>', src, re.S).group(1)
@@ -94,12 +94,12 @@ page = f'''<!doctype html>
 </section>
 <section class="ann" id="update">
 <div class="ic">📣</div>
-<div><span class="tag">עדכון · {n('7.12.2026')}</span><h2>מה מומלץ לתרגל השבוע</h2>
-<p>במפגש 6 הגענו עד שקף {n(26)}, ומשם המשכנו בכיתה לכתיבת אוכף. המצגת של מפגש 6 עודכנה בהתאם: <b>שקפים {n(1)} עד {n(26)}</b>, ואחריהם <b>חלק 2, כתיבת אוכף</b>, על פי הגיליון מהכיתה (הילה וקקמייקה).</p>
-<ul><li><b>לתרגול:</b> קניית אוכף וכתיבת אוכף בלבד. שאלות המפגש (שתי שאלות), וקובץ התרגילים לבית ({n(5)} שאלות), כל אחד עם קובץ פתרונות.</li>
-<li><b>לא לתרגול כרגע:</b> קטעי עיתונות ונתונים כלכליים. הם הוסרו מהמפגש ויילמדו רק בהמשך הקורס, אחרי שנלמד ונתרגל את כל האסטרטגיות.</li>
-<li><b>במפגשים הבאים:</b> אסטרטגיה אחר אסטרטגיה, עם תרגול רב: מרווחים, הגנה על מניה, הכנסה ממניה, שוקת ופרפר.</li></ul>
-<a class="go2" href="#lesson-6">לחומרי מפגש 6</a></div>
+<div><span class="tag">עדכון · {n('21.12.2026')}</span><h2>מה מומלץ לתרגל השבוע</h2>
+<p>במפגש 8 למדנו שתי אסטרטגיות: <b>קניית שוקת וקניית פרפר</b>, והגענו עד ההשוואה בין פרפר לכתיבת אוכף. המצגת עודכנה בהתאם, וההקלטה בכרטיס של מפגש 8.</p>
+<p><b>שימו לב:</b> בשקף ההשוואה תוקנו המחירים. בכתיבת אוכף הרווח בתוך הטווח גבוה יותר מאשר בפרפר, בסכום שעולות שתי ההגנות.</p>
+<ul><li><b>לתרגול:</b> שאלות המפגש (שוקת ופרפר) וקובץ התרגילים לבית ({n(4)} שאלות), כל אחד עם קובץ פתרונות.</li>
+<li><b>במפגש הבא:</b> תרגול על הפרפר, ואז הגנה על מניה: Protective Put, Covered Call ו-Collar.</li></ul>
+<a class="go2" href="#lesson-8">לחומרי מפגש 8</a></div>
 </section>
 <div class="solutions">
 <div class="ic">📋</div>
@@ -293,22 +293,42 @@ page = f'''<!doctype html>
 <div class="rec" id="recording-7"><h4>🎥 הקלטת השיעור · {n('14.12.2026')}</h4><div class="reclab">חלק 1 מתוך 2</div><div class="recbox"><iframe src="https://www.youtube.com/embed/Bp8fBtCZN0U" title="הקלטת שיעור 7, חלק 1" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><a class="yt" href="https://youtu.be/Bp8fBtCZN0U" target="_blank" rel="noopener">לצפייה ב-YouTube</a><div class="reclab">חלק 2 מתוך 2</div><div class="recbox"><iframe src="https://www.youtube.com/embed/kcVV4Jrxg3c" title="הקלטת שיעור 7, חלק 2" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><a class="yt" href="https://youtu.be/kcVV4Jrxg3c" target="_blank" rel="noopener">לצפייה ב-YouTube</a></div></div>
 </article>
 <article class="lec" id="lesson-8">
-<div class="lec-head"><div class="lec-n">8</div><div><h3>אסטרטגיות: שוקת, פרפר והגנה על מניה <span class="draft">טיוטה</span></h3><div class="sub">{n('21.12.2026')} · אסטרטגיה אחר אסטרטגיה, עם תרגול רב באקסל</div></div></div>
+<div class="lec-head"><div class="lec-n">8</div><div><h3>אסטרטגיות: שוקת ופרפר</h3><div class="sub">{n('21.12.2026')} · קניית שוקת וקניית פרפר, עם תרגול באקסל</div></div></div>
 <div class="lec-body">
 <div><h4>מה עושים בשיעור</h4><ul class="learn">
-<li>איפה עצרנו: מרווח יורד או Put לבד. סיכום מפגש 7 בחמש שורות, וחימום: שלושה מספרים משני המרווחים</li>
-<li>קניית שוקת (Long Strangle), חזרה לאוכף: Call ו-Put מחוץ לכסף, טבלה ותרשים באקסל, ושוקת מול אוכף</li>
-<li>קניית פרפר (Long Butterfly): קונים שני קצוות וכותבים פעמיים את המרכז. טבלה ותרשים באקסל, מול כתיבת אוכף, ותרגיל בחירה בין חלופות</li>
-<li>מניה ואופציה: Protective Put (רצפה), Covered Call (תקרה) ו-Collar (שתיהן), כל אחת בנפרד: תרשים, נוסחאות ותרגיל באקסל</li>
-<li>טבלת סיכום של שבע האסטרטגיות ממפגשים 7 ו-8, ושתי שאלות לתרגול עצמי עם פתרון שלב אחר שלב</li>
+<li>איפה עצרנו: מרווח יורד או Put לבד. סיכום מפגש 7 וחימום</li>
+<li>קניית שוקת (Long Strangle): למה לא אוכף, טבלה ותרשים באקסל, איור ביד ושוקת מול אוכף</li>
+<li>קניית פרפר (Long Butterfly): קונים שני קצוות וכותבים פעמיים את המרכז. טבלה ותרשים באקסל ואיור ביד</li>
+<li>פרפר מול כתיבת אוכף: מה משלמים על ההגנה, ובדיקת שפיות למחירים בשוק</li>
+<li>תרגול עצמי: שוקת ופרפר, עם פתרון שלב אחר שלב</li>
 </ul></div>
 <div><h4>חומרי השיעור</h4><div class="links">
-<a class="lk p" href="lectures/lecture-8/presentation.html"><span class="e">🖥️</span><span><b>מצגת השיעור</b><span class="d">{n(60)} שקפים, {n(10)} גיליונות Excel חיים. בכל גיליון: ״רוצים להתחיל מאקסל ריק?״</span></span></a>
-<a class="lk s" href="lectures/lecture-8/summary.pdf"><span class="e">📄</span><span><b>סיכום השיעור (PDF)</b><span class="d">חמש האסטרטגיות: רציונל, צורה, נוסחאות, השאלות עם דרך הפתרון, והמענה לסעיפים התיאורטיים</span></span></a>
-<a class="lk x" href="materials/exam-review-8.xlsx" download><span class="e">📊</span><span><b>שאלות המפגש (Excel)</b><span class="d">חמש השאלות של המפגש: קניית שוקת, קניית פרפר, Protective Put, Covered Call ו-Collar, כל אחת בגיליון משלה</span></span></a>
+<a class="lk p" href="lectures/lecture-8/presentation.html"><span class="e">🖥️</span><span><b>מצגת השיעור</b><span class="d">{n(37)} שקפים, {n(6)} גיליונות Excel חיים. בכל גיליון: ״רוצים להתחיל מאקסל ריק?״</span></span></a>
+<a class="lk s" href="lectures/lecture-8/summary.pdf"><span class="e">📄</span><span><b>סיכום השיעור (PDF)</b><span class="d">שוקת ופרפר: רציונל, צורה, נוסחאות, השאלות עם דרך הפתרון והמענה לסעיפים התיאורטיים</span></span></a>
+<a class="lk x" href="materials/exam-review-8.xlsx" download><span class="e">📊</span><span><b>שאלות המפגש (Excel)</b><span class="d">שתי השאלות של המפגש: קניית שוקת וקניית פרפר, כל אחת בגיליון משלה</span></span></a>
 <a class="lk r" href="materials/exam-review-8-solutions.xlsx" download><span class="e">✅</span><span><b>פתרונות לשאלות המפגש (Excel)</b><span class="d">נוסחאות חיות, תרשימים, והמענה לסעיפים התיאורטיים</span></span></a>
-<a class="lk x" href="materials/self-practice-8.xlsx" download><span class="e">🎯</span><span><b>תרגילים לבית (Excel)</b><span class="d">{n(5)} שאלות: שלוש ״נסו לבד״ מהמפגש, ושתיים לתרגול עצמי</span></span></a>
+<a class="lk x" href="materials/self-practice-8.xlsx" download><span class="e">🎯</span><span><b>תרגילים לבית (Excel)</b><span class="d">{n(4)} שאלות: שתי ״נסו לבד״ ושתיים לתרגול עצמי</span></span></a>
 <a class="lk r" href="materials/self-practice-8-solutions.xlsx" download><span class="e">✅</span><span><b>פתרונות לתרגילים לבית (Excel)</b><span class="d">פותחים רק אחרי שפותרים את כל השאלה</span></span></a>
+</div></div>
+<div class="rec" id="recording-8"><h4>🎥 הקלטת השיעור · {n('21.12.2026')}</h4><div class="recbox"><iframe src="https://www.youtube.com/embed/VRKm8P8nXtQ" title="הקלטת שיעור 8" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><a class="yt" href="https://youtu.be/VRKm8P8nXtQ" target="_blank" rel="noopener">לצפייה ב-YouTube</a></div>
+</div>
+</article>
+<article class="lec" id="lesson-9">
+<div class="lec-head"><div class="lec-n">9</div><div><h3>אסטרטגיות: הגנה על מניה <span class="draft">טיוטה</span></h3><div class="sub">{n('28.12.2026')} · תרגול על הפרפר, ואז מניה עם אופציה</div></div></div>
+<div class="lec-body">
+<div><h4>מה עושים בשיעור</h4><ul class="learn">
+<li>איפה עצרנו: פרפר מול כתיבת אוכף. חימום על שוקת ופרפר</li>
+<li>פרפר: איזו אסטרטגיה מתאימה למי, ומענה לסעיף תיאורטי</li>
+<li>מניה ואופציה: Protective Put (רצפה), Covered Call (תקרה) ו-Collar (שתיהן), כל אחת בנפרד: תרשים, נוסחאות ותרגיל באקסל</li>
+<li>טבלת סיכום של שבע האסטרטגיות, ותרגול עצמי</li>
+</ul></div>
+<div><h4>חומרי השיעור</h4><div class="links">
+<a class="lk p" href="lectures/lecture-9/presentation.html"><span class="e">🖥️</span><span><b>מצגת השיעור</b><span class="d">{n(32)} שקפים, {n(5)} גיליונות Excel חיים. בכל גיליון: ״רוצים להתחיל מאקסל ריק?״</span></span></a>
+<a class="lk s" href="lectures/lecture-9/summary.pdf"><span class="e">📄</span><span><b>סיכום השיעור (PDF)</b><span class="d">הגנה על מניה: נוסחאות, השאלות עם דרך הפתרון והמענה לסעיפים התיאורטיים</span></span></a>
+<a class="lk x" href="materials/exam-review-9.xlsx" download><span class="e">📊</span><span><b>שאלות המפגש (Excel)</b><span class="d">שלוש השאלות של המפגש: Protective Put, Covered Call ו-Collar, כל אחת בגיליון משלה</span></span></a>
+<a class="lk r" href="materials/exam-review-9-solutions.xlsx" download><span class="e">✅</span><span><b>פתרונות לשאלות המפגש (Excel)</b><span class="d">נוסחאות חיות, תרשימים, והמענה לסעיפים התיאורטיים</span></span></a>
+<a class="lk x" href="materials/self-practice-9.xlsx" download><span class="e">🎯</span><span><b>תרגילים לבית (Excel)</b><span class="d">{n(2)} שאלות: ״נסו לבד״ מהמפגש ושאלה לתרגול עצמי</span></span></a>
+<a class="lk r" href="materials/self-practice-9-solutions.xlsx" download><span class="e">✅</span><span><b>פתרונות לתרגילים לבית (Excel)</b><span class="d">פותחים רק אחרי שפותרים את כל השאלה</span></span></a>
 </div></div>
 </div>
 </article>

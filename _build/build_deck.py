@@ -34,6 +34,7 @@ def render(s, total):
     if k == 'opener':
         n = s['part']
         when = f'לעבודה עצמית · כ-{s["mins"]} דקות' if n == total else f'כ-{s["mins"]} דקות'
+        if LESSON >= 8 and not str(s['mins'])[:1].isdigit(): when = 'לעבודה עצמית' if n == total else str(s['mins'])
         note = f'<div class="pd-note">{TX(s["note"])}</div>' if s.get('note') else ''
         return (f'<section class="slide dark pd" id="{s["id"]}" data-title="{s["title"]}" style="--pc:#7fe3d6"><div class="pd-num">{n}</div><div class="pd-in">'
                 f'<div class="kick" style="color:#ffb199"><span>חלק <span class="n">{n}</span> מתוך <span class="n">{total}</span> · {TX(when)}</span></div><div class="pd-h">{s["h"]}</div><div class="pd-q">{TX(s["q"])}</div>{note}'
@@ -50,12 +51,12 @@ fonts = R('shell/fonts.css')
 # per-section styles: every file in css/ is added after deck.css, so sections can be styled without touching the shared sheet
 import glob
 # slide ids repeat across lessons (h-1, s-home...), so each lesson loads only its own section files
-CSS_OF = {1: 'fgh', 2: 'ae', 3: 'bcdeij', 4: 'beikq', 5: 'beikqr', 6: 'beikqr', 7: 'beikqrs', 8: 'beikqrs'}
+CSS_OF = {1: 'fgh', 2: 'ae', 3: 'bcdeij', 4: 'beikq', 5: 'beikqr', 6: 'beikqr', 7: 'beikqrs', 8: 'beikqrs', 9: 'beikqrs'}
 EXTRA_CSS = ''.join(open(p, encoding='utf8').read() for p in sorted(glob.glob(os.path.join(H, 'css', '*.css'))) if os.path.basename(p)[0] in CSS_OF[LESSON])
 base = R('shell/base.css')
 tail = R('shell/tail.html')
 gj = json.dumps(G, ensure_ascii=False)
-js = f'const COURSE={json.dumps(COURSE, ensure_ascii=False)};const LESSON={LESSON};\nconst G={gj};\n' + R('deck.js') + '\n' + (R('xl.js') if LESSON < 7 else R('xl.js').replace('const fmtNum=(v,f)=>{', 'const fmtNum=(v,f)=>{if(v===0)v=0;', 1)) + '\n' + R('act.js') + '\n' + R('xp.js') + ('\n' + R('sim.js') if LESSON == 3 else '') + ('\n' + R('xq.js') if LESSON in (4, 5, 6, 7, 8) else '') + ('\n' + R('xt.js') if LESSON == 8 else '') + ('\n' + R('xz.js') + '\n' + R('xe.js') if LESSON in (6, 7, 8) else '') + ('\n' + R('xs.js') if LESSON == 5 else '')
+js = f'const COURSE={json.dumps(COURSE, ensure_ascii=False)};const LESSON={LESSON};\nconst G={gj};\n' + R('deck.js') + '\n' + (R('xl.js') if LESSON < 7 else R('xl.js').replace('const fmtNum=(v,f)=>{', 'const fmtNum=(v,f)=>{if(v===0)v=0;', 1)) + '\n' + R('act.js') + '\n' + R('xp.js') + ('\n' + R('sim.js') if LESSON == 3 else '') + ('\n' + R('xq.js') if LESSON in (4, 5, 6, 7, 8, 9) else '') + ('\n' + R('xt.js') if LESSON >= 8 else '') + ('\n' + R('xz.js') + '\n' + R('xe.js') if LESSON in (6, 7, 8, 9) else '') + ('\n' + R('xs.js') if LESSON == 5 else '')
 title = f'{COURSE} | שיעור {LESSON} | {LMETA["title"]}'
 html = (f'<!doctype html>\n<html lang="he" dir="rtl">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>{title}</title>\n<style>\n'
         + fonts + base + R('deck.css') + EXTRA_CSS + '</style>\n</head>\n<body>\n<div class="stage" id="stage">\n' + slides_html + '\n' + tail
