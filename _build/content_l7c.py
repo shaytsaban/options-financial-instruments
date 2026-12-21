@@ -2,6 +2,7 @@
 # The demo numbers are the lesson 6 family slide (content_s5.py, s-fam2), with one Call premium for both the Covered Call and the Collar.
 opener(3, 'הגנה על מניה', 'שאלת החלק: מחזיקים מניה. איך מגינים עליה, ואיך מרוויחים ממנה הכנסה?',
        ['מניה ו-Put קנוי: רצפה להפסד (Protective Put)', 'מניה ו-Call כתוב: הכנסה, ותקרה לרווח (Covered Call)', 'גידור זול: רצפה ותקרה יחד (Collar)', 'לכל אסטרטגיה: תרשים, נוסחאות ותרגיל באקסל משלה'], 50)
+SL[-1]['meme'] = ('umbrella', 'יש לי מניה בתיק', 'ועכשיו גם מטרייה')
 _PK3 = 'חלק 3 · הגנה על מניה'
 _SHP.update({'pp': '8,40 40,40 82,6', 'cc': '8,44 50,10 82,10', 'col': '8,38 34,38 58,14 82,14'})
 _STK = dict(lab='מניה', t='S', k=100, p=0, q=1)
@@ -19,7 +20,7 @@ if MODE == 'pdf':
 else:
     S('s-t11', 'מניה ואופציה', 'אסטרטגיות שבע עד תשע: מחזיקים מניה, ומוסיפים אופציה',
       '<div class="row f11">' + ''.join(ST(i + 1, f'<div class="f11i">{_shp(k, "#0f9d90")}</div><b>{TX(c)}</b><em dir="ltr">{b}</em><span>{TX(d)}</span><p>{TX(e)}</p>', cls='card f11c') for i, (k, b, c, d, e) in enumerate(_FAM)) + '</div>'
-      + ST(4, TX('<b>מה חדש:</b> עד עכשיו כל הרכיבים היו אופציות. כאן יש בתיק מניה. באקסל היא עוד טור: $S_{T} − S_{0}$, המחיר בפקיעה פחות המחיר ששילמנו.'), cls='band dg')
+      + ST(4, TX('<b>זוכרים ממפגש 6?</b> שלוש האסטרטגיות כבר הופיעו שם בתרשים אחד. היום: נוסחאות, אקסל ותרגול, אחת אחת. <b>חדש:</b> המניה היא עוד טור, $S_{T} − S_{0}$.'), cls='band dg')
       + '<table class="tbl2 f11t"><tr><th>' + TX('מניה שנקנתה ב-100. הרווח בפקיעה, כשהמניה ב:') + '</th><th>70</th><th>100</th><th>130</th></tr>'
       + ''.join(ST(i + 5, f'<td><b>{TX(a)}</b></td>' + ''.join(f'<td dir="ltr">{str(v).replace("-", "−")}</td>' for v in vs), 'tr') for i, (a, vs) in enumerate([
           ('המניה לבד', (-30, 0, 30)), ('Protective Put: מניה, Put 95 ב-3', (-8, -3, 27)), ('Covered Call: מניה, Call 110 ב-3', (-27, 3, 13)), ('Collar: מניה, Put 95, Call 110', (-5, 0, 10))])) + '</table>',
@@ -35,8 +36,8 @@ def _one(sid, title, h, sp, rows, band, n0=1):
     nc = len(sp['comps'])
     S(sid, title, h,
       '<div class="row ggrid"><div class="col gside">' + ''.join(ST(i + 1, f'<b>{i + 1}</b><span><strong>{TX(a)}</strong> {TX(b)}</span>', cls='gl') for i, (a, b) in enumerate(rows)) + '</div>'
-      + '<div class="card gch"><b class="gt">' + TX('מניה שנקנתה ב-100, והאופציות עליה') + '</b>' + _zsvg(sp, 520, 370 if len(sp['comps']) < 3 else 400, dict(c=list(range(len(rows) + 1, len(rows) + 1 + nc)), t=len(rows) + 1 + nc, m=[len(rows) + 2 + nc] * len(sp['marks']))) + lg + '</div></div>'
-      + ST(len(rows) + 3 + nc, TX(band), cls='band dg'),
+      + '<div class="card gch"><b class="gt">' + TX('מניה שנקנתה ב-100, והאופציות עליה') + '</b>' + _zsvg(sp, 520, 370 if len(sp['comps']) < 3 else 400, dict(c=[len(rows) + 1] * nc, t=len(rows) + 1, m=[len(rows) + 1] * len(sp['marks']))) + lg + '</div></div>'
+      + ST(len(rows) + 2, TX(band), cls='band dg'),
       kick=_PK3, cls='s5 game why7')
 
 
