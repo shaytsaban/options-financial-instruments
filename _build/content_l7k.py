@@ -47,11 +47,11 @@ def _shp(k, col='#16213a'):
     return f'<svg viewBox="0 0 90 50" class="shp6"><line x1="4" y1="25" x2="86" y2="25" stroke="#c8cfdd" stroke-width="2"/><polyline points="{_SHP[k]}" fill="none" stroke="{col}" stroke-width="5" stroke-linejoin="round"/></svg>'
 
 
-def HAND(sid, title, h, xr, yr, steps, kick, step=10, ytick=10, W=560, H=400, band=None):
+def HAND(sid, title, h, xr, yr, steps, kick, step=10, ytick=10, W=560, H=500, band=None):
     """A payoff chart drawn by hand, click by click, beside one card per click: what is drawn, what the table says, the formula, and why it is so.
     steps: dict(seg=[(x, y)], dots=[(x, y)], guide=[(x, y)], call=(x, y, text), head, tbl, eq, why)."""
     if MODE == 'pdf':
-        S(sid, title, h, '<ul>' + ''.join(f'<li><b>{TX(s["head"])}:</b> {TX(s.get("tbl", ""))} {TX(s["why"])} <span dir="ltr">{s.get("eq", "")}</span></li>' for s in steps) + '</ul>')
+        S(sid, title, h, '<ul>' + ''.join(f'<li><b>{TX(s["head"])}:</b> {" ".join(v + " (" + l + ")" for v, l in s.get("parts", ()))} {TX(s.get("tbl", ""))} {TX(s["why"])} <span dir="ltr">{s.get("eq", "")}</span></li>' for s in steps) + '</ul>')
         return
     x0, x1 = xr; lo, hi = yr; ml, mr, mt, mb = 56, 14, 14, 44
     X = lambda v: ml + (v - x0) / (x1 - x0) * (W - ml - mr); Y = lambda v: mt + (hi - v) / (hi - lo) * (H - mt - mb)
@@ -59,8 +59,12 @@ def HAND(sid, title, h, xr, yr, steps, kick, step=10, ytick=10, W=560, H=400, ba
     for v in range(lo, hi + 1, ytick):
         g.append(f'<line x1="{ml}" x2="{W - mr}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" class="{"z0" if v == 0 else "zg"}"/><text x="{ml - 6}" y="{Y(v) + 5:.1f}" text-anchor="end" class="zk">{str(v).replace("-", "−")}</text>')
     for v in range(x0, x1 + 1, step): g.append(f'<text x="{X(v):.1f}" y="{H - 26}" text-anchor="middle" class="zk">{v}</text>')
+    _clk = 0; _plan = []
+    for s in steps:
+        _a = _clk + 1; _clk += 1 + len(s.get('parts', ())) + (1 if s.get('parts') else 0)
+        _plan.append((_a, _clk))
     for i, s in enumerate(steps):
-        n = (i + 1) * 10; o = []
+        n = _plan[i][1] * 10; o = []
         for x, y in s.get('guide', []):
             o.append(f'<line x1="{X(x):.1f}" x2="{X(x):.1f}" y1="{Y(0):.1f}" y2="{Y(-0.001 if y == 0 else y):.1f}" stroke="#e63946" stroke-width="2" stroke-dasharray="5 5"/>')
         seg = s.get('seg')
@@ -73,7 +77,14 @@ def HAND(sid, title, h, xr, yr, steps, kick, step=10, ytick=10, W=560, H=400, ba
         g.append(f'<g class="st tp" data-n="{n}"{_tipa(tip)}>' + ''.join(o) + '</g>')
     g.append(f'<text x="{(ml + W - mr) / 2:.0f}" y="{H - 2}" text-anchor="middle" class="zax">מחיר המניה בפקיעה</text><text transform="translate(14 {(mt + H - mb) / 2:.0f}) rotate(-90)" text-anchor="middle" class="zax">רווח / הפסד</text>')
     svg = f'<svg viewBox="0 0 {W} {H}" dir="ltr" class="zsvg" style="width:100%;height:auto">' + ''.join(g) + '</svg>'
-    cards = ''.join(ST(i + 1, f'<b class="hn">{i + 1}</b><div class="hb"><strong>{TX(s["head"])}</strong>' + (f' <span class="heq">{TX("$" + s["eq"] + "$")}</span>' if s.get('eq') else '')
-                    + (f'<em>{TX(s["tbl"])}</em>' if s.get('tbl') else '') + f'<p>{TX(s["why"])}</p></div>', cls='card hsc') for i, s in enumerate(steps))
+    def _card(i, s):
+        a0, a1 = _plan[i]; ps = s.get('parts')
+        eq = (f' <span class="heq" dir="ltr">{s["eq"]}</span>' if ps else f' <span class="heq">{TX("$" + s["eq"] + "$")}</span>') if s.get('eq') else ''
+        tail = (f'<em>{TX(s["tbl"])}</em>' if s.get('tbl') else '') + f'<p>{TX(s["why"])}</p>'
+        if not ps:
+            return ST(a0, f'<b class="hn">{i + 1}</b><div class="hb"><strong>{TX(s["head"])}</strong>{eq}{tail}</div>', cls='card hsc')
+        row = ''.join(ST(a0 + 1 + j, f'<span class="hpt"><b dir="ltr">{v}</b><i>{TX(lab)}</i></span>', cls='hpw') for j, (v, lab) in enumerate(ps))
+        return ST(a0, f'<b class="hn">{i + 1}</b><div class="hb"><strong>{TX(s["head"])}</strong><div class="hparts">{row}</div>' + ST(a1, eq + tail, cls='hfin') + '</div>', cls='card hsc')
+    cards = ''.join(_card(i, s) for i, s in enumerate(steps))
     S(sid, title, h, '<div class="row ggrid hs"><div class="col gside">' + cards + '</div><div class="card gch">' + svg + '</div></div>'
-      + (ST(len(steps) + 1, TX(band), cls='band dg') if band else ''), kick=kick, cls='s5 game why7 hsl')
+      + (ST(_clk + 1, TX(band), cls='band dg') if band else ''), kick=kick, cls='s5 game why7 hsl')
