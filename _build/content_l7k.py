@@ -1,24 +1,39 @@
 # Chart and shape helpers shared by lessons 7 and 8 (spreads, strangle, stock strategies).
 
 
+import html as _h
+def _tipa(t): return f' data-tip="{_h.escape(t, quote=True)}"' if t else ''
+def _TIPD(t):
+    """A default explanation for a chart label, by what it says."""
+    for key, tip in (('איזון', 'נקודת איזון: המחיר בפקיעה שבו הרווח הכולל הוא בדיוק אפס. מעבר אליה, בכיוון הנכון, מרוויחים.'), ('שיא', 'הרווח המרבי: הנקודה הגבוהה ביותר בגרף. אין מחיר שבו מרוויחים יותר.'),
+                     ('רווח מרבי', 'הרווח הגדול ביותר האפשרי באסטרטגיה.'), ('רצפה', 'הרצפה: ההפסד לא יורד מתחת לנקודה הזאת, גם אם המניה צונחת.'), ('תקרה', 'התקרה: הרווח לא עולה מעל הנקודה הזאת, גם אם המניה מזנקת.'),
+                     ('הפסד', 'ההפסד הגדול ביותר האפשרי. באסטרטגיות שקונים בהן אופציות, הוא העלות ששולמה.')):
+        if key in t: return tip
+    if t.endswith('−'): return 'ההפסד הגדול ביותר האפשרי: כל העלות ששולמה.'
+    return ''
+
+
 def _lines(W, H, xr, yr, series, marks=(), zones=(), step=10, ytick=10):
     """A payoff chart drawn by hand: series = [(fn, colour, width, n)], one deck click each; marks = [(x, y, text, n)]; zones = [(x0, x1, colour, n)]."""
-    x0, x1 = xr; lo, hi = yr; ml, mr, mt, mb = 38, 12, 12, 24
+    x0, x1 = xr; lo, hi = yr; AX = LESSON == 8; ml, mr, mt, mb = (54, 12, 12, 42) if AX else (38, 12, 12, 24)
     X = lambda S: ml + (S - x0) / (x1 - x0) * (W - ml - mr); Y = lambda v: mt + (hi - max(lo, min(hi, v))) / (hi - lo) * (H - mt - mb)
     g = []
     for a, b, col, n in zones:
         g.append(f'<g class="st" data-n="{n * 10}"><rect x="{X(a):.1f}" y="{mt}" width="{X(b) - X(a):.1f}" height="{H - mt - mb}" fill="{col}" opacity=".55"/></g>')
     for v in range(lo, hi + 1, ytick):
         g.append(f'<line x1="{ml}" x2="{W - mr}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" class="{"z0" if v == 0 else "zg"}"/><text x="{ml - 5}" y="{Y(v) + 4:.1f}" text-anchor="end" class="zk">{str(v).replace("-", "−")}</text>')
-    for S in range(x0, x1 + 1, step): g.append(f'<text x="{X(S):.1f}" y="{H - 7}" text-anchor="middle" class="zk">{S}</text>')
+    for S in range(x0, x1 + 1, step): g.append(f'<text x="{X(S):.1f}" y="{H - (24 if AX else 7)}" text-anchor="middle" class="zk">{S}</text>')
     xs = [x0 + i * (x1 - x0) / 120 for i in range(121)]
-    for fn, col, w, n in series:
+    for sr in series:
+        fn, col, w, n = sr[:4]; tp = _tipa(sr[4]) if len(sr) > 4 and AX else ''
         pts = ' '.join(f'{X(S):.1f},{Y(fn(S)):.1f}' for S in xs)
-        g.append(f'<g class="st" data-n="{n * 10}"><polyline class="zc-t zd" style="stroke:{col};stroke-width:{w};stroke-dasharray:none" points="{pts}"/></g>')
-    for x, y, t, n in marks:
+        g.append(f'<g class="st{" tp" if tp else ""}" data-n="{n * 10}"{tp}><polyline class="zc-t zd" style="stroke:{col};stroke-width:{w};stroke-dasharray:none" points="{pts}"/></g>')
+    for mk in marks:
+        x, y, t, n = mk[:4]; tp = _tipa(mk[4] if len(mk) > 4 else _TIPD(t)) if AX else ''
         up = Y(y) > mt + 34
         tw = len(t) * 7.6 + 14
-        g.append(f'<g class="st" data-n="{n * 10}"><circle cx="{X(x):.1f}" cy="{Y(y):.1f}" r="5" class="zm"/><g class="zl"><rect x="{X(x) - tw / 2:.1f}" y="{Y(y) + (-30 if up else 9):.1f}" width="{tw:.1f}" height="20" rx="5"/><text x="{X(x):.1f}" y="{Y(y) + (-15 if up else 24):.1f}" text-anchor="middle">{t}</text></g></g>')
+        g.append(f'<g class="st{" tp" if tp else ""}" data-n="{n * 10}"{tp}><circle cx="{X(x):.1f}" cy="{Y(y):.1f}" r="5" class="zm"/><g class="zl"><rect x="{X(x) - tw / 2:.1f}" y="{Y(y) + (-30 if up else 9):.1f}" width="{tw:.1f}" height="20" rx="5"/><text x="{X(x):.1f}" y="{Y(y) + (-15 if up else 24):.1f}" text-anchor="middle">{t}</text></g></g>')
+    if AX: g.append(f'<text x="{(ml + W - mr) / 2:.0f}" y="{H - 2}" text-anchor="middle" class="zax">מחיר המניה בפקיעה</text><text transform="translate(13 {(mt + H - mb) / 2:.0f}) rotate(-90)" text-anchor="middle" class="zax">רווח / הפסד</text>')
     return f'<svg viewBox="0 0 {W} {H}" dir="ltr" class="zsvg" style="width:100%;height:auto">' + ''.join(g) + '</svg>'
 
 
@@ -38,12 +53,12 @@ def HAND(sid, title, h, xr, yr, steps, kick, step=10, ytick=10, W=560, H=400, ba
     if MODE == 'pdf':
         S(sid, title, h, '<ul>' + ''.join(f'<li><b>{TX(s["head"])}:</b> {TX(s.get("tbl", ""))} {TX(s["why"])} <span dir="ltr">{s.get("eq", "")}</span></li>' for s in steps) + '</ul>')
         return
-    x0, x1 = xr; lo, hi = yr; ml, mr, mt, mb = 40, 14, 14, 26
+    x0, x1 = xr; lo, hi = yr; ml, mr, mt, mb = 56, 14, 14, 44
     X = lambda v: ml + (v - x0) / (x1 - x0) * (W - ml - mr); Y = lambda v: mt + (hi - v) / (hi - lo) * (H - mt - mb)
     g = []
     for v in range(lo, hi + 1, ytick):
         g.append(f'<line x1="{ml}" x2="{W - mr}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" class="{"z0" if v == 0 else "zg"}"/><text x="{ml - 6}" y="{Y(v) + 5:.1f}" text-anchor="end" class="zk">{str(v).replace("-", "−")}</text>')
-    for v in range(x0, x1 + 1, step): g.append(f'<text x="{X(v):.1f}" y="{H - 7}" text-anchor="middle" class="zk">{v}</text>')
+    for v in range(x0, x1 + 1, step): g.append(f'<text x="{X(v):.1f}" y="{H - 26}" text-anchor="middle" class="zk">{v}</text>')
     for i, s in enumerate(steps):
         n = (i + 1) * 10; o = []
         for x, y in s.get('guide', []):
@@ -54,7 +69,9 @@ def HAND(sid, title, h, xr, yr, steps, kick, step=10, ytick=10, W=560, H=400, ba
         if s.get('call'):
             cx, cy, t = s['call']; tw = len(t) * 8.4 + 18
             o.append(f'<rect x="{X(cx) - tw / 2:.1f}" y="{Y(cy) - 14:.1f}" width="{tw:.1f}" height="28" rx="8" fill="#fff7d6" stroke="#e0a100" stroke-width="2"/><text x="{X(cx):.1f}" y="{Y(cy) + 6:.1f}" text-anchor="middle" style="font:700 16px Roboto,sans-serif;fill:#16213a">{t}</text>')
-        g.append(f'<g class="st" data-n="{n}">' + ''.join(o) + '</g>')
+        tip = s['head'] + ': ' + s['why']
+        g.append(f'<g class="st tp" data-n="{n}"{_tipa(tip)}>' + ''.join(o) + '</g>')
+    g.append(f'<text x="{(ml + W - mr) / 2:.0f}" y="{H - 2}" text-anchor="middle" class="zax">מחיר המניה בפקיעה</text><text transform="translate(14 {(mt + H - mb) / 2:.0f}) rotate(-90)" text-anchor="middle" class="zax">רווח / הפסד</text>')
     svg = f'<svg viewBox="0 0 {W} {H}" dir="ltr" class="zsvg" style="width:100%;height:auto">' + ''.join(g) + '</svg>'
     cards = ''.join(ST(i + 1, f'<b class="hn">{i + 1}</b><div class="hb"><strong>{TX(s["head"])}</strong>' + (f' <span class="heq">{TX("$" + s["eq"] + "$")}</span>' if s.get('eq') else '')
                     + (f'<em>{TX(s["tbl"])}</em>' if s.get('tbl') else '') + f'<p>{TX(s["why"])}</p></div>', cls='card hsc') for i, s in enumerate(steps))
