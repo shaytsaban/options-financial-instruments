@@ -144,7 +144,7 @@ for n in range(1, TOTAL_PARTS + 1):
         inner += h + s['body']
     body += f'<section class="part"><h1><span class="sn">{n}</span>{op["h"]}</h1>{inner}</section>'
 used = set(re.findall(r'data-t="(\w+)"', ''.join(s['body'] for s in SL)))
-gl = ''.join(f'<div class="gl"><div class="th">{g["h"]}<small>{g["en"]}</small></div><p><b>בפשטות:</b> {g["p"]}</p><p><b>בלשון מקצועית:</b> {g["f"]}</p><p><b>דוגמה:</b> {g["ex"]}</p><p><b>שימו לב:</b> {g["tr"]}</p></div>' for k, g in G.items() if k in used)
+gl = ''.join(f'<div class="gl"><div class="th">{g["h"]}<small>{g["en"]}</small></div><p><b>בפשטות:</b> {g["p"]}</p><p><b>בלשון מקצועית:</b> {g["f"]}</p><p><b>דוגמה:</b> {g["ex"]}</p><p><b>שימו לב:</b> {g["tr"]}</p></div>' for k, g in G.items() if k in used or k in LMETA.get('gloss', ()))
 body += f'<section class="part"><h1>מילון מושגים</h1><div class="glc">{gl}</div></section>'
 body += f'<section class="part"><h1>במפגש הבא: {LMETA["next_h"]}</h1><p>' + TX(LMETA['next_t']) + '</p></section>'
 cover = (f'<div class="cover"><div class="c-top">המסלול האקדמי של המכללה למנהל · קורס <span class="n">123377</span></div><div class="c-title">{LMETA["h1"][0]} {LMETA["h1"][1]}</div>'

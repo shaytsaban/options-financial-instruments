@@ -47,7 +47,7 @@ def _shp(k, col='#16213a'):
     return f'<svg viewBox="0 0 90 50" class="shp6"><line x1="4" y1="25" x2="86" y2="25" stroke="#c8cfdd" stroke-width="2"/><polyline points="{_SHP[k]}" fill="none" stroke="{col}" stroke-width="5" stroke-linejoin="round"/></svg>'
 
 
-def HAND(sid, title, h, xr, yr, steps, kick, step=10, ytick=10, W=560, H=500, band=None):
+def HAND(sid, title, h, xr, yr, steps, kick, step=10, ytick=10, W=560, H=500, band=None, bg=()):
     """A payoff chart drawn by hand, click by click, beside one card per click: what is drawn, what the table says, the formula, and why it is so.
     steps: dict(seg=[(x, y)], dots=[(x, y)], guide=[(x, y)], call=(x, y, text), head, tbl, eq, why)."""
     if MODE == 'pdf':
@@ -59,6 +59,8 @@ def HAND(sid, title, h, xr, yr, steps, kick, step=10, ytick=10, W=560, H=500, ba
     for v in range(lo, hi + 1, ytick):
         g.append(f'<line x1="{ml}" x2="{W - mr}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" class="{"z0" if v == 0 else "zg"}"/><text x="{ml - 6}" y="{Y(v) + 5:.1f}" text-anchor="end" class="zk">{str(v).replace("-", "−")}</text>')
     for v in range(x0, x1 + 1, step): g.append(f'<text x="{X(v):.1f}" y="{H - 26}" text-anchor="middle" class="zk">{v}</text>')
+    for _pts, _col, _t, _tx, _ty in bg:
+        g.append(f'<polyline points="' + ' '.join(f'{X(a):.1f},{Y(b):.1f}' for a, b in _pts) + f'" fill="none" stroke="{_col}" stroke-width="3" stroke-dasharray="8 7" opacity=".7"/><text x="{X(_tx):.1f}" y="{Y(_ty):.1f}" text-anchor="middle" style="font:700 15px Roboto,sans-serif;fill:{_col}">{_t}</text>')
     _clk = 0; _plan = []
     for s in steps:
         _a = _clk + 1; _clk += 1 + len(s.get('parts', ())) + (1 if s.get('parts') else 0)

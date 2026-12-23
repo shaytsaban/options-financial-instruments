@@ -314,20 +314,21 @@ page = f'''<!doctype html>
 </div>
 </article>
 <article class="lec" id="lesson-9">
-<div class="lec-head"><div class="lec-n">9</div><div><h3>אסטרטגיות: הגנה על מניה <span class="draft">טיוטה</span></h3><div class="sub">{n('28.12.2026')} · תרגול על הפרפר, ואז מניה עם אופציה</div></div></div>
+<div class="lec-head"><div class="lec-n">9</div><div><h3>אסטרטגיות: הגנה על מניה <span class="draft">טיוטה</span></h3><div class="sub">{n('28.12.2026')} · פרפר מול כתיבת אוכף, מניה עם אופציה, וסולם של שישה תרגילים</div></div></div>
 <div class="lec-body">
 <div><h4>מה עושים בשיעור</h4><ul class="learn">
-<li>איפה עצרנו: פרפר מול כתיבת אוכף. חימום על שוקת ופרפר</li>
-<li>פרפר: איזו אסטרטגיה מתאימה למי, ומענה לסעיף תיאורטי</li>
-<li>מניה ואופציה: Protective Put (רצפה), Covered Call (תקרה) ו-Collar (שתיהן), כל אחת בנפרד: תרשים, נוסחאות ותרגיל באקסל</li>
+<li>איפה עצרנו: פרפר מול כתיבת אוכף, במעבדה שמזיזים בה את המחיר. חימום על שוקת ופרפר</li>
+<li>פרפר: איזו אסטרטגיה מתאימה למי, מאיזה מחיר הפרפר עדיף, ומענה לסעיף תיאורטי</li>
+<li>מניה ואופציה: Protective Put (רצפה), Covered Call (תקרה) ו-Collar (שתיהן), כל אחת בנפרד: ציור ביד, מעבדה, נוסחאות ותרגיל באקסל</li>
+<li>סולם של {n(6)} תרגילים, מהקל אל הכבד: ממניה אחת ועד החלטה של ועדת השקעות</li>
 <li>טבלת סיכום של שבע האסטרטגיות, ותרגול עצמי</li>
 </ul></div>
 <div><h4>חומרי השיעור</h4><div class="links">
-<a class="lk p" href="lectures/lecture-9/presentation.html"><span class="e">🖥️</span><span><b>מצגת השיעור</b><span class="d">{n(32)} שקפים, {n(5)} גיליונות Excel חיים. בכל גיליון: ״רוצים להתחיל מאקסל ריק?״</span></span></a>
+<a class="lk p" href="lectures/lecture-9/presentation.html"><span class="e">🖥️</span><span><b>מצגת השיעור</b><span class="d">{n(52)} שקפים, {n(13)} גיליונות Excel חיים. בכל גיליון: ״רוצים להתחיל מאקסל ריק?״</span></span></a>
 <a class="lk s" href="lectures/lecture-9/summary.pdf"><span class="e">📄</span><span><b>סיכום השיעור (PDF)</b><span class="d">הגנה על מניה: נוסחאות, השאלות עם דרך הפתרון והמענה לסעיפים התיאורטיים</span></span></a>
-<a class="lk x" href="materials/exam-review-9.xlsx" download><span class="e">📊</span><span><b>שאלות המפגש (Excel)</b><span class="d">שלוש השאלות של המפגש: Protective Put, Covered Call ו-Collar, כל אחת בגיליון משלה</span></span></a>
+<a class="lk x" href="materials/exam-review-9.xlsx" download><span class="e">📊</span><span><b>שאלות המפגש (Excel)</b><span class="d">{n(4)} שאלות המפגש, ואחריהן {n(6)} מדרגות הסולם מהקל אל הכבד. כל אחת בגיליון משלה</span></span></a>
 <a class="lk r" href="materials/exam-review-9-solutions.xlsx" download><span class="e">✅</span><span><b>פתרונות לשאלות המפגש (Excel)</b><span class="d">נוסחאות חיות, תרשימים, והמענה לסעיפים התיאורטיים</span></span></a>
-<a class="lk x" href="materials/self-practice-9.xlsx" download><span class="e">🎯</span><span><b>תרגילים לבית (Excel)</b><span class="d">{n(2)} שאלות: ״נסו לבד״ מהמפגש ושאלה לתרגול עצמי</span></span></a>
+<a class="lk x" href="materials/self-practice-9.xlsx" download><span class="e">🎯</span><span><b>תרגילים לבית (Excel)</b><span class="d">{n(3)} שאלות לתרגול עצמי: קל, בינוני ומאתגר</span></span></a>
 <a class="lk r" href="materials/self-practice-9-solutions.xlsx" download><span class="e">✅</span><span><b>פתרונות לתרגילים לבית (Excel)</b><span class="d">פותחים רק אחרי שפותרים את כל השאלה</span></span></a>
 </div></div>
 </div>

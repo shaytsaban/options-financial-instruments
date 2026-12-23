@@ -31,7 +31,7 @@ HOWTO = ('select', 'rec', 'pick', 'selser', 'del')
 # ---------------------------------------------------------------- the source: content_l4.py
 def load_content():
     """Run content_l4.py with stand-ins for the deck helpers, and keep what EX and THEORY were called with."""
-    tree = ast.parse('\n'.join(open(os.path.join(H, f), encoding='utf-8').read() for f in ('content_x4.py', 'content_l4.py', 'content_l5.py', 'content_l5h.py', 'content_s5.py', 'content_l6w.py', 'content_l6b.py', 'content_l6h.py', 'content_l7k.py', 'content_l7.py', 'content_l7a.py', 'content_l7b.py', 'content_l7s.py', 'content_l8f.py', 'content_l7c.py', 'content_l7h.py', 'content_l8.py', 'content_l8h.py')))
+    tree = ast.parse('\n'.join(open(os.path.join(H, f), encoding='utf-8').read() for f in ('content_x4.py', 'content_l4.py', 'content_l5.py', 'content_l5h.py', 'content_s5.py', 'content_l6w.py', 'content_l6b.py', 'content_l6h.py', 'content_l7k.py', 'content_l7.py', 'content_l7a.py', 'content_l7b.py', 'content_l7s.py', 'content_l8f.py', 'content_l7c.py', 'content_l7h.py', 'content_l8.py', 'content_l8h.py', 'content_l9b.py', 'content_l9s.py', 'content_l9x.py')))
     tree.body = [n for n in tree.body if not (isinstance(n, ast.FunctionDef) and n.name in ('QC', 'EX', 'THEORY', 'ANIM', 'MINI'))]
     exs, ths = {}, {}
 
@@ -51,7 +51,7 @@ def load_content():
 
     def THEORY(sid, n, title, h, q, lines, keys, trap, foot=None, meme=None): ths[sid] = dict(q=q, lines=list(lines))
 
-    ns = NS(QC=QC, EX=EX, THEORY=THEORY, TX=lambda x: x, F=lambda x: x, MODE='deck', LESSON=0, _html=__import__('html'), SL=[], CUR=[0], NACT=[0], re=re,
+    ns = NS(QC=QC, EX=EX, THEORY=THEORY, TX=lambda x: x, F=lambda x: x, MODE='deck', LESSON=0, G={}, LMETA={}, _html=__import__('html'), SL=[], CUR=[0], NACT=[0], re=re,
             ANIM=lambda *a, **k: {}, MINI=lambda *a, **k: None)
     exec(compile(tree, 'content_l4.py', 'exec'), ns)
     return exs, ths, {k: ns[k] for k in ('_NEWS', '_NEWS6')}, {1: 'יישום בסיסי', 2: 'חישובים וחילוצים', 3: 'הכותב'}
@@ -71,7 +71,8 @@ def ev(data, sol):
         if a not in memo:
             raw = sol.get(a, data.get(a))
             if isinstance(raw, str) and raw.startswith('='):
-                e = REF.sub(lambda m: f'({val(m.group(2) + m.group(4))!r})', raw[1:]).replace('MAX', 'max').replace('MIN', 'min')
+                e = re.sub(r'([A-Z])(\d+):\1(\d+)', lambda m: ','.join(f'{m.group(1)}{i}' for i in range(int(m.group(2)), int(m.group(3)) + 1)), raw[1:])
+                e = REF.sub(lambda m: f'({val(m.group(2) + m.group(4))!r})', e).replace('MAX', 'max').replace('MIN', 'min')
                 memo[a] = eval(e, {'max': max, 'min': min, '__builtins__': {}})
             else: memo[a] = 0 if raw is None else raw
         return memo[a]
@@ -193,6 +194,23 @@ SELF7 = [
     dict(name='תרגול 8', exs=['hp18'], ops=[KV('hp18', ['B2', 'B3', 'B4', 'B5', 'B6', 'B7'], head='A1'), T('hp18', 'ABCDE', 10, 11, 20, chart=['E'], title=T_TOTAL), KV('hp18', ['D2', 'D3', 'D4', 'D5', 'D6'], head='C1')]),
 ]
 for _s in SELF7: _s['title'] = EXS[_s['exs'][0]]['title']
+# lesson 9 (rebuilt 23.12.2026): the comparison sheet, the ladder of six exercises, and three questions for home
+LAD9 = [
+    dict(name='שאלה 0', title='שאלה 0: קניית פרפר מול כתיבת אוכף', exs=['e9b'], theory='tf',
+         ops=[D('e9b', [2, 3, 4, 5, 6, 7, 8]), T('e9b', 'ABCD', 10, 11, 21, chart=['B', 'C'], title='פרפר מול כתיבת אוכף: רווח או הפסד בפקיעה'), KV('e9b', ['D2', 'D3', 'D4', 'D5', 'D6'], head='C1'), TH('tf')]),
+    dict(name='מדרגה 1', title='מדרגה 1 (קל): מניה ו-Put', exs=['e91'], ops=[D('e91', [2, 3, 4]), T('e91', 'ABCD', 7, 8, 9), KV('e91', ['E2', 'E3'], head='D1')]),
+    dict(name='מדרגה 2', title='מדרגה 2 (קל): Covered Call בשקלים', exs=['e92'], narrow=True, ops=[D('e92', [2, 3, 4, 5]), T('e92', 'ABCDE', 8, 9, 16, chart=['D'], title='Covered Call: רווח או הפסד למניה'), KV('e92', ['E2', 'E3', 'E4'], head='D1')]),
+    dict(name='מדרגה 3', title='מדרגה 3 (בינוני): Collar על 1,000 מניות', exs=['x11'], ops=[D('x11', [2, 3, 4, 5, 6, 7]), KV('x11', col('B', 10, 21), head='A9')]),
+    dict(name='מדרגה 4', title='מדרגה 4 (בינוני): איזה Put לבחור', exs=['e94'], across=True, ops=[D('e94', [2, 3, 4, 5]), T('e94', 'ABCD', 7, 8, 16)]),
+    dict(name='מדרגה 5', title='מדרגה 5 (מאתגר): מהטבלה אל הנתונים', exs=['e95'], ops=[D('e95', [2, 3]), T('e95', 'ABCD', 8, 9, 16), KV('e95', ['E2', 'E3', 'E4', 'E5', 'E6', 'E7'], head='D1')]),
+    dict(name='מדרגה 6', title='מדרגה 6 (מאתגר): ועדת ההשקעות', exs=['e96'], ops=[D('e96', [2, 3, 4, 5]), T('e96', 'ABCD', 6, 7, 14), KV('e96', ['D2', 'D3', 'D4', 'D5', 'B15', 'B16'])]),
+]
+HOME9 = [
+    dict(name='תרגול 1א', title='תרגול 1 (קל): Covered Call על מניה אחת', exs=['h91'], ops=[D('h91', [2, 3, 4]), T('h91', 'ABCD', 7, 8, 9), KV('h91', ['E2', 'E3'], head='D1')]),
+    dict(name='תרגול 3א', title='תרגול 3 (מאתגר): Collar בלי לשלם', exs=['h93'], across=True, ops=[D('h93', [2, 3, 4, 5, 6]), T('h93', 'ABCD', 8, 9, 16)]),
+]
+EXS['x11']['q']['tag'] = 'מדרגה 3'
+CLASS7[-1]['narrow'] = True
 for _s in CLASS: _s['title'] = f"{_s['name']}: {ROUTE[_s['part']]}"
 for _s in SELF + SELF5: _s['title'] = EXS[_s['exs'][0]]['title']
 _SF = {x['exs'][0]: x for x in SELF7}
@@ -206,27 +224,37 @@ BOOKS = [dict(n=4, pr='exam-review-4.xlsx', so='exam-review-4-solutions.xlsx', s
          dict(n=7, pr='self-practice-7.xlsx', so='self-practice-7-solutions.xlsx', sheets=[SELF7[i] for i in (0, 1, 4, 5, 6)], what=('קובץ התרגול העצמי', 'פתרונות לתרגול העצמי')),
          dict(n=8, pr='exam-review-8.xlsx', so='exam-review-8-solutions.xlsx', sheets=CLASS7[2:4], what=('קובץ השאלות של המפגש', 'פתרונות לשאלות המפגש')),
          dict(n=8, pr='self-practice-8.xlsx', so='self-practice-8-solutions.xlsx', sheets=[_SF[k] for k in ('xg', 'xf', 'hp18', 'hp19')], what=('קובץ התרגול העצמי', 'פתרונות לתרגול העצמי')),
-         dict(n=9, pr='exam-review-9.xlsx', so='exam-review-9-solutions.xlsx', sheets=CLASS7[4:], what=('קובץ השאלות של המפגש', 'פתרונות לשאלות המפגש')),
-         dict(n=9, pr='self-practice-9.xlsx', so='self-practice-9-solutions.xlsx', sheets=[_SF[k] for k in ('x11', 'hp17')], what=('קובץ התרגול העצמי', 'פתרונות לתרגול העצמי'))]
+         dict(n=9, pr='exam-review-9.xlsx', so='exam-review-9-solutions.xlsx', sheets=LAD9[:1] + CLASS7[4:] + LAD9[1:], what=('קובץ השאלות של המפגש', 'פתרונות לשאלות המפגש')),
+         dict(n=9, pr='self-practice-9.xlsx', so='self-practice-9-solutions.xlsx', sheets=[HOME9[0], _SF['hp17'], HOME9[1]], what=('קובץ התרגול העצמי', 'פתרונות לתרגול העצמי'))]
 # lesson 7 was taught to slide 31 on 14.12.2026 (the two spreads); the strangle and the stock family moved to lesson 8 (21.12.2026)
 # lesson 6 after 7.12.2026: the two straddles only. The press questions (CLASS5 3 to 5, SELF5 2, 7, 8) wait for meeting 12.
 # names after lesson 5 was cut at slide 16 (2026-12-07): sheets keep their question, the books renumber them
 _REN = {(5, 'תרגול 2'): 'תרגול 1', (5, 'תרגול 3'): 'תרגול 2',
         (6, 'שאלה 7'): 'שאלה 1', (6, 'שאלה 8'): 'שאלה 2',
         (6, 'נסו לבד 4'): 'נסו לבד 1', (6, 'נסו לבד 5'): 'נסו לבד 2', (6, 'תרגול 1'): 'תרגול 1', (6, 'תרגול 6'): 'תרגול 2', (6, 'תרגול 7'): 'תרגול 3',
-        (8, 'שאלה 0'): 'שאלה 1', (8, 'שאלה 9'): 'שאלה 2', (9, 'שאלה 3'): 'שאלה 1', (9, 'שאלה 4'): 'שאלה 2', (9, 'שאלה 5'): 'שאלה 3',
-        (8, 'נסו לבד 0'): 'נסו לבד 1', (8, 'נסו לבד 8'): 'נסו לבד 2', (8, 'תרגול 8'): 'תרגול 1', (8, 'תרגול 9'): 'תרגול 2', (9, 'נסו לבד 3'): 'נסו לבד 1', (9, 'תרגול 4'): 'תרגול 1'}
+        (8, 'שאלה 0'): 'שאלה 1', (8, 'שאלה 9'): 'שאלה 2', (9, 'שאלה 0'): 'שאלה 1', (9, 'שאלה 3'): 'שאלה 2', (9, 'שאלה 4'): 'שאלה 3', (9, 'שאלה 5'): 'שאלה 4',
+        (8, 'נסו לבד 0'): 'נסו לבד 1', (8, 'נסו לבד 8'): 'נסו לבד 2', (8, 'תרגול 8'): 'תרגול 1', (8, 'תרגול 9'): 'תרגול 2', (9, 'תרגול 4'): 'תרגול 2', (9, 'תרגול 1א'): 'תרגול 1', (9, 'תרגול 3א'): 'תרגול 3'}
 _old_names = {}
 for _b in BOOKS:
     _new = []
     for _s in _b['sheets']:
         _n = _REN.get((_b['n'], _s['name']), _s['name'])
-        _c = dict(_s, name=_n, title=(_n + ': ' + _s['title'].split(': ', 1)[-1]) if _s['title'].startswith(_s['name']) else _s['title'])
+        _c = dict(_s, name=_n, title=(_n + ': ' + _s['title'].split(': ', 1)[-1]) if _s['title'].startswith(_s['name']) and _n != _s['name'] else _s['title'])
         _old_names[(_b['n'], _n, tuple(_s['exs']))] = _s['name']; _new.append(_c)
     _b['sheets'] = _new
 
 # key answers, typed by hand from the stories: (sheet, source question, source cell) -> value
 KEY = {
+    ('שאלה 0', 'e9b', 'B11'): -6, ('שאלה 0', 'e9b', 'B16'): 14, ('שאלה 0', 'e9b', 'C11'): -32, ('שאלה 0', 'e9b', 'C16'): 18, ('שאלה 0', 'e9b', 'D11'): 26, ('שאלה 0', 'e9b', 'D16'): -4, ('שאלה 0', 'e9b', 'D2'): 14, ('שאלה 0', 'e9b', 'D3'): 18, ('שאלה 0', 'e9b', 'D4'): 4, ('שאלה 0', 'e9b', 'D5'): 76, ('שאלה 0', 'e9b', 'D6'): 124,
+    ('מדרגה 1', 'e91', 'B8'): -20, ('מדרגה 1', 'e91', 'C8'): 13, ('מדרגה 1', 'e91', 'D8'): -7, ('מדרגה 1', 'e91', 'D9'): 13, ('מדרגה 1', 'e91', 'E2'): -7, ('מדרגה 1', 'e91', 'E3'): 62,
+    ('מדרגה 2', 'e92', 'D9'): -13, ('מדרגה 2', 'e92', 'E9'): -1300, ('מדרגה 2', 'e92', 'C16'): -13, ('מדרגה 2', 'e92', 'D16'): 7, ('מדרגה 2', 'e92', 'E2'): 7, ('מדרגה 2', 'e92', 'E3'): 700, ('מדרגה 2', 'e92', 'E4'): 38,
+    ('מדרגה 3', 'x11', 'B10'): 0, ('מדרגה 3', 'x11', 'B12'): -5000, ('מדרגה 3', 'x11', 'B14'): 8000, ('מדרגה 3', 'x11', 'B17'): -5000, ('מדרגה 3', 'x11', 'B18'): -10000, ('מדרגה 3', 'x11', 'B21'): 8000,
+    ('מדרגה 4', 'e94', 'B10'): 1500, ('מדרגה 4', 'e94', 'C10'): 3000, ('מדרגה 4', 'e94', 'D10'): 5000, ('מדרגה 4', 'e94', 'B11'): -23, ('מדרגה 4', 'e94', 'B12'): -11500, ('מדרגה 4', 'e94', 'C12'): -8000, ('מדרגה 4', 'e94', 'D12'): -5000, ('מדרגה 4', 'e94', 'B13'): -1500, ('מדרגה 4', 'e94', 'C13'): 2000, ('מדרגה 4', 'e94', 'B14'): 190, ('מדרגה 4', 'e94', 'C15'): 206, ('מדרגה 4', 'e94', 'B16'): 13500, ('מדרגה 4', 'e94', 'C16'): 12000, ('מדרגה 4', 'e94', 'D16'): 10000,
+    ('מדרגה 5', 'e95', 'E2'): -12, ('מדרגה 5', 'e95', 'E3'): 18, ('מדרגה 5', 'e95', 'E4'): 90, ('מדרגה 5', 'e95', 'E5'): 120, ('מדרגה 5', 'e95', 'E6'): 2, ('מדרגה 5', 'e95', 'E7'): 3, **{('מדרגה 5', 'e95', f'D{r}'): 0 for r in range(9, 17)},
+    ('מדרגה 6', 'e96', 'C7'): 60000, ('מדרגה 6', 'e96', 'D7'): 20000, ('מדרגה 6', 'e96', 'C8'): -20000, ('מדרגה 6', 'e96', 'D8'): 20000, ('מדרגה 6', 'e96', 'C9'): -160000, ('מדרגה 6', 'e96', 'D9'): -120000, ('מדרגה 6', 'e96', 'C10'): 40000, ('מדרגה 6', 'e96', 'D10'): 80000,
+    ('מדרגה 6', 'e96', 'B12'): -400000, ('מדרגה 6', 'e96', 'C12'): -160000, ('מדרגה 6', 'e96', 'D12'): -120000, ('מדרגה 6', 'e96', 'C13'): -60000, ('מדרגה 6', 'e96', 'D13'): -20000, ('מדרגה 6', 'e96', 'B14'): 400000, ('מדרגה 6', 'e96', 'C14'): 340000, ('מדרגה 6', 'e96', 'D14'): 130000, ('מדרגה 6', 'e96', 'B15'): 210000, ('מדרגה 6', 'e96', 'B16'): 169,
+    ('תרגול 1א', 'h91', 'D8'): -4, ('תרגול 1א', 'h91', 'C9'): -4, ('תרגול 1א', 'h91', 'D9'): 6, ('תרגול 1א', 'h91', 'E2'): 6, ('תרגול 1א', 'h91', 'E3'): 29,
+    ('תרגול 3א', 'h93', 'B11'): -2, ('תרגול 3א', 'h93', 'C11'): 0, ('תרגול 3א', 'h93', 'D11'): 2, ('תרגול 3א', 'h93', 'B12'): 90, ('תרגול 3א', 'h93', 'B13'): -1500, ('תרגול 3א', 'h93', 'C13'): -2500, ('תרגול 3א', 'h93', 'D13'): -3500, ('תרגול 3א', 'h93', 'B14'): 3500, ('תרגול 3א', 'h93', 'C14'): 5000, ('תרגול 3א', 'h93', 'D14'): 9000, ('תרגול 3א', 'h93', 'B15'): 78, ('תרגול 3א', 'h93', 'D15'): 82, ('תרגול 3א', 'h93', 'B16'): 3500, ('תרגול 3א', 'h93', 'C16'): 5000, ('תרגול 3א', 'h93', 'D16'): 6500,
     ('שאלה 9', 'dfly', 'E11'): -4, ('שאלה 9', 'dfly', 'E15'): 6, ('שאלה 9', 'dfly', 'E21'): -4, ('שאלה 9', 'dfly', 'D2'): 4, ('שאלה 9', 'dfly', 'D3'): -4, ('שאלה 9', 'dfly', 'D4'): 6, ('שאלה 9', 'dfly', 'D5'): 34, ('שאלה 9', 'dfly', 'D6'): 46,
     ('נסו לבד 8', 'xf', 'E11'): -3, ('נסו לבד 8', 'xf', 'E16'): 7, ('נסו לבד 8', 'xf', 'D2'): 3, ('נסו לבד 8', 'xf', 'D3'): -3, ('נסו לבד 8', 'xf', 'D4'): 7, ('נסו לבד 8', 'xf', 'D5'): 43, ('נסו לבד 8', 'xf', 'D6'): 57,
     ('תרגול 9', 'hp19', 'E2'): 7, ('תרגול 9', 'hp19', 'E3'): -7, ('תרגול 9', 'hp19', 'E4'): 63, ('תרגול 9', 'hp19', 'E5'): 97, ('תרגול 9', 'hp19', 'D8'): 63, ('תרגול 9', 'hp19', 'D16'): -7,
@@ -357,7 +385,7 @@ class Lay:
         c.alignment = Alignment(horizontal='center', vertical='center', wrap_text=True, readingOrder=0 if re.fullmatch(r'[ -~]+', str(text)) else 2)
 
     def given(self, a, v, fmt=None):
-        c = self.ws[a]; c.value = v; c.font = fnt(); c.fill = PatternFill('solid', fgColor=GIV); c.border = BOX; c.alignment = Alignment(horizontal='center', vertical='center')
+        c = self.ws[a]; c.value = v; c.font = fnt(); c.fill = PatternFill('solid', fgColor=GIV); c.border = BOX; c.alignment = Alignment(horizontal='center', vertical='center', readingOrder=2 if self.sp['name'].startswith('מדרגה') or self.sp.get('across') else 0)
         if fmt: c.number_format = fmt
 
     def answer(self, a, ex=None, src=None, fmt=None, text=None, kind='f'):
@@ -464,7 +492,7 @@ class Lay:
             cells = [f'{c}{r}' for r in range(o['r0'], o['r1'] + 1)]; af = self.afmt(ex, cells) if cells[0] in sol else None
             for i, a in enumerate(cells):
                 t = f'{dst[c]}{top + 1 + i}'
-                if a in sol: self.answer(t, ex, a, af, kind='drag')
+                if a in sol: self.answer(t, ex, a, af or FMT.get(x['fmt'].get(a)), kind='drag')
                 else: self.given(t, d.get(a), self.gfmt(ex, a, d.get(a))); self.map[(ex, a)] = t
         n = o['r1'] - o['r0'] + 1
         for i in range(n): self.h(top + 1 + i)
@@ -473,7 +501,7 @@ class Lay:
         allc = [f'{c}{r}' for c in o['cols'] for r in range(o['r0'], o['r1'] + 1)]
         ns = self.steps(ex, allc)
         if o['chart']:
-            self.chart(ex, o['chart'], f'G{top}', 'G', 'L', top, o['title'], 12.4)
+            self.chart(ex, o['chart'], f'{"H" if self.sp.get("narrow") and self.solved else "G"}{top}', 'G', 'L', top, o['title'], 10.6 if self.sp.get('narrow') else 12.4)   # five columns: a wider chart covers the last one
             self.r = max(self.r, top + CH_ROWS)
             ns = self.chart_notes(ex, o.get('more')) + ns
         self.notes(ns); self.gap()
@@ -565,7 +593,7 @@ class Lay:
         for kind, a, ex, text, how in self.todo:   # every source address now has a place: translate formulas and notes
             if kind == 'f':
                 f = REF.sub(lambda m: self.trf(ex, m), text)
-                assert not re.search(r'\$[A-Z]', f) and (how == 'drag' or '$' not in f), ('anchoring', sp['name'], a, f)
+                assert (self.sp.get('across') or not re.search(r'\$[A-Z]', f)) and (how == 'drag' or '$' not in f), ('anchoring', sp['name'], a, f)
                 if self.solved: ws[a].value = f
             else:
                 ws[a].value = re.sub(r'(?<![A-Za-z0-9$])([A-Z])(\$?)(\d+)(?![A-Za-z0-9])', lambda m: self.trn(ex, m), text)
@@ -641,6 +669,7 @@ def main():
     d = tempfile.mkdtemp(dir=os.environ.get('TMPDIR'))
     try:
         for book in BOOKS:
+            if os.environ.get('BOOK') and str(book['n']) not in os.environ['BOOK'].split(','): continue
             os.makedirs(os.path.join(d, 'raw'), exist_ok=True)
             npr = os.path.join(d, 'raw', book['pr']); build(npr, book, False)
             raw = os.path.join(d, 'raw', book['so']); lays = build(raw, book, True)
